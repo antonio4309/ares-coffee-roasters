@@ -67,15 +67,15 @@
 
   /* ---------- Menu + basket ---------- */
   var MENU = [
-    { id: "espresso", name: "Espresso", price: 2.80, desc: "Short, bold and intense — the ARES way to start.", img: "assets/boldly/crop-cup-sleeve-harbor.svg", w: 560, h: 701, alt: "ARES takeaway cup with terracotta warrior sleeve" },
-    { id: "americano", name: "Americano", price: 3.20, desc: "Long and smooth, roasted for slow mornings.", img: "assets/boldly/crop-man-cup-harbor.svg", w: 560, h: 706, alt: "Customer holding an ARES cup at the counter" },
-    { id: "cortado", name: "Cortado", price: 3.40, desc: "Espresso softened with warm milk, perfectly balanced.", img: "assets/boldly/cups-pair-cutout.svg", w: 1100, h: 830, alt: "Terracotta and cream ARES cups side by side", cutout: "fav-tint-olive", tag: "Popular" },
-    { id: "flat-white", name: "Flat White", price: 3.60, desc: "Velvety milk over a double shot. Creamy and bold.", img: "assets/boldly/crop-woman-cup-harbor.svg", w: 560, h: 706, alt: "Customer enjoying an ARES coffee and croissant" },
-    { id: "spiced-fig-latte", name: "Spiced Fig & Cacao Latte", price: 4.40, desc: "Our signature — spiced fig and dark cacao warmth.", img: "assets/boldly/bag-front-cutout.svg", w: 721, h: 1100, alt: "Terracotta ARES bag, Spiced Fig and Dark Cacao", cutout: "fav-tint-terra", tag: "Popular" },
-    { id: "cold-brew", name: "Cold Brew", price: 3.90, desc: "Slow-steeped and served over ice. Chilled to perfection.", img: "assets/boldly/crop-iced-harbor.svg", w: 560, h: 704, alt: "Iced ARES coffee in a glass", tag: "Popular" },
-    { id: "honey-sesame-ring", name: "Honey Sesame Ring", price: 3.50, desc: "Glazed in golden honey, baked for your roast.", img: "assets/boldly/crop-donuts-harbor.svg", w: 560, h: 704, alt: "Stack of honey-glazed rings" },
-    { id: "butter-croissant", name: "Butter Croissant", price: 3.20, desc: "Flaky, buttery and warm from the oven.", img: "assets/boldly/crop-croissant-harbor.svg", w: 560, h: 704, alt: "Butter croissant, warm from the oven" },
-    { id: "dark-cacao-cookie", name: "Dark Cacao Cookie", price: 3.10, desc: "Soft centre, dark cacao chunks, baked daily.", img: "assets/boldly/crop-cookies-harbor.svg", w: 560, h: 704, alt: "Stack of dark cacao cookies" }
+    { id: "espresso", name: "Espresso", price: 2.80, desc: "Short, bold and intense — the ARES way to start.", img: "assets/boldly/fav-espresso-photo.svg", w: 880, h: 748, alt: "Espresso shot with golden crema in a small glass cup on white" },
+    { id: "americano", name: "Americano", price: 3.20, desc: "Long and smooth, roasted for slow mornings.", img: "assets/boldly/fav-americano-photo.svg", w: 880, h: 748, alt: "Cup of black Americano coffee from above on white linen" },
+    { id: "cortado", name: "Cortado", price: 3.40, desc: "Espresso softened with warm milk, perfectly balanced.", img: "assets/boldly/fav-cortado-photo.svg", w: 880, h: 748, alt: "Cortado in a small glass with latte art on marble", tag: "Popular" },
+    { id: "flat-white", name: "Flat White", price: 3.60, desc: "Velvety milk over a double shot. Creamy and bold.", img: "assets/boldly/fav-flat-white-photo.svg", w: 880, h: 748, alt: "Flat white with rosetta latte art from above" },
+    { id: "spiced-fig-latte", name: "Spiced Fig & Cacao Latte", price: 4.40, desc: "Our signature — spiced fig and dark cacao warmth.", img: "assets/boldly/fav-spiced-fig-latte-photo.svg", w: 880, h: 748, alt: "Iced spiced fig and cacao latte in a glass with milk swirling over ice", tag: "Popular" },
+    { id: "cold-brew", name: "Cold Brew", price: 3.90, desc: "Slow-steeped and served over ice. Chilled to perfection.", img: "assets/boldly/fav-cold-brew-photo.svg", w: 880, h: 748, alt: "Cold brew coffee over ice in a glass in sunlight", tag: "Popular" },
+    { id: "honey-sesame-ring", name: "Honey Sesame Ring", price: 3.50, desc: "Glazed in golden honey, baked for your roast.", img: "assets/boldly/fav-honey-sesame-ring-photo.svg", w: 880, h: 748, alt: "Honey sesame ring pastry covered in sesame seeds" },
+    { id: "butter-croissant", name: "Butter Croissant", price: 3.20, desc: "Flaky, buttery and warm from the oven.", img: "assets/boldly/fav-butter-croissant-photo.svg", w: 880, h: 748, alt: "Single butter croissant on a white plate" },
+    { id: "dark-cacao-cookie", name: "Dark Cacao Cookie", price: 3.10, desc: "Soft centre, dark cacao chunks, baked daily.", img: "assets/boldly/fav-dark-cacao-cookie-photo.svg", w: 880, h: 748, alt: "Stack of dark cacao chunk cookies on white" }
   ];
   var COMBOS = [
     { id: "combo-espresso-croissant", name: "Espresso + Croissant combo", price: 6.00 },
