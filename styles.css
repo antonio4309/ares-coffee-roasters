@@ -941,3 +941,7 @@ body{background:#F5EFE6}
 .hero-actions{position:relative;z-index:4}
 .categories,.reserve,.testimonials,.site-footer,.manifesto{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);box-sizing:border-box}
 .footer-cols{gap:3rem;justify-content:flex-start}
+.product-card .product-notes{color:#4a3a2a!important;opacity:1}
+.categories,.reserve,.testimonials,.site-footer,.manifesto{max-width:none!important}
+main>.section,main>section{max-width:none}
+.section{padding-left:max(1.5rem,6vw);padding-right:max(1.5rem,6vw)}
