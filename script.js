@@ -350,7 +350,7 @@
           if (el.classList.contains("story-card")) el.classList.add("is-floating");
         }, 1100);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px 14% 0px" });
     var staggerCount = new Map();
     revealTargets.forEach(function (el) {
       var parent = el.parentElement;
@@ -368,6 +368,32 @@
       el.classList.add("js-reveal");
       revealObserver.observe(el);
     });
+    /* Straight away, no refresh needed: anything already on screen (or
+       scrolled past on reload) reveals on the next frame, and we re-check
+       on load/pageshow in case layout or scroll restoration moved things. */
+    function revealSweep() {
+      var vh = window.innerHeight || 0;
+      document.querySelectorAll(".js-reveal:not(.is-in)").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 1.08 && r.bottom > 0) {
+          revealObserver.unobserve(el);
+          el.classList.add("is-in");
+          setTimeout(function () {
+            el.classList.remove("js-reveal", "is-in");
+            el.style.removeProperty("--reveal-delay");
+            if (el.classList.contains("story-card")) el.classList.add("is-floating");
+          }, 1100);
+        } else if (r.bottom <= 0) {
+          revealObserver.unobserve(el);
+          el.classList.remove("js-reveal");
+          el.style.removeProperty("--reveal-delay");
+        }
+      });
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(revealSweep); });
+    window.addEventListener("load", revealSweep);
+    window.addEventListener("pageshow", revealSweep);
+    setTimeout(revealSweep, 600);
   }
 
   /* ---------- Scroll-driven parallax (video style) ----------
