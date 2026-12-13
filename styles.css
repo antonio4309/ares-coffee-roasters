@@ -547,3 +547,85 @@ button, a, input { touch-action: manipulation; }
 @media (max-width: 980px) {
   .hero-product img { width: min(300px, 78vw); }
 }
+
+/* Motion layer — Motion AI Kit principles: spring physics via sampled
+   linear() easings, transform/opacity only, 150-500ms UI motion,
+   stagger, press feedback, reduced-motion respected. */
+:root {
+  --spring-gentle: linear(0 0%, 0.111 4%, 0.328 7%, 0.545 11%, 0.72 14%, 0.845 18%, 0.925 21%, 0.971 25%, 0.996 29%, 1.006 32%, 1.009 36%, 1.009 39%, 1.007 43%, 1.005 46%, 1.003 50%, 1.002 54%, 1.001 57%, 1 61%, 1 100%);
+  --spring-playful: linear(0 0%, 0.116 4%, 0.351 7%, 0.593 11%, 0.788 14%, 0.922 18%, 1 21%, 1.036 25%, 1.045 29%, 1.04 32%, 1.029 36%, 1.019 39%, 1.01 43%, 1.004 46%, 1 50%, 0.998 54%, 0.998 57%, 0.998 61%, 0.999 64%, 0.999 68%, 1 71%, 1 100%);
+}
+
+/* Hero entrance choreography */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes product-in {
+  from { opacity: 0; transform: translateY(44px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero-copy > *, .hero-side > * { animation: rise-in 0.9s var(--spring-gentle) both; }
+.hero-copy > *:nth-child(2) { animation-delay: 70ms; }
+.hero-copy > *:nth-child(3) { animation-delay: 140ms; }
+.hero-copy > *:nth-child(4) { animation-delay: 210ms; }
+.hero-copy > *:nth-child(5) { animation-delay: 280ms; }
+.hero-copy > *:nth-child(6) { animation-delay: 350ms; }
+.hero-product { animation: product-in 1.1s var(--spring-playful) 120ms both; }
+.hero-side > *:nth-child(2) { animation-delay: 220ms; }
+.hero-side > *:nth-child(3) { animation-delay: 300ms; }
+.hero-side > *:nth-child(4) { animation-delay: 380ms; }
+.hero-features { animation: rise-in 0.9s var(--spring-gentle) 480ms both; }
+
+/* Scroll entrances (JS adds .reveal, observer adds .in) */
+.reveal { opacity: 0; transform: translateY(30px); }
+.reveal.in {
+  opacity: 1; transform: translateY(0);
+  transition: opacity 0.45s ease-out var(--reveal-delay, 0ms),
+              transform 0.95s var(--spring-gentle) var(--reveal-delay, 0ms);
+}
+
+/* Press + hover feedback, springy */
+.button, .hero-thumb, .hero-pause, .coin-pause {
+  transition: transform 0.55s var(--spring-playful),
+              background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.button:hover, .hero-thumb:hover { transform: translateY(-2px); }
+.button:active, .hero-thumb:active, .hero-pause:active { transform: scale(0.96); transition-duration: 90ms; }
+.product-card, .roast-card {
+  transition: transform 0.7s var(--spring-gentle), box-shadow 250ms ease;
+}
+.product-card:hover, .roast-card:hover { transform: translateY(-7px); }
+.product-card img, .roast-card img { transition: transform 0.8s var(--spring-gentle); }
+.product-card:hover img, .roast-card:hover img { transform: scale(1.045); }
+
+/* Product swap gets the playful spring */
+.hero-product img { transition: opacity 0.3s ease-out, transform 0.85s var(--spring-playful); }
+.hero-product img.is-swapping { opacity: 0; transform: translateY(20px) scale(0.96); }
+
+/* Basket feedback pop */
+@keyframes basket-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+.basket-bar.pop { animation: basket-pop 0.5s var(--spring-playful); }
+
+/* Bean parallax depths (independent translate, float animation untouched) */
+.bean { translate: calc(var(--px, 0) * var(--depth, 12px)) calc(var(--py, 0) * var(--depth, 12px)); }
+.bean-1 { --depth: 16px; } .bean-2 { --depth: 26px; }
+.bean-3 { --depth: 10px; } .bean-4 { --depth: 30px; }
+.bean-5 { --depth: 20px; }
+
+/* will-change only while tilting, not blanket */
+.tilt { will-change: auto; }
+.tilt:hover, .tilt:focus-within { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *, .hero-side > *, .hero-product, .hero-features,
+  .basket-bar.pop { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .button, .hero-thumb, .product-card, .roast-card,
+  .product-card img, .roast-card img { transition: none; }
+  .bean { translate: none; }
+}

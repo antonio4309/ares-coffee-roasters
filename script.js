@@ -262,3 +262,66 @@
     if (shop) shop.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   });
 })();
+
+// Motion layer: scroll entrances with stagger, bean parallax, basket pop.
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Scroll entrances — transform/opacity only, once, staggered per group.
+  var targets = document.querySelectorAll(
+    ".section h2, .section .lede, .roast-card, .product-card, " +
+    ".mockup-figure, .device-figure, .menu-table, .story-grid > *, " +
+    ".newsletter form, .basket-bar"
+  );
+  if (!reduced && "IntersectionObserver" in window) {
+    var groups = new Map();
+    targets.forEach(function (el) {
+      var section = el.closest("section") || document.body;
+      var index = groups.get(section) || 0;
+      groups.set(section, index + 1);
+      el.classList.add("reveal");
+      el.style.setProperty("--reveal-delay", Math.min(index, 6) * 80 + "ms");
+    });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(function (el) { observer.observe(el); });
+  }
+
+  // Bean parallax — rAF-throttled, no per-frame allocation.
+  var hero = document.querySelector(".hero-dark");
+  if (hero && !reduced && window.matchMedia("(pointer: fine)").matches) {
+    var ticking = false, px = 0, py = 0;
+    hero.addEventListener("pointermove", function (event) {
+      var rect = hero.getBoundingClientRect();
+      px = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      py = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          hero.style.setProperty("--px", px.toFixed(3));
+          hero.style.setProperty("--py", py.toFixed(3));
+          ticking = false;
+        });
+      }
+    });
+  }
+
+  // Basket pop when an item is added — feedback to the action.
+  var bar = document.querySelector(".basket-bar");
+  if (bar && !reduced) {
+    document.querySelectorAll(".add-to-basket").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        bar.classList.remove("pop");
+        void bar.offsetWidth;
+        bar.classList.add("pop");
+      });
+    });
+  }
+})();
