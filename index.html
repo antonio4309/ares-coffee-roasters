@@ -11,12 +11,12 @@
   <meta property="og:url" content="https://ares-coffee-roasters.vercel.app/">
   <meta property="og:image" content="https://ares-coffee-roasters.vercel.app/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#37452B">
+  <meta name="theme-color" content="#4A5D3F">
   <link rel="icon" href="assets/ares-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213-colours">
+  <link rel="stylesheet" href="styles.css?v=20261213-harbor">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -26,6 +26,10 @@
       <img src="assets/ares-symbol.svg" alt="" width="30" height="38">
       <span translate="no">ARES</span>
     </a>
+    <nav class="header-pills" aria-label="Quick links">
+      <a class="pill-link pill-reserve" href="#reserve">Reserve</a>
+      <a class="pill-link pill-menu" href="#menu">Menu</a>
+    </nav>
     <div class="view-toggle" id="view-toggle" role="group" aria-label="Press to switch between the website and the brand">
       <span class="toggle-pill" aria-hidden="true"></span>
       <button type="button" class="toggle-btn is-active" id="toggle-website" aria-pressed="true">Website</button>
@@ -38,16 +42,21 @@
 
   <main id="main">
   <div id="view-website">
-    <section class="hero" id="top" aria-labelledby="hero-heading">
-      <img class="hero-img" src="assets/boldly/shop.svg" alt="The ARES coffee shop building — curved roof, stone and wood, blue ARES sign and awning, customers at outdoor tables" width="1344" height="756" fetchpriority="high">
-      <div class="hero-panel">
-        <p class="eyebrow eyebrow-dark">ARES Coffee Co. &bull; Athens</p>
-        <h1 id="hero-heading"><span class="hero-line">Boldly</span><span class="hero-line">Brewed.</span></h1>
-        <p class="lede">Espresso and brews from &euro;2.80, bakery warm from the oven, and our Spiced Fig &amp; Dark Cacao whole bean to take home.</p>
+    <section class="hero-band" id="top" aria-labelledby="hero-heading">
+      <div class="meander-band meander-top" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <img class="hero-emblem" src="assets/ares-symbol.svg" alt="" width="54" height="68">
+        <h1 id="hero-heading"><span class="hero-line">Where every cup</span><span class="hero-line">is <em>Boldly Brewed.</em></span></h1>
+        <p class="hero-lede">Specialty espresso, iced coffee, whole-bean pouches and pastries — artisanal Mediterranean roasting, Athens.</p>
         <p class="hero-actions">
-          <a class="btn btn-terracotta" href="#menu">See the menu</a>
-          <button type="button" class="btn btn-olive" data-go-brand>Press the brand</button>
+          <a class="btn btn-cream" href="#reserve">Reserve your table</a>
+          <a class="btn btn-outline-cream" href="#menu">View menu</a>
         </p>
+        <span class="hero-sticker" aria-hidden="true">ARES COFFEE CO. &bull; ATHENS</span>
+      </div>
+      <div class="hero-products" aria-hidden="true">
+        <img class="hero-prod hero-prod-left" src="assets/boldly/cups-pair-cutout.svg" alt="" width="1100" height="830" fetchpriority="high">
+        <img class="hero-prod hero-prod-right" src="assets/boldly/carrier-cutout.svg" alt="" width="920" height="1100" fetchpriority="high">
       </div>
     </section>
 
@@ -61,22 +70,61 @@
       <button type="button" class="marquee-pause" id="marquee-pause" aria-pressed="false" aria-label="Pause the moving ARES strip">Pause</button>
     </div>
 
+    <section class="section editorial" id="about" aria-labelledby="editorial-heading">
+      <div class="wrap editorial-grid">
+        <img class="ed-photo ed-a" src="assets/boldly/barista.svg" alt="Barista in an ARES apron holding a green carrier and an iced cup" width="1200" height="800" loading="lazy">
+        <img class="ed-photo ed-b" src="assets/boldly/cups-carrier-box.svg" alt="Terracotta and cream ARES cups with a kraft carrier box" width="1200" height="800" loading="lazy">
+        <div class="ed-copy">
+          <p class="eyebrow eyebrow-dark">&bull; How coffee should be today &bull;</p>
+          <h2 id="editorial-heading">Boldly brewed<br>for slow moments</h2>
+          <p>ARES was created for good coffee, fresh bakes and small pauses that make the day feel lighter. Every batch is meticulously roasted from hand-selected Arabica beans — every pastry baked with care.</p>
+          <p><button type="button" class="btn btn-olive" data-go-brand>Press the brand</button></p>
+        </div>
+        <img class="ed-photo ed-c" src="assets/boldly/menu-card.svg" alt="Hand holding the ARES menu card inside the shop" width="1100" height="733" loading="lazy">
+        <img class="ed-photo ed-d" src="assets/boldly/donut-cup.svg" alt="Glazed donut in a terracotta ARES bag, and an ARES cup in hand at a wooden table" width="1200" height="800" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section section-terra" id="category" aria-labelledby="category-heading">
+      <div class="wrap center">
+        <p class="eyebrow">&bull; Freshly crafted daily &bull;</p>
+        <h2 id="category-heading">Our category</h2>
+        <p class="section-lede">Our most-loved drinks and bakes, made for slow mornings and easy afternoons.</p>
+        <div class="category-grid">
+          <a class="category" href="#menu">
+            <span class="cat-circle"><img src="assets/boldly/crop-cup-sleeve-harbor.svg" alt="ARES takeaway cup with terracotta warrior sleeve" width="560" height="701" loading="lazy"></span>
+            <span class="cat-name">Hot Coffee</span>
+            <span class="cat-line">Espresso, cortado and flat white, bold and balanced.</span>
+          </a>
+          <a class="category" href="#menu">
+            <span class="cat-circle"><span class="cat-tag">Popular</span><img src="assets/boldly/crop-iced-harbor.svg" alt="Iced ARES coffee in a glass, chilled to perfection" width="560" height="704" loading="lazy"></span>
+            <span class="cat-name">Iced Coffee</span>
+            <span class="cat-line">Cold brew and iced serves, chilled to perfection.</span>
+          </a>
+          <a class="category" href="#products">
+            <span class="cat-circle cat-circle-tint"><img class="cat-cutout" src="assets/boldly/bag-front-cutout.svg" alt="Terracotta ARES whole-bean bag, Spiced Fig and Dark Cacao 500g" width="721" height="1100" loading="lazy"></span>
+            <span class="cat-name">Whole Bean</span>
+            <span class="cat-line">Spiced Fig &amp; Dark Cacao, 500g to take home.</span>
+          </a>
+          <a class="category" href="#menu">
+            <span class="cat-circle"><img src="assets/boldly/crop-croissant-harbor.svg" alt="Butter croissant, warm from the oven" width="560" height="704" loading="lazy"></span>
+            <span class="cat-name">Bakery</span>
+            <span class="cat-line">Croissant, honey sesame ring and dark cacao cookie.</span>
+          </a>
+        </div>
+        <p><a class="btn btn-cream" href="#menu">Our products</a></p>
+      </div>
+    </section>
+
     <section class="section" id="menu" aria-labelledby="menu-heading">
       <div class="wrap">
-        <p class="eyebrow eyebrow-dark">Espresso &amp; brews &bull; Bakery &amp; pastries</p>
-        <h2 id="menu-heading">The menu</h2>
-        <div class="menu-grid">
-          <div class="menu-col">
-            <h3>Espresso &amp; Brews</h3>
-            <ul class="menu-list" id="menu-brews"></ul>
-          </div>
-          <div class="menu-col">
-            <h3>Bakery &amp; Pastries</h3>
-            <ul class="menu-list" id="menu-bakery"></ul>
-            <img class="menu-photo" src="assets/boldly/croissant-bags.svg" alt="Croissants in ARES pastry bags — cream with outlined ARES lettering and olive with the warrior" width="1024" height="1024" loading="lazy">
-          </div>
+        <div class="center">
+          <p class="eyebrow eyebrow-dark">&bull; Our menu &bull;</p>
+          <h2 id="menu-heading">ARES favorites</h2>
+          <p class="section-lede section-lede-dark">Espresso and brews, bakery and pastries — exactly as printed on the ARES menu card, Athens.</p>
         </div>
-        <p class="menu-note">Press <strong>Add</strong> to build your order in the basket. Prices as printed on the ARES menu card.</p>
+        <div class="fav-grid" id="fav-grid"></div>
+        <p class="menu-note center">Press <strong>Add</strong> to build your order in the basket. Payment is not taken on this site.</p>
       </div>
     </section>
 
@@ -109,26 +157,130 @@
       </div>
     </section>
 
-    <section class="section" id="bakery" aria-labelledby="bakery-heading">
-      <div class="wrap split">
-        <div class="split-copy">
-          <p class="eyebrow eyebrow-dark">Bakery &amp; pastries</p>
-          <h2 id="bakery-heading">Warm from the oven</h2>
-          <p>Butter croissant &euro;3.20, honey sesame ring &euro;3.50, dark cacao cookie &euro;3.10 — baked for your roast, bagged in ARES paper.</p>
-          <p><a class="btn btn-terracotta" href="#menu">Order from the menu</a></p>
+    <section class="section section-olive reserve-band" id="reserve" aria-labelledby="reserve-heading">
+      <div class="wrap reserve-grid">
+        <div class="reserve-copy">
+          <p class="eyebrow">&bull; Book your spot &bull;</p>
+          <h2 id="reserve-heading">Reserve<br>your table</h2>
+          <p>Skip the wait — reserve a table and we will have it ready when you arrive. Perfect for morning coffee, afternoon pastries, or a quiet corner to unwind.</p>
+          <ul class="reserve-facts">
+            <li><strong>ARES Coffee Co.</strong><span>Athens</span></li>
+            <li><strong>Menu from &euro;2.80</strong><span>Espresso &amp; brews, bakery &amp; pastries</span></li>
+            <li><strong>Whole bean</strong><span>Spiced Fig &amp; Dark Cacao, 500g</span></li>
+          </ul>
         </div>
-        <img class="split-img" src="assets/boldly/donut-cup.svg" alt="A glazed donut in a terracotta ARES bag held against the sky, and an ARES cup in hand at a wooden table" width="1200" height="800" loading="lazy">
+        <form class="reserve-card" id="reserve-form">
+          <h3>Book a table</h3>
+          <div class="form-row">
+            <label>Date <input type="date" name="date" required></label>
+            <label>Time <input type="time" name="time" required></label>
+          </div>
+          <label>Party size <input type="number" name="party" min="1" max="20" placeholder="Number of guests" required></label>
+          <div class="form-row">
+            <label>First name <input type="text" name="first" autocomplete="given-name" placeholder="Your first name" required></label>
+            <label>Last name <input type="text" name="last" autocomplete="family-name" placeholder="Your last name" required></label>
+          </div>
+          <div class="form-row">
+            <label>Email <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label>Phone <input type="tel" name="phone" autocomplete="tel" placeholder="Your phone"></label>
+          </div>
+          <label>Special requests <textarea name="requests" rows="3" maxlength="300" placeholder="Outdoor seating, high chair, allergies, celebration — let us know!"></textarea></label>
+          <p class="form-hint">Max 300 characters</p>
+          <button type="submit" class="btn btn-terracotta form-submit">Request a table</button>
+          <p class="form-status" id="reserve-status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
-    <section class="section section-cream-dark" id="story" aria-labelledby="story-heading">
-      <div class="wrap split split-reverse">
-        <img class="split-img" src="assets/boldly/menu-card.svg" alt="Hand holding the ARES menu card inside the shop, menu boards and counter behind" width="1100" height="733" loading="lazy">
-        <div class="split-copy">
-          <p class="eyebrow eyebrow-dark">Our story</p>
-          <h2 id="story-heading">ARES Coffee Co.<br>Athens</h2>
-          <p>Born from an ancient passion for crafting bold flavors, ARES brings the spirit of artisanal Mediterranean coffee roasting to your cup. Every batch is meticulously roasted using hand-selected Arabica beans, naturally infusing the rich, warmth of spiced fig and dark cacao for an intense yet balanced coffee experience.</p>
-          <p><button type="button" class="btn btn-olive" data-go-brand>See the brand</button></p>
+    <section class="section" id="combos" aria-labelledby="combos-heading">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow eyebrow-dark">&bull; Best combo &bull;</p>
+          <h2 id="combos-heading">Better together</h2>
+          <p class="section-lede section-lede-dark">Find the perfect coffee and bakery match for your ARES moment.</p>
+        </div>
+        <div class="combo-grid">
+          <article class="combo-card">
+            <span class="combo-num" aria-hidden="true">1</span>
+            <img src="assets/boldly/croissant-bags.svg" alt="Croissants in ARES pastry bags" width="1024" height="1024" loading="lazy">
+            <h3>Espresso + Croissant</h3>
+            <p>A bold espresso with a warm butter croissant.</p>
+            <p class="combo-foot"><strong>&euro;6.00</strong><button type="button" class="add-btn" data-add="combo-espresso-croissant">Add combo</button></p>
+          </article>
+          <article class="combo-card">
+            <span class="combo-num" aria-hidden="true">2</span>
+            <img src="assets/boldly/crop-cookies-harbor.svg" alt="Stack of dark cacao cookies, baked for your roast" width="560" height="704" loading="lazy">
+            <h3>Flat White + Cookie</h3>
+            <p>Silky flat white with a dark cacao cookie.</p>
+            <p class="combo-foot"><strong>&euro;6.70</strong><button type="button" class="add-btn" data-add="combo-flatwhite-cookie">Add combo</button></p>
+          </article>
+          <article class="combo-card">
+            <span class="combo-num" aria-hidden="true">3</span>
+            <img src="assets/boldly/donut-cup.svg" alt="Honey-glazed ring in a terracotta ARES bag and an ARES cup in hand" width="1200" height="800" loading="lazy">
+            <h3>Spiced Fig Latte + Honey Ring</h3>
+            <p>Our signature latte with a honey sesame ring.</p>
+            <p class="combo-foot"><strong>&euro;7.90</strong><button type="button" class="add-btn" data-add="combo-latte-ring">Add combo</button></p>
+          </article>
+        </div>
+        <p class="center"><a class="btn btn-olive" href="#menu">Explore the menu</a></p>
+      </div>
+    </section>
+
+    <section class="section section-terra story-band" id="story" aria-labelledby="story-heading">
+      <p class="ghost-ares" aria-hidden="true">ARES</p>
+      <div class="wrap center">
+        <p class="eyebrow">&bull; Printed on every bag &bull;</p>
+        <h2 id="story-heading" class="story-quote">&ldquo;Born from an ancient passion for crafting bold flavors&hellip;&rdquo;</h2>
+        <div class="story-cards">
+          <article class="story-card">
+            <h3>Our Story</h3>
+            <p>ARES brings the spirit of artisanal Mediterranean coffee roasting to your cup — every batch meticulously roasted from hand-selected Arabica beans.</p>
+          </article>
+          <article class="story-card">
+            <h3>Ingredients</h3>
+            <p>100% roasted Arabica coffee beans, natural spiced fig &amp; dark cacao essence — intense yet balanced.</p>
+          </article>
+          <article class="story-card">
+            <h3>Brew Guide</h3>
+            <p>For best results: use 60g of freshly ground coffee per 1L of filtered water. Adjust to taste.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="wrap center">
+        <p class="eyebrow eyebrow-dark">&bull; ARES Coffee &bull;</p>
+        <h2 id="gallery-heading">Your ARES</h2>
+        <p class="section-lede section-lede-dark">Built around good coffee, fresh bakes, and slower moments that make the day feel lighter.</p>
+        <div class="gallery-grid">
+          <img src="assets/boldly/social-grid.svg" alt="Nine-panel ARES social grid — donuts, cups, croissant, customers, ARES repeat, iced coffee and cookies" width="895" height="1120" loading="lazy">
+          <img src="assets/boldly/barista.svg" alt="Barista in an ARES apron holding a green carrier and an iced cup" width="1200" height="800" loading="lazy">
+          <img src="assets/boldly/croissant-bags.svg" alt="Croissants in cream and olive ARES pastry bags" width="1024" height="1024" loading="lazy">
+          <img src="assets/boldly/menu-card.svg" alt="Hand holding the ARES menu card inside the shop" width="1100" height="733" loading="lazy">
+        </div>
+        <p><a class="btn btn-terracotta" href="#products">Our products</a></p>
+      </div>
+    </section>
+
+    <section class="section section-cream-dark" id="visit" aria-labelledby="visit-heading">
+      <div class="wrap visit-grid">
+        <figure class="visit-photo">
+          <img src="assets/boldly/shop.svg" alt="The ARES coffee shop building — curved roof, stone and wood, customers at outdoor tables" width="1344" height="756" loading="lazy">
+          <figcaption>ARES COFFEE CO. &bull; ATHENS</figcaption>
+        </figure>
+        <div class="visit-copy">
+          <h2 id="visit-heading">Make time<br>for ARES</h2>
+          <p>Join the thousands who have discovered what a great cup can do. Reserve your table today and taste the ARES difference — Boldly Brewed.</p>
+          <p class="visit-actions">
+            <a class="btn btn-terracotta" href="#reserve">Reserve your table</a>
+            <a class="btn btn-olive" href="#menu">View menu</a>
+          </p>
+          <ul class="visit-ticks">
+            <li>Fresh bakes</li>
+            <li>Whole bean</li>
+            <li>Boldly Brewed.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -200,13 +352,38 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p class="footer-ares" translate="no">ARES</p>
-      <p>Boldly Brewed. &bull; ARES Coffee Co. &bull; Athens</p>
-      <p class="footer-actions">
-        <button type="button" class="btn btn-cream" data-go-website>Website</button>
-        <button type="button" class="btn btn-outline-cream" data-go-brand>Brand</button>
-      </p>
+    <div class="meander-band" aria-hidden="true"></div>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <p class="footer-brand-name"><img src="assets/ares-symbol.svg" alt="" width="26" height="33"> ARES</p>
+        <p>Coffee, bakes, and a little more time. ARES is your pause from the rush — slow brews, fresh bakes, and moments that matter.</p>
+        <p class="footer-news-label">Stay in the loop</p>
+        <form class="newsletter" id="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required>
+          <button type="submit" class="btn btn-cream">Join</button>
+        </form>
+        <p class="form-status form-status-light" id="newsletter-status" aria-live="polite"></p>
+      </div>
+      <nav class="footer-links" aria-label="Explore">
+        <a href="#about">About us</a>
+        <a href="#menu">Our menu</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#combos">Best combo</a>
+        <a href="#story">Our story</a>
+      </nav>
+      <nav class="footer-links" aria-label="Views">
+        <button type="button" data-go-website>Website</button>
+        <button type="button" data-go-brand>Brand</button>
+        <a href="#products">Products</a>
+        <a href="#gallery">Your ARES</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </div>
+    <p class="footer-ares" translate="no" aria-hidden="true">ARES</p>
+    <div class="wrap footer-base">
+      <p>&copy; 2026 ARES Coffee Co. Coffee, bakes, and a little more time.</p>
+      <p>Boldly Brewed. &bull; Athens</p>
     </div>
   </footer>
 
@@ -232,6 +409,6 @@
     <p><button type="button" class="btn btn-olive" id="basket-clear">Clear basket</button></p>
   </dialog>
 
-  <script src="script.js?v=20261213-colours"></script>
+  <script src="script.js?v=20261213-harbor"></script>
 </body>
 </html>

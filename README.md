@@ -5,9 +5,15 @@ building, packaging, pastry bags, social grid and Athens menu card.
 Olive, terracotta and cream, Greek meander trim, ARES repeat.
 
 Press **Website | Brand** at the top to switch views:
-- Website — shop hero, menu with basket (€, as printed on the menu card),
-  pressable products (the Spiced Fig & Dark Cacao bag turns front / angle /
-  back / side), bakery, story.
+- Website — Harbor-structure flow in ARES brand (olive hero with cut-out
+  cups, editorial collage, category circles, ARES favorites = the 9 menu-card
+  items with basket, pressable products — the Spiced Fig & Dark Cacao bag
+  turns front / angle / back / side — reserve form (honest: requests open
+  soon, nothing sent), Better Together combos at summed menu prices, story
+  band from the bag, Your ARES gallery, Make Time for ARES with the shop
+  photo, olive footer with honest newsletter). Exact colours #C85A32 /
+  #4A5D3F / #F5EFE6, Playfair Display + Plus Jakarta Sans. No fake
+  reviews/ratings/address/hours.
 - Brand — packaging on the counter, colour system (press to copy hex),
   meander pattern, social grid, Our Story as printed on the bag.
 

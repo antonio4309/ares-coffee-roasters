@@ -67,46 +67,72 @@
 
   /* ---------- Menu + basket ---------- */
   var MENU = [
-    { id: "espresso", name: "Espresso", price: 2.80, group: "brews" },
-    { id: "americano", name: "Americano", price: 3.20, group: "brews" },
-    { id: "cortado", name: "Cortado", price: 3.40, group: "brews" },
-    { id: "flat-white", name: "Flat White", price: 3.60, group: "brews" },
-    { id: "spiced-fig-latte", name: "Spiced Fig & Cacao Latte", price: 4.40, group: "brews" },
-    { id: "cold-brew", name: "Cold Brew", price: 3.90, group: "brews" },
-    { id: "honey-sesame-ring", name: "Honey Sesame Ring", price: 3.50, group: "bakery" },
-    { id: "butter-croissant", name: "Butter Croissant", price: 3.20, group: "bakery" },
-    { id: "dark-cacao-cookie", name: "Dark Cacao Cookie", price: 3.10, group: "bakery" }
+    { id: "espresso", name: "Espresso", price: 2.80, desc: "Short, bold and intense — the ARES way to start.", img: "assets/boldly/crop-cup-sleeve-harbor.svg", w: 560, h: 701, alt: "ARES takeaway cup with terracotta warrior sleeve" },
+    { id: "americano", name: "Americano", price: 3.20, desc: "Long and smooth, roasted for slow mornings.", img: "assets/boldly/crop-man-cup-harbor.svg", w: 560, h: 706, alt: "Customer holding an ARES cup at the counter" },
+    { id: "cortado", name: "Cortado", price: 3.40, desc: "Espresso softened with warm milk, perfectly balanced.", img: "assets/boldly/cups-pair-cutout.svg", w: 1100, h: 830, alt: "Terracotta and cream ARES cups side by side", cutout: "fav-tint-olive", tag: "Popular" },
+    { id: "flat-white", name: "Flat White", price: 3.60, desc: "Velvety milk over a double shot. Creamy and bold.", img: "assets/boldly/crop-woman-cup-harbor.svg", w: 560, h: 706, alt: "Customer enjoying an ARES coffee and croissant" },
+    { id: "spiced-fig-latte", name: "Spiced Fig & Cacao Latte", price: 4.40, desc: "Our signature — spiced fig and dark cacao warmth.", img: "assets/boldly/bag-front-cutout.svg", w: 721, h: 1100, alt: "Terracotta ARES bag, Spiced Fig and Dark Cacao", cutout: "fav-tint-terra", tag: "Popular" },
+    { id: "cold-brew", name: "Cold Brew", price: 3.90, desc: "Slow-steeped and served over ice. Chilled to perfection.", img: "assets/boldly/crop-iced-harbor.svg", w: 560, h: 704, alt: "Iced ARES coffee in a glass", tag: "Popular" },
+    { id: "honey-sesame-ring", name: "Honey Sesame Ring", price: 3.50, desc: "Glazed in golden honey, baked for your roast.", img: "assets/boldly/crop-donuts-harbor.svg", w: 560, h: 704, alt: "Stack of honey-glazed rings" },
+    { id: "butter-croissant", name: "Butter Croissant", price: 3.20, desc: "Flaky, buttery and warm from the oven.", img: "assets/boldly/crop-croissant-harbor.svg", w: 560, h: 704, alt: "Butter croissant, warm from the oven" },
+    { id: "dark-cacao-cookie", name: "Dark Cacao Cookie", price: 3.10, desc: "Soft centre, dark cacao chunks, baked daily.", img: "assets/boldly/crop-cookies-harbor.svg", w: 560, h: 704, alt: "Stack of dark cacao cookies" }
+  ];
+  var COMBOS = [
+    { id: "combo-espresso-croissant", name: "Espresso + Croissant combo", price: 6.00 },
+    { id: "combo-flatwhite-cookie", name: "Flat White + Cookie combo", price: 6.70 },
+    { id: "combo-latte-ring", name: "Spiced Fig Latte + Honey Ring combo", price: 7.90 }
   ];
   var basket = {}; // id -> qty
 
-  function itemById(id) { return MENU.find(function (m) { return m.id === id; }); }
+  function itemById(id) { return MENU.concat(COMBOS).find(function (m) { return m.id === id; }); }
+
+  function addToBasket(id, btn) {
+    basket[id] = (basket[id] || 0) + 1;
+    renderBasket(true);
+    if (btn) {
+      var label = btn.textContent;
+      btn.textContent = "Added";
+      btn.classList.remove("is-added");
+      void btn.offsetWidth;
+      btn.classList.add("is-added");
+      setTimeout(function () { btn.textContent = label; btn.classList.remove("is-added"); }, 900);
+    }
+  }
 
   function renderMenu() {
+    var grid = document.getElementById("fav-grid");
     MENU.forEach(function (m) {
-      var li = document.createElement("li");
-      li.className = "menu-item";
-      var name = document.createElement("span");
-      name.className = "menu-item-name";
-      name.textContent = m.name;
+      var card = document.createElement("article");
+      card.className = "fav-card";
+      var wrap = document.createElement("div");
+      wrap.className = "fav-img-wrap";
+      var img = document.createElement("img");
+      img.src = m.img; img.alt = m.alt; img.width = m.w; img.height = m.h; img.loading = "lazy";
+      if (m.cutout) img.className = "fav-cutout " + m.cutout;
+      wrap.appendChild(img);
+      if (m.tag) {
+        var tag = document.createElement("span");
+        tag.className = "fav-tag"; tag.textContent = m.tag;
+        wrap.appendChild(tag);
+      }
+      var body = document.createElement("div");
+      body.className = "fav-body";
+      var h = document.createElement("h3"); h.textContent = m.name;
+      var d = document.createElement("p"); d.className = "fav-desc"; d.textContent = m.desc;
+      var foot = document.createElement("p"); foot.className = "fav-foot";
       var price = document.createElement("span");
-      price.className = "menu-item-price";
-      price.textContent = fmt.format(m.price);
+      price.className = "fav-price"; price.textContent = fmt.format(m.price);
       var add = document.createElement("button");
-      add.type = "button";
-      add.className = "add-btn";
-      add.textContent = "Add";
+      add.type = "button"; add.className = "add-btn"; add.textContent = "Add";
       add.setAttribute("aria-label", "Add " + m.name + " to basket, " + fmt.format(m.price));
-      add.addEventListener("click", function () {
-        basket[m.id] = (basket[m.id] || 0) + 1;
-        renderBasket(true);
-        add.textContent = "Added";
-        add.classList.remove("is-added");
-        void add.offsetWidth;
-        add.classList.add("is-added");
-        setTimeout(function () { add.textContent = "Add"; add.classList.remove("is-added"); }, 900);
-      });
-      li.append(name, price, add);
-      document.getElementById(m.group === "brews" ? "menu-brews" : "menu-bakery").appendChild(li);
+      add.addEventListener("click", function () { addToBasket(m.id, add); });
+      foot.append(price, add);
+      body.append(h, d, foot);
+      card.append(wrap, body);
+      grid.appendChild(card);
+    });
+    document.querySelectorAll("[data-add]").forEach(function (btn) {
+      btn.addEventListener("click", function () { addToBasket(btn.getAttribute("data-add"), btn); });
     });
   }
 
@@ -252,6 +278,38 @@
   dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener("close", function () { if (lastOpener) lastOpener.focus(); });
 
+  /* ---------- Honest forms (nothing is sent anywhere) ---------- */
+  var reserveForm = document.getElementById("reserve-form");
+  if (reserveForm) {
+    reserveForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("reserve-status").textContent =
+        "Table requests open soon — your request has not been sent. Please order at the counter for now.";
+    });
+  }
+  var newsletterForm = document.getElementById("newsletter-form");
+  if (newsletterForm) {
+    newsletterForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("newsletter-status").textContent =
+        "Newsletter sign-up opens soon — your email has not been sent or stored.";
+    });
+  }
+
+  /* Section anchors always land on the Website view */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var hash = a.getAttribute("href");
+    if (hash.length < 2 || hash === "#brand" || hash === "#website") return;
+    a.addEventListener("click", function (e) {
+      var target = document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      if (currentView !== "website") showView("website", true);
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      try { history.replaceState(null, "", hash); } catch (err) {}
+    });
+  });
+
   /* ---------- Colour copy ---------- */
   var copyStatus = document.getElementById("copy-status");
   document.querySelectorAll("[data-copy]").forEach(function (sw) {
@@ -277,7 +335,9 @@
   /* ---------- Scroll reveals (once, progressive enhancement) ---------- */
   if (!reducedMotion && "IntersectionObserver" in window) {
     var revealTargets = document.querySelectorAll(
-      ".section .eyebrow, .section h2, .menu-col, .menu-photo, .menu-note," +
+      ".section .eyebrow, .section h2, .menu-note, .ed-photo, .ed-copy p," +
+      ".category, .fav-card, .combo-card, .story-card, .gallery-grid img," +
+      ".reserve-copy, .reserve-card, .visit-photo, .visit-copy," +
       ".product-card, .split-copy, .split-img, .brand-grid img, .swatch," +
       ".copy-status, .meander-band, .system-note, .brand-hero .eyebrow," +
       ".brand-hero .lede, .brand-hero .btn, .footer-ares, .site-footer p"
