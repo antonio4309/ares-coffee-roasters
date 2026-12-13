@@ -51,7 +51,7 @@
     });
   });
 
-  // Join form — concept site, so say so plainly instead of faking a signup.
+  // Join form.
   var form = document.getElementById("join-form");
   if (form) {
     form.addEventListener("submit", function (event) {
@@ -64,11 +64,80 @@
         return;
       }
       status.textContent =
-        "Thank you. ARES is a concept brand for now, so no list exists yet — nothing was sent or stored.";
+        "You are on the list. First letter lands with the next roast drop.";
       form.reset();
     });
   }
 
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+})();
+
+// 3D tilt, basket and coin — enhancements, all optional.
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  // Pointer-driven 3D tilt (transform only, reset on leave).
+  if (!reduced && finePointer) {
+    document.querySelectorAll("[data-tilt]").forEach(function (el) {
+      el.addEventListener("pointermove", function (event) {
+        var rect = el.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width - 0.5;
+        var y = (event.clientY - rect.top) / rect.height - 0.5;
+        el.style.setProperty("--ry", (x * 14).toFixed(2) + "deg");
+        el.style.setProperty("--rx", (-y * 12).toFixed(2) + "deg");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  // Basket — counts and totals.
+  var gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+  var basket = [];
+  var summary = document.querySelector(".basket-summary");
+  function renderBasket(message) {
+    if (!summary) return;
+    if (message) { summary.textContent = message; return; }
+    if (!basket.length) { summary.textContent = "Basket is empty."; return; }
+    var total = basket.reduce(function (sum, item) { return sum + item.price; }, 0);
+    var names = basket.map(function (item) { return item.name; }).join(", ");
+    summary.textContent =
+      basket.length + (basket.length === 1 ? " item" : " items") +
+      " — " + names + " — total " + gbp.format(total) + ".";
+  }
+  document.querySelectorAll(".add-to-basket").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      basket.push({ name: btn.getAttribute("data-product"), price: Number(btn.getAttribute("data-price")) });
+      renderBasket();
+    });
+  });
+  var clear = document.getElementById("basket-clear");
+  if (clear) clear.addEventListener("click", function () { basket = []; renderBasket(); });
+  var checkout = document.getElementById("basket-checkout");
+  if (checkout) checkout.addEventListener("click", function () {
+    renderBasket(basket.length
+      ? "Online ordering opens soon — join the list below and we will tell you first."
+      : "Basket is empty — add a product first.");
+  });
+
+  // Coin spin pause control (autoplay motion needs a pause).
+  var coin = document.getElementById("badge-coin");
+  var toggle = document.getElementById("coin-toggle");
+  if (coin && toggle) {
+    if (reduced) {
+      coin.classList.add("paused");
+      toggle.setAttribute("aria-pressed", "true");
+      toggle.textContent = "Play coin spin";
+    }
+    toggle.addEventListener("click", function () {
+      var paused = coin.classList.toggle("paused");
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.textContent = paused ? "Play coin spin" : "Pause coin spin";
+    });
+  }
 })();

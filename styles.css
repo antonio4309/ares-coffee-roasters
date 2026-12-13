@@ -286,3 +286,123 @@ button, a, input { touch-action: manipulation; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* 3D tilt — pointer-driven via --rx/--ry, transform/opacity only */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  will-change: transform;
+}
+.tilt:focus-within {
+  --rx: 2deg; --ry: -3deg;
+  box-shadow: 0 24px 44px rgba(21, 17, 16, 0.22);
+}
+
+/* Roast photos */
+.roast-photo {
+  display: block; width: 100%; height: 340px; object-fit: cover;
+  object-position: center 30%; border-radius: 10px;
+}
+
+/* Shop */
+.product-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 1.4rem;
+}
+.product-card {
+  border: 2px solid var(--ink); border-radius: var(--radius);
+  background: #fbf7ee; padding: 1.1rem; min-width: 0;
+  display: flex; flex-direction: column;
+}
+.product-card:hover { box-shadow: 0 26px 48px rgba(21, 17, 16, 0.24); }
+.product-card img {
+  width: 100%; height: 250px; object-fit: cover; object-position: center 32%;
+  border-radius: 10px; transform: translateZ(34px);
+}
+.product-card h3 { transform: translateZ(22px); }
+.product-card .price { margin: 0.2rem 0 0.9rem; }
+.product-card .button { margin-top: auto; text-align: center; transform: translateZ(26px); }
+
+.basket-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.8rem 1.4rem; margin-top: 1.6rem; padding: 1rem 1.2rem;
+  border: 2px solid var(--bronze); border-radius: var(--radius);
+  background: var(--parchment-deep);
+}
+.basket-summary { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.basket-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
+
+/* Mockups */
+.mockup-figure { margin: 0 0 2.4rem; }
+.mockup-figure img {
+  width: 100%; height: auto; border-radius: var(--radius);
+  border: 2px solid var(--ink); display: block;
+}
+.mockup-figure figcaption, .device-figure figcaption {
+  margin-top: 0.7rem; font-style: italic; text-align: center;
+}
+.device-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 2rem; align-items: start;
+}
+.device-figure { margin: 0; text-align: center; min-width: 0; }
+
+.laptop { max-width: 420px; margin: 0 auto; }
+.laptop-screen {
+  border: 10px solid var(--ink); border-bottom-width: 14px; border-radius: 16px 16px 0 0;
+  background: var(--parchment); aspect-ratio: 16 / 11;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.25rem; padding: 1rem;
+}
+.laptop-base {
+  height: 14px; background: var(--ink); border-radius: 0 0 18px 18px;
+  margin: 0 -18px; transform: rotateX(38deg); transform-origin: top;
+}
+.phone {
+  max-width: 200px; margin: 0 auto; border: 9px solid var(--ink);
+  border-radius: 34px; background: var(--parchment); overflow: hidden;
+}
+.phone-screen {
+  aspect-ratio: 9 / 17; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.45rem; padding: 1rem;
+}
+.mini-brand { font-family: Cinzel, serif; font-weight: 900; font-size: 1.7rem; letter-spacing: 0.18em; }
+.mini-sub { letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.75rem; color: var(--bronze-text); font-weight: 700; }
+.mini-motto { font-family: Cinzel, serif; font-weight: 700; color: var(--crimson); letter-spacing: 0.1em; }
+.mini-price { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mini-button {
+  background: var(--crimson); color: var(--parchment); border-radius: 999px;
+  padding: 0.45rem 1.1rem; font-family: Cinzel, serif; font-weight: 700; font-size: 0.85rem;
+}
+
+/* Spinning badge coin */
+.coin-scene { perspective: 900px; display: grid; place-items: center; min-height: 260px; }
+.coin {
+  position: relative; width: 210px; height: 210px;
+  transform-style: preserve-3d;
+  animation: coin-spin 9s linear infinite;
+}
+.coin.paused { animation-play-state: paused; }
+@keyframes coin-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+.coin-face {
+  position: absolute; inset: 0; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.2rem; backface-visibility: hidden;
+  border: 3px solid var(--bronze);
+  font-family: Cinzel, serif; font-weight: 900; letter-spacing: 0.2em;
+}
+.coin-front { background: var(--parchment-deep); color: var(--ink); }
+.coin-back {
+  background: var(--ink); color: var(--parchment);
+  transform: rotateY(180deg); text-align: center; line-height: 1.5;
+}
+.coin-toggle { margin-left: 0.6rem; padding: 0.4rem 1rem; font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .coin { animation: none; }
+  .tilt { transform: none; }
+}

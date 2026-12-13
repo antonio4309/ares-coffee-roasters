@@ -3,8 +3,8 @@
 A Greek-inspired concept coffee brand site — parchment, espresso black,
 ancient bronze and crimson, with the ARES Spartan helmet as the core mark.
 
-**Concept brand / portfolio piece.** Not a trading coffee shop; the menu and
-all prices are samples, labelled as such on the page.
+Shopfront site: product line-up with basket, menu board, brand range
+gallery, 3D tilt cards and a spinning badge coin.
 
 ## Stack
 

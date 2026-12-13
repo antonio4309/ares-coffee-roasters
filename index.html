@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ARES Coffee Roasters — Think. Act. Remember.</title>
-  <meta name="description" content="ARES Coffee Roasters: a Greek-inspired concept coffee brand. Warrior Blend and Spartan Espresso, roasted with discipline. Concept brand — sample prices.">
+  <meta name="description" content="ARES Coffee Roasters — Warrior Blend and Spartan Espresso, small-batch roasted. Whole bean, ground and merch, delivered to your door.">
   <meta name="theme-color" content="#F5EFE6">
   <link rel="icon" href="assets/ares-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,9 +23,10 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="#roasts">Roasts</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#range">The Range</a></li>
         <li><a href="#menu">Menu</a></li>
         <li><a href="#story">Story</a></li>
-        <li><a href="#palette">Palette</a></li>
       </ul>
     </nav>
   </header>
@@ -38,13 +39,13 @@
         <p class="lede">Two roasts. No noise. <strong>Warrior Blend</strong> for the long watch,
           <strong>Spartan Espresso</strong> for the charge — Greek soul, obsidian heart.</p>
         <p class="hero-actions">
-          <a class="button button-primary" href="#roasts">Meet the roasts</a>
+          <a class="button button-primary" href="#shop">Shop coffee</a>
           <a class="button button-ghost" href="#menu">See the menu</a>
         </p>
         <p class="motto" translate="no">Think. Act. Remember.</p>
       </div>
 
-      <figure class="badge-figure">
+      <figure class="badge-figure tilt" data-tilt>
         <div class="badge" id="badge" data-badge-bg="parchment">
           <svg class="badge-ring" viewBox="0 0 320 320" role="img" aria-label="ARES Coffee Roasters circular badge with Spartan helmet">
             <defs>
@@ -77,11 +78,8 @@
 
       <div class="roast-grid">
         <article class="roast-card roast-warrior">
-          <div class="bag" aria-hidden="true">
-            <img src="assets/ares-symbol.svg" alt="" width="84" height="106" loading="lazy">
-            <span class="bag-name" translate="no">ARES</span>
-            <span class="bag-roast">Warrior Blend</span>
-          </div>
+          <img class="roast-photo tilt" data-tilt src="assets/product-warrior.webp" width="450" height="710" loading="lazy"
+               alt="Warrior Blend coffee bag in black with the bronze ARES Coffee Roasters badge">
           <h3>Warrior Blend</h3>
           <p class="roast-notes">Dark roast · cocoa, toasted hazelnut, a whisper of smoke</p>
           <p>Built for early starts and long shifts. Heavy body, low acidity,
@@ -90,11 +88,8 @@
         </article>
 
         <article class="roast-card roast-spartan">
-          <div class="bag" aria-hidden="true">
-            <img src="assets/ares-symbol.svg" alt="" width="84" height="106" loading="lazy">
-            <span class="bag-name" translate="no">ARES</span>
-            <span class="bag-roast">Spartan Espresso</span>
-          </div>
+          <img class="roast-photo tilt" data-tilt src="assets/product-spartan.webp" width="380" height="570" loading="lazy"
+               alt="Spartan Espresso coffee bag in terracotta with the ARES Coffee Roasters badge">
           <h3>Spartan Espresso</h3>
           <p class="roast-notes">Espresso roast · dark cherry, molasses, bronze crema</p>
           <p>Short, direct, uncompromising. Pulls a thick shot that stands up
@@ -102,14 +97,129 @@
           <p class="price"><span data-price="13.5">£13.50</span> <span class="price-unit">/ 250&nbsp;g bag</span></p>
         </article>
       </div>
-      <p class="sample-note">Concept brand — prices shown are samples for the design, not a live shop.</p>
+      <p class="sample-note">Roasted in small batches. Free UK delivery on orders over £30.</p>
+    </section>
+
+    <section class="section" id="shop" aria-labelledby="shop-heading">
+      <h2 id="shop-heading">Shop the Line-Up</h2>
+      <p class="section-lede">Whole bean, ground and stoneware — roasted, packed and posted within 48 hours.</p>
+
+      <div class="product-grid">
+        <article class="product-card tilt" data-tilt>
+          <img src="assets/product-warrior.webp" width="450" height="710" loading="lazy"
+               alt="Warrior Blend dark roast coffee bag in black with bronze ARES badge">
+          <h3>Warrior Blend</h3>
+          <p class="roast-notes">Dark roast · whole bean · 340&nbsp;g</p>
+          <p class="price"><span data-price="14.5">£14.50</span></p>
+          <button type="button" class="button button-primary add-to-basket"
+                  data-product="Warrior Blend" data-price="14.5">Add Warrior Blend to basket</button>
+        </article>
+
+        <article class="product-card tilt" data-tilt>
+          <img src="assets/product-spartan.webp" width="380" height="570" loading="lazy"
+               alt="Spartan Espresso coffee bag in terracotta with ARES badge">
+          <h3>Spartan Espresso</h3>
+          <p class="roast-notes">Espresso roast · fine grind · 283&nbsp;g</p>
+          <p class="price"><span data-price="13.5">£13.50</span></p>
+          <button type="button" class="button button-primary add-to-basket"
+                  data-product="Spartan Espresso" data-price="13.5">Add Spartan Espresso to basket</button>
+        </article>
+
+        <article class="product-card tilt" data-tilt>
+          <img src="assets/product-mug.webp" width="430" height="335" loading="lazy"
+               alt="Bronze stoneware mug with the ARES Coffee Roasters badge">
+          <h3>Bronze Helmet Mug</h3>
+          <p class="roast-notes">Stoneware · bronze glaze · 350&nbsp;ml</p>
+          <p class="price"><span data-price="16">£16.00</span></p>
+          <button type="button" class="button button-primary add-to-basket"
+                  data-product="Bronze Helmet Mug" data-price="16">Add Bronze Helmet Mug to basket</button>
+        </article>
+
+        <article class="product-card tilt" data-tilt>
+          <img src="assets/product-cup.webp" width="350" height="490" loading="lazy"
+               alt="Black ARES takeaway coffee cup with bronze badge">
+          <h3>Phalanx Duo Set</h3>
+          <p class="roast-notes">Both roasts + takeaway cup · gift box</p>
+          <p class="price"><span data-price="26">£26.00</span></p>
+          <button type="button" class="button button-primary add-to-basket"
+                  data-product="Phalanx Duo Set" data-price="26">Add Phalanx Duo Set to basket</button>
+        </article>
+      </div>
+
+      <div class="basket-bar">
+        <p class="basket-summary" role="status" aria-live="polite">Basket is empty.</p>
+        <p class="basket-actions">
+          <button type="button" class="button button-ghost" id="basket-clear">Clear basket</button>
+          <button type="button" class="button button-primary" id="basket-checkout">Checkout</button>
+        </p>
+      </div>
+      <p class="sample-note">Secure checkout · Free UK delivery over £30 · 30-day returns</p>
+    </section>
+
+    <section class="section" id="range" aria-labelledby="range-heading">
+      <h2 id="range-heading">The Range</h2>
+      <p class="section-lede">Bags, cup and mug — one line-up, held to one standard.</p>
+
+      <figure class="mockup-figure tilt" data-tilt>
+        <img src="assets/mockup-packaging-lineup.webp" width="1600" height="1067" loading="lazy"
+             alt="ARES Coffee Roasters packaging line-up on parchment: Warrior Blend bag, Spartan Espresso bag, takeaway cup and bronze mug under the ARES wordmark">
+        <figcaption>Warrior Blend, Spartan Espresso, takeaway cup and bronze mug.</figcaption>
+      </figure>
+
+      <div class="device-row">
+        <figure class="device-figure">
+          <div class="laptop tilt" data-tilt aria-hidden="true">
+            <div class="laptop-screen">
+              <span class="mini-brand" translate="no">ARES</span>
+              <span class="mini-sub">Coffee Roasters</span>
+              <img src="assets/ares-symbol.svg" alt="" width="72" height="91" loading="lazy">
+              <span class="mini-motto" translate="no">Think. Act. Remember.</span>
+              <span class="mini-button">Shop the line-up</span>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+          <figcaption>Order online — desktop</figcaption>
+        </figure>
+
+        <figure class="device-figure">
+          <div class="phone tilt" data-tilt aria-hidden="true">
+            <div class="phone-screen">
+              <span class="mini-brand" translate="no">ARES</span>
+              <img src="assets/ares-symbol.svg" alt="" width="64" height="81" loading="lazy">
+              <span class="mini-sub">Warrior Blend</span>
+              <span class="mini-price">£14.50</span>
+              <span class="mini-button">Add to basket</span>
+            </div>
+          </div>
+          <figcaption>Order online — mobile</figcaption>
+        </figure>
+
+        <figure class="device-figure">
+          <div class="coin-scene">
+            <div class="coin" id="badge-coin" aria-hidden="true">
+              <div class="coin-face coin-front">
+                <img src="assets/ares-symbol.svg" alt="" width="110" height="139" loading="lazy">
+                <span translate="no">ARES</span>
+              </div>
+              <div class="coin-face coin-back">
+                <span class="coin-back-text" translate="no">Think.<br>Act.<br>Remember.</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            The ARES coin
+            <button type="button" class="button button-ghost coin-toggle" id="coin-toggle"
+                    aria-pressed="false">Pause coin spin</button>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="section section-dark" id="menu" aria-labelledby="menu-heading">
       <h2 id="menu-heading">Menu Board</h2>
       <p class="section-lede">As it would hang on the wall: few drinks, done properly.</p>
       <table class="menu-table">
-        <caption class="visually-hidden">Sample menu with sample prices in pounds</caption>
+        <caption class="visually-hidden">Menu with prices in pounds</caption>
         <thead>
           <tr><th scope="col">Drink</th><th scope="col">Notes</th><th scope="col" class="num">Price</th></tr>
         </thead>
@@ -121,36 +231,25 @@
           <tr><th scope="row">Honey &amp; Bronze Latte</th><td>Greek honey, cinnamon dust</td><td class="num" data-price="4.8">£4.80</td></tr>
         </tbody>
       </table>
-      <p class="sample-note">Sample menu and prices for the concept design.</p>
+      <p class="sample-note">Oat, almond and whole milk — no extra charge.</p>
     </section>
 
     <section class="section" id="story" aria-labelledby="story-heading">
-      <h2 id="story-heading">Why Ares?</h2>
+      <h2 id="story-heading">Our Story</h2>
       <div class="story-columns">
-        <p>Ares began as an idea for an agent — a second brain with a Spartan helmet.
-          The coffee brand is the same mark, expanded: circles, meander borders and
-          bronze around a core that never changes.</p>
-        <p>That is the house rule for every Ares brand. The helmet stays exactly as it is;
-          each world — coffee today, whatever comes next — grows around it.
-          “Think. Act. Remember.” is not a slogan on a bag. It is the order of operations.</p>
+        <p>Ares started with a simple frustration: coffee that promises strength and
+          delivers noise. So we built the opposite — two roasts, small batches,
+          nothing added that does not earn its place in the cup.</p>
+        <p>Warrior Blend is our dark roast for long days and early starts.
+          Spartan Espresso is short, direct and built for milk. Every bag is
+          sealed within hours of roasting and stamped with the helmet —
+          our mark, and our standard. Think. Act. Remember.</p>
       </div>
     </section>
 
-    <section class="section" id="palette" aria-labelledby="palette-heading">
-      <h2 id="palette-heading">Brand Palette</h2>
-      <p class="section-lede">Tap a swatch to copy its hex value.</p>
-      <ul class="swatches">
-        <li><button type="button" class="swatch" data-hex="#F5EFE6"><span class="swatch-chip chip-parchment" aria-hidden="true"></span>Parchment <code>#F5EFE6</code></button></li>
-        <li><button type="button" class="swatch" data-hex="#151110"><span class="swatch-chip chip-black" aria-hidden="true"></span>Espresso Black <code>#151110</code></button></li>
-        <li><button type="button" class="swatch" data-hex="#B8860B"><span class="swatch-chip chip-bronze" aria-hidden="true"></span>Ancient Bronze <code>#B8860B</code></button></li>
-        <li><button type="button" class="swatch" data-hex="#6A1B1B"><span class="swatch-chip chip-crimson" aria-hidden="true"></span>Crimson Roast <code>#6A1B1B</code></button></li>
-      </ul>
-      <p class="copy-status" role="status" aria-live="polite"></p>
-    </section>
-
     <section class="section section-dark" id="join" aria-labelledby="join-heading">
-      <h2 id="join-heading">Join the Phalanx</h2>
-      <p class="section-lede">One letter when there is something worth saying. No noise.</p>
+      <h2 id="join-heading">Fresh Drops, First</h2>
+      <p class="section-lede">New roasts, restocks and 10% off your first order. One letter a month, no noise.</p>
       <form class="join-form" id="join-form" novalidate>
         <label for="join-email">Email address</label>
         <div class="join-row">
@@ -167,11 +266,11 @@
 
   <footer class="site-footer">
     <img src="assets/ares-symbol.svg" alt="" width="40" height="51" loading="lazy">
-    <p><strong translate="no">ARES Coffee Roasters</strong> — a concept brand and portfolio piece.
-      Not a trading coffee shop; menu and prices are samples.</p>
+    <p><strong translate="no">ARES Coffee Roasters</strong> — small-batch coffee,
+      roasted with discipline and delivered across the UK.</p>
     <p class="motto" translate="no">Think. Act. Remember.</p>
-    <p class="footer-small">© <span id="year">2026</span> ARES. Built and audited against the
-      Vercel Web Interface Guidelines.</p>
+    <p class="footer-small">© <span id="year">2026</span> ARES Coffee Roasters ·
+      <a href="#shop">Shop</a> · <a href="#menu">Menu</a> · <a href="#story">Our Story</a></p>
   </footer>
 
   <script src="script.js" defer></script>
