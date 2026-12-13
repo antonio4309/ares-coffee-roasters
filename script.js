@@ -176,26 +176,26 @@
       title: "Spiced Fig & Dark Cacao",
       desc: "Whole bean, 500g, in the terracotta ARES bag. 100% roasted Arabica coffee beans with natural spiced fig and dark cacao essence. For best results: 60g of freshly ground coffee per 1L of filtered water. Press a view to turn the bag.",
       views: [
-        { label: "Front", src: "assets/boldly/bag-front.svg", w: 721, h: 1100, alt: "Front of the terracotta ARES bag — warrior, ARES, Boldly Brewed, Spiced Fig and Dark Cacao 500g" },
-        { label: "Angle", src: "assets/boldly/bag-angle.svg", w: 679, h: 1100, alt: "Terracotta ARES bag at an angle" },
-        { label: "Back", src: "assets/boldly/bag-back.svg", w: 645, h: 1100, alt: "Back of the bag — Our Story, ingredients, meander border" },
-        { label: "Side", src: "assets/boldly/bag-side.svg", w: 389, h: 1100, alt: "Side of the bag — brew guide, 60g per 1L, helmet mark" }
+        { label: "Front", src: "assets/boldly/bag-front-cutout.svg", w: 721, h: 1100, alt: "Front of the terracotta ARES bag — warrior, ARES, Boldly Brewed, Spiced Fig and Dark Cacao 500g" },
+        { label: "Angle", src: "assets/boldly/bag-angle-cutout.svg", w: 679, h: 1100, alt: "Terracotta ARES bag at an angle" },
+        { label: "Back", src: "assets/boldly/bag-back-cutout.svg", w: 645, h: 1100, alt: "Back of the bag — Our Story, ingredients, meander border" },
+        { label: "Side", src: "assets/boldly/bag-side-cutout.svg", w: 389, h: 1100, alt: "Side of the bag — brew guide, 60g per 1L, helmet mark" }
       ]
     },
     carrier: {
       title: "Hot + Iced Carrier",
       desc: "One olive carrier, two drinks: a hot cup in terracotta and an iced coffee under a dome lid. Boldly Brewed, ready to walk.",
-      views: [{ label: "Carrier", src: "assets/boldly/carrier.svg", w: 920, h: 1100, alt: "Olive ARES carrier holding a hot terracotta cup and an iced coffee" }]
+      views: [{ label: "Carrier", src: "assets/boldly/carrier-cutout.svg", w: 920, h: 1100, alt: "Olive ARES carrier holding a hot terracotta cup and an iced coffee" }]
     },
     cups: {
       title: "The Cups",
       desc: "Terracotta and cream, warrior and meander trim on both. The pair you see on every table.",
-      views: [{ label: "Cups", src: "assets/boldly/cups-pair.svg", w: 1100, h: 830, alt: "Terracotta and cream ARES takeaway cups side by side" }]
+      views: [{ label: "Cups", src: "assets/boldly/cups-pair-cutout.svg", w: 1100, h: 830, alt: "Terracotta and cream ARES takeaway cups side by side" }]
     },
     paperbag: {
       title: "Bag & Carrier Box",
       desc: "Cream paper bag with the two-colour warrior, and the kraft carrier box in olive — for beans, bakery and the walk home.",
-      views: [{ label: "Bag and box", src: "assets/boldly/paper-bag.svg", w: 1100, h: 800, alt: "Cream ARES paper bag with the two-colour warrior next to a kraft carrier box" }]
+      views: [{ label: "Bag and box", src: "assets/boldly/paper-bag-cutout.svg", w: 1100, h: 800, alt: "Cream ARES paper bag with the two-colour warrior next to a kraft carrier box" }]
     }
   };
 
