@@ -613,3 +613,13 @@ html{scroll-behavior:smooth}
 .alive-card p{line-height:1.6;margin:0}
 @media(max-width:1020px){.alive-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.alive-grid{grid-template-columns:1fr}}
+
+/* 20% personal: hand notes, slight tilts, tape */
+.hand-note{font-family:Caveat,cursive;font-size:1.35rem;color:var(--terra-deep);transform:rotate(-2deg);margin:0 0 2px}
+.alive-card:nth-child(1){transform:rotate(-.6deg)}
+.alive-card:nth-child(2){transform:rotate(.5deg) translateY(6px)}
+.alive-card:nth-child(3){transform:rotate(-.4deg)}
+.alive-card:nth-child(4){transform:rotate(.7deg) translateY(4px)}
+.ed-photo{position:relative}
+.gallery-grid img:nth-child(odd){transform:rotate(-.8deg)}
+.gallery-grid img:nth-child(even){transform:rotate(.8deg)}
