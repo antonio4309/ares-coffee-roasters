@@ -415,3 +415,15 @@
     });
   }
 })();
+
+// Reserve form: honest status, no fake booking.
+(function () {
+  var form = document.getElementById("reserve-form");
+  if (!form) return;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var status = form.querySelector(".form-status");
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (status) status.textContent = "Table requests open soon — join the list below and we will tell you first.";
+  });
+})();

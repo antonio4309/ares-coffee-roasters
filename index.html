@@ -133,6 +133,20 @@
     <div class="meander" aria-hidden="true"></div>
 
 
+    <section class="section slow" aria-labelledby="slow-heading">
+      <p class="eyebrow">● How coffee should be today</p>
+      <h2 id="slow-heading">Forged for <em>Strong Mornings</em></h2>
+      <p class="section-lede">Ares was built for early starts, long shifts and small pauses
+        that make the day feel lighter. Every drink is made with discipline,
+        every bag roasted with intent.</p>
+      <div class="slow-scatter" aria-hidden="true">
+        <img src="assets/drink-matcha.webp" alt="" width="424" height="920" loading="lazy">
+        <img src="assets/drink-honeylatte.webp" alt="" width="521" height="900" loading="lazy">
+        <img src="assets/bag-spartan.webp" alt="" width="363" height="574" loading="lazy">
+        <img src="assets/drink-cocoa.webp" alt="" width="475" height="1043" loading="lazy">
+      </div>
+    </section>
+
     <section class="section categories" aria-labelledby="categories-heading">
       <p class="eyebrow">● Our Category</p>
       <h2 id="categories-heading">Pick Your <em>Weapon</em></h2>
@@ -272,6 +286,41 @@
       <p class="sample-note">Oat, almond and whole milk — no extra charge.</p>
     </section>
 
+    <section class="section reserve" id="reserve" aria-labelledby="reserve-heading">
+      <div class="reserve-grid">
+        <div>
+          <p class="eyebrow eyebrow-left">● Book your spot</p>
+          <h2 id="reserve-heading">Reserve<br>Your <em>Table</em></h2>
+          <p>Skip the wait — reserve a table and we will have it ready when you arrive.
+            Perfect for morning coffee, afternoon pauses, or a quiet corner to unwind.</p>
+          <ul class="reserve-facts">
+            <li><strong>Hours</strong><span>Monday – Sunday · 7:00 AM – 9:00 PM</span></li>
+            <li><strong>Location</strong><span>Ares Coffee Roasters, Hertfordshire</span></li>
+            <li><strong>Group bookings</strong><span>For parties of 8 or more, message us first</span></li>
+          </ul>
+        </div>
+        <form class="reserve-form" id="reserve-form" novalidate>
+          <h3>Book a table</h3>
+          <div class="reserve-row">
+            <label>Date<input type="date" name="date" required></label>
+            <label>Time<input type="time" name="time" required></label>
+          </div>
+          <label>Party size<input type="number" name="party" min="1" max="20" placeholder="Number of guests" required></label>
+          <div class="reserve-row">
+            <label>First name<input type="text" name="first" autocomplete="given-name" placeholder="Your first name" required></label>
+            <label>Last name<input type="text" name="last" autocomplete="family-name" placeholder="Your last name"></label>
+          </div>
+          <div class="reserve-row">
+            <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label>Phone<input type="tel" name="phone" autocomplete="tel" placeholder="07…"></label>
+          </div>
+          <label>Special requests<textarea name="notes" rows="3" maxlength="500" placeholder="Outdoor seating, high chair, allergies, celebration — let us know!"></textarea></label>
+          <button type="submit" class="button button-primary reserve-submit">Confirm reservation</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section class="section combos" aria-labelledby="combos-heading">
       <p class="eyebrow">● Better Together</p>
       <h2 id="combos-heading">Warrior <em>Combos</em></h2>
@@ -301,6 +350,18 @@
           nothing added that does not earn its place in the cup.</p>
         <p>Warrior Iced Latte is our double-espresso signature for long days and early starts. Spartan Matcha is green, clean and built for focus. Every drink is sealed within hours of roasting and stamped with the helmet —
           our mark, and our standard. Think. Act. Remember.</p>
+      </div>
+    </section>
+
+    <section class="section gallery" aria-labelledby="gallery-heading">
+      <p class="eyebrow">● Ares Coffee</p>
+      <h2 id="gallery-heading">Your <em>Ares</em></h2>
+      <p class="section-lede">Built around good coffee, honest roasts, and stronger moments that make the day feel lighter.</p>
+      <div class="gallery-row">
+        <figure><img src="assets/drink-latte.webp" alt="Warrior Iced Latte" width="482" height="1005" loading="lazy"><figcaption>Warrior Iced Latte</figcaption></figure>
+        <figure><img src="assets/drink-flatwhite.webp" alt="Ares Flat White in glass" width="405" height="487" loading="lazy"><figcaption>Flat white, in glass</figcaption></figure>
+        <figure><img src="assets/drink-matcha.webp" alt="Spartan Matcha" width="424" height="920" loading="lazy"><figcaption>Spartan Matcha</figcaption></figure>
+        <figure><img src="assets/bag-warrior.webp" alt="Warrior Blend bean bag" width="425" height="723" loading="lazy"><figcaption>Warrior Blend</figcaption></figure>
       </div>
     </section>
 
