@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213-antdrinks">
+  <link rel="stylesheet" href="styles.css?v=20261213-reserve">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -157,36 +157,84 @@
       </div>
     </section>
 
-    <section class="section section-olive reserve-band" id="reserve" aria-labelledby="reserve-heading">
+    <section class="section reserve-band" id="reserve" aria-labelledby="reserve-heading">
       <div class="wrap reserve-grid">
         <div class="reserve-copy">
-          <p class="eyebrow">&bull; Book your spot &bull;</p>
+          <p class="eyebrow reserve-eyebrow">&bull; Book your spot &bull;</p>
           <h2 id="reserve-heading">Reserve<br>your table</h2>
-          <p>Skip the wait — reserve a table and we will have it ready when you arrive. Perfect for morning coffee, afternoon pastries, or a quiet corner to unwind.</p>
+          <p class="reserve-lede">Skip the wait &mdash; reserve a table and we&rsquo;ll have it ready when you arrive. Perfect for morning coffee, afternoon pastries, or a quiet corner to unwind.</p>
           <ul class="reserve-facts">
-            <li><strong>ARES Coffee Co.</strong><span>Athens</span></li>
-            <li><strong>Menu from &euro;2.80</strong><span>Espresso &amp; brews, bakery &amp; pastries</span></li>
-            <li><strong>Whole bean</strong><span>Spiced Fig &amp; Dark Cacao, 500g</span></li>
+            <li>
+              <span class="reserve-fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <span class="reserve-fact-text"><strong>Location</strong><span>ARES Coffee Co. &bull; Athens</span></span>
+            </li>
+            <li>
+              <span class="reserve-fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7 3.5c0 1 .8 1.2.8 2.2M11 3.5c0 1 .8 1.2.8 2.2"/></svg></span>
+              <span class="reserve-fact-text"><strong>Menu</strong><span>Espresso from &euro;2.80 &middot; bakery &euro;3.10&ndash;&euro;3.50</span></span>
+            </li>
+            <li>
+              <span class="reserve-fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 20z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span>
+              <span class="reserve-fact-text"><strong>Whole bean</strong><span>Spiced Fig &amp; Dark Cacao &middot; 500g</span></span>
+            </li>
           </ul>
         </div>
         <form class="reserve-card" id="reserve-form">
           <h3>Book a table</h3>
           <div class="form-row">
             <label>Date <input type="date" name="date" required></label>
-            <label>Time <input type="time" name="time" required></label>
+            <label>Time
+              <span class="field-wrap">
+                <span class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+                <select name="time" required>
+                  <option value="" selected>Select a time</option>
+                <option value="07:00">07:00</option>
+                <option value="07:30">07:30</option>
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                </select>
+              </span>
+            </label>
           </div>
-          <label>Party size <input type="number" name="party" min="1" max="20" placeholder="Number of guests" required></label>
+          <label>Party Size
+            <span class="field-wrap">
+              <span class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.6.7 2.5 2 2.8 4.2"/></svg></span>
+              <input type="number" name="party" min="1" max="20" inputmode="numeric" placeholder="Number of guests" required>
+            </span>
+          </label>
           <div class="form-row">
-            <label>First name <input type="text" name="first" autocomplete="given-name" placeholder="Your first name" required></label>
-            <label>Last name <input type="text" name="last" autocomplete="family-name" placeholder="Your last name" required></label>
+            <label>First Name <input type="text" name="first" autocomplete="given-name" placeholder="Your first name" required></label>
+            <label>Last Name <input type="text" name="last" autocomplete="family-name" placeholder="Your last name" required></label>
           </div>
           <div class="form-row">
             <label>Email <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
-            <label>Phone <input type="tel" name="phone" autocomplete="tel" placeholder="Your phone"></label>
+            <label>Phone <input type="tel" name="phone" autocomplete="tel" placeholder="Your phone number"></label>
           </div>
-          <label>Special requests <textarea name="requests" rows="3" maxlength="300" placeholder="Outdoor seating, high chair, allergies, celebration — let us know!"></textarea></label>
-          <p class="form-hint">Max 300 characters</p>
-          <button type="submit" class="btn btn-terracotta form-submit">Request a table</button>
+          <label>Special Requests <textarea name="requests" rows="3" maxlength="500" placeholder="Outdoor seating, high chair, allergies, celebration &mdash; let us know!"></textarea></label>
+          <p class="form-hint">Max 500 characters</p>
+          <button type="submit" class="form-submit">Confirm reservation</button>
           <p class="form-status" id="reserve-status" aria-live="polite"></p>
         </form>
       </div>
@@ -409,6 +457,6 @@
     <p><button type="button" class="btn btn-olive" id="basket-clear">Clear basket</button></p>
   </dialog>
 
-  <script src="script.js?v=20261213-antdrinks"></script>
+  <script src="script.js?v=20261213-reserve"></script>
 </body>
 </html>
