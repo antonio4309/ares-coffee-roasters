@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ARES Coffee Roasters — Think. Act. Remember.</title>
-  <meta name="description" content="ARES Coffee Roasters — Warrior Blend and Spartan Espresso, small-batch roasted. Whole bean, ground and merch, delivered to your door.">
+  <meta name="description" content="ARES Coffee Roasters — signature iced drinks made to order: Warrior Iced Latte, Spartan Matcha, Bronze Cocoa and Phalanx Lemon Tea, delivered to your door.">
   <meta name="theme-color" content="#F5EFE6">
   <link rel="icon" href="assets/ares-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
     </a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#roasts">Roasts</a></li>
+        <li><a href="#shop">Drinks</a></li>
         <li><a href="#shop">Shop</a></li>
         <li><a href="#range">The Range</a></li>
         <li><a href="#menu">Menu</a></li>
@@ -32,9 +32,10 @@
   </header>
 
   <main id="main">
-    <section class="hero hero-dark" id="top" aria-labelledby="hero-heading" data-hero-product="warrior">
-      <p class="hero-ghost" aria-hidden="true" id="hero-ghost">WARRIOR</p>
+    <section class="hero hero-dark" id="top" aria-labelledby="hero-heading" data-hero-product="latte">
+      <p class="hero-ghost" aria-hidden="true" id="hero-ghost">LATTE</p>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-cursor-glow" aria-hidden="true"></div>
       <span class="bean bean-1" aria-hidden="true"></span>
       <span class="bean bean-2" aria-hidden="true"></span>
       <span class="bean bean-3" aria-hidden="true"></span>
@@ -42,153 +43,117 @@
       <span class="bean bean-5" aria-hidden="true"></span>
 
       <div class="hero-copy">
-        <p class="eyebrow">Small-batch coffee roasters</p>
-        <h1 id="hero-heading"><span id="hero-product-name">Warrior Blend</span></h1>
-        <p class="lede" id="hero-product-desc">Dark roast, whole bean. Cocoa, toasted
-          hazelnut and a whisper of smoke — built for early starts and long shifts.</p>
-        <p class="hero-price"><span id="hero-product-price" data-price="14.5">£14.50</span>
-          <span class="price-unit" id="hero-product-unit">/ 340&nbsp;g bag</span></p>
+        <p class="eyebrow">Iced drinks, made to order</p>
+        <h1 id="hero-heading"><span id="hero-product-name">Warrior Iced Latte</span></h1>
+        <p class="lede" id="hero-product-desc">Double espresso marbled through cold milk over ice, whipped top, cocoa dust. Built for early starts and long shifts.</p>
+        <p class="hero-price"><span id="hero-product-price">£5.80</span>
+          <span class="price-unit" id="hero-product-unit">/ 16 oz cup</span></p>
         <p class="hero-actions">
-          <button type="button" class="button button-caramel" id="hero-order">Order now</button>
+          <button type="button" class="button button-caramel magnetic" id="hero-order">Order now</button>
           <a class="button button-outline-light" href="#menu">Explore our menu</a>
         </p>
         <p class="motto motto-light" translate="no">Think. Act. Remember.</p>
       </div>
 
       <figure class="hero-product">
-        <img id="hero-product-img" src="assets/product-warrior.webp" width="450" height="710"
-             fetchpriority="high"
-             alt="Warrior Blend coffee bag in black with the bronze ARES Coffee Roasters badge">
+        <img id="hero-product-img" src="assets/drink-latte.webp" width="482" height="1005"
+             fetchpriority="high" alt="Warrior Iced Latte in a clear cup, marbled espresso and milk over ice with whipped cream and coffee beans">
       </figure>
 
       <div class="hero-side">
-        <p class="hero-tagline">Roasted slow,<br>served strong.</p>
-        <p class="hero-side-copy">Small batches, sealed within hours of roasting
-          and posted to your door. Pick your roast — the whole room changes with it.</p>
-        <div class="hero-thumbs" role="group" aria-label="Choose a product">
-          <button type="button" class="hero-thumb is-active" data-hero-choice="warrior" aria-pressed="true">
-            <img src="assets/product-warrior.webp" alt="" width="450" height="710" loading="lazy">
-            <span>Warrior</span>
+        <p class="hero-tagline">Poured slow,<br>served cold.</p>
+        <p class="hero-side-copy">Four signature drinks, sealed under whipped cream
+          and posted to your door. Pick your drink — the whole room changes with it.</p>
+        <div class="hero-thumbs" role="group" aria-label="Choose a drink">
+          <button type="button" class="hero-thumb is-active" data-hero-choice="latte" aria-pressed="true">
+            <img src="assets/drink-latte.webp" alt="" width="482" height="1005" loading="lazy">
+            <span>Latte</span>
           </button>
-          <button type="button" class="hero-thumb" data-hero-choice="spartan" aria-pressed="false">
-            <img src="assets/product-spartan.webp" alt="" width="380" height="570" loading="lazy">
-            <span>Spartan</span>
+          <button type="button" class="hero-thumb" data-hero-choice="matcha" aria-pressed="false">
+            <img src="assets/drink-matcha.webp" alt="" width="424" height="920" loading="lazy">
+            <span>Matcha</span>
           </button>
-          <button type="button" class="hero-thumb" data-hero-choice="mug" aria-pressed="false">
-            <img src="assets/product-mug.webp" alt="" width="430" height="335" loading="lazy">
-            <span>Mug</span>
+          <button type="button" class="hero-thumb" data-hero-choice="cocoa" aria-pressed="false">
+            <img src="assets/drink-cocoa.webp" alt="" width="475" height="1043" loading="lazy">
+            <span>Cocoa</span>
           </button>
-          <button type="button" class="hero-thumb" data-hero-choice="duo" aria-pressed="false">
-            <img src="assets/product-cup.webp" alt="" width="350" height="490" loading="lazy">
-            <span>Duo Set</span>
+          <button type="button" class="hero-thumb" data-hero-choice="lemon" aria-pressed="false">
+            <img src="assets/drink-lemon.webp" alt="" width="373" height="720" loading="lazy">
+            <span>Lemon</span>
           </button>
         </div>
         <button type="button" class="hero-pause" id="hero-pause" aria-pressed="false">Pause rotation</button>
       </div>
 
       <ul class="hero-features">
-        <li>Fresh roasted</li>
+        <li>Made to order</li>
         <li>Small batch</li>
         <li>Free delivery over £30</li>
       </ul>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Warrior Iced Latte ✦ Spartan Matcha ✦ Bronze Cocoa ✦ Phalanx Lemon Tea ✦ Think. Act. Remember. ✦&nbsp;</span>
+        <span>Warrior Iced Latte ✦ Spartan Matcha ✦ Bronze Cocoa ✦ Phalanx Lemon Tea ✦ Think. Act. Remember. ✦&nbsp;</span>
+      </div>
+    </div>
+
     <div class="meander" aria-hidden="true"></div>
 
-    <section class="section" id="roasts" aria-labelledby="roasts-heading">
-      <h2 id="roasts-heading">The Roasts</h2>
-      <p class="section-lede">Small line-up, held to a standard. Every bag carries the helmet —
-        the mark never changes, the roast earns its place under it.</p>
-
-      <div class="roast-grid">
-        <article class="roast-card roast-warrior">
-          <img class="roast-photo tilt" data-tilt src="assets/product-warrior.webp" width="450" height="710" loading="lazy"
-               alt="Warrior Blend coffee bag in black with the bronze ARES Coffee Roasters badge">
-          <h3>Warrior Blend</h3>
-          <p class="roast-notes">Dark roast · cocoa, toasted hazelnut, a whisper of smoke</p>
-          <p>Built for early starts and long shifts. Heavy body, low acidity,
-            steady from first sip to last.</p>
-          <p class="price"><span data-price="14.5">£14.50</span> <span class="price-unit">/ 250&nbsp;g bag</span></p>
-        </article>
-
-        <article class="roast-card roast-spartan">
-          <img class="roast-photo tilt" data-tilt src="assets/product-spartan.webp" width="380" height="570" loading="lazy"
-               alt="Spartan Espresso coffee bag in terracotta with the ARES Coffee Roasters badge">
-          <h3>Spartan Espresso</h3>
-          <p class="roast-notes">Espresso roast · dark cherry, molasses, bronze crema</p>
-          <p>Short, direct, uncompromising. Pulls a thick shot that stands up
-            in milk without shouting over it.</p>
-          <p class="price"><span data-price="13.5">£13.50</span> <span class="price-unit">/ 250&nbsp;g bag</span></p>
-        </article>
-      </div>
-      <p class="sample-note">Roasted in small batches. Free UK delivery on orders over £30.</p>
-    </section>
 
     <section class="section" id="shop" aria-labelledby="shop-heading">
-      <h2 id="shop-heading">Shop the Line-Up</h2>
-      <p class="section-lede">Whole bean, ground and stoneware — roasted, packed and posted within 48 hours.</p>
-
+      <h2 id="shop-heading">Shop the Drinks</h2>
+      <p class="section-lede">Four signature iced drinks, made to order and sealed cold. Free UK delivery over £30 · 30-day returns.</p>
       <div class="product-grid">
-        <article class="product-card tilt" data-tilt>
-          <img src="assets/product-warrior.webp" width="450" height="710" loading="lazy"
-               alt="Warrior Blend dark roast coffee bag in black with bronze ARES badge">
-          <h3>Warrior Blend</h3>
-          <p class="roast-notes">Dark roast · whole bean · 340&nbsp;g</p>
-          <p class="price"><span data-price="14.5">£14.50</span></p>
-          <button type="button" class="button button-primary add-to-basket"
-                  data-product="Warrior Blend" data-price="14.5">Add Warrior Blend to basket</button>
+        <article class="product-card drink-card drink-latte tilt" data-tilt>
+          <img src="assets/drink-latte.webp" width="482" height="1005" loading="lazy" alt="Warrior Iced Latte in a clear cup, marbled espresso and milk over ice with whipped cream and coffee beans">
+          <h3>Warrior Iced Latte</h3>
+          <p class="product-notes">Cocoa · toasted hazelnut · smoke</p>
+          <p class="product-price">£5.80</p>
+          <button type="button" class="button add-to-basket" data-product="Warrior Iced Latte" data-price="5.80">Add Warrior Iced Latte to basket</button>
         </article>
-
-        <article class="product-card tilt" data-tilt>
-          <img src="assets/product-spartan.webp" width="380" height="570" loading="lazy"
-               alt="Spartan Espresso coffee bag in terracotta with ARES badge">
-          <h3>Spartan Espresso</h3>
-          <p class="roast-notes">Espresso roast · fine grind · 283&nbsp;g</p>
-          <p class="price"><span data-price="13.5">£13.50</span></p>
-          <button type="button" class="button button-primary add-to-basket"
-                  data-product="Spartan Espresso" data-price="13.5">Add Spartan Espresso to basket</button>
+        <article class="product-card drink-card drink-matcha tilt" data-tilt>
+          <img src="assets/drink-matcha.webp" width="424" height="920" loading="lazy" alt="Spartan Matcha in a clear cup, ceremonial green matcha layered over milk and ice with whipped cream">
+          <h3>Spartan Matcha</h3>
+          <p class="product-notes">Ceremonial matcha · milk · ice</p>
+          <p class="product-price">£6.20</p>
+          <button type="button" class="button add-to-basket" data-product="Spartan Matcha" data-price="6.20">Add Spartan Matcha to basket</button>
         </article>
-
-        <article class="product-card tilt" data-tilt>
-          <img src="assets/product-mug.webp" width="430" height="335" loading="lazy"
-               alt="Bronze stoneware mug with the ARES Coffee Roasters badge">
-          <h3>Bronze Helmet Mug</h3>
-          <p class="roast-notes">Stoneware · bronze glaze · 350&nbsp;ml</p>
-          <p class="price"><span data-price="16">£16.00</span></p>
-          <button type="button" class="button button-primary add-to-basket"
-                  data-product="Bronze Helmet Mug" data-price="16">Add Bronze Helmet Mug to basket</button>
+        <article class="product-card drink-card drink-cocoa tilt" data-tilt>
+          <img src="assets/drink-cocoa.webp" width="475" height="1043" loading="lazy" alt="Bronze Cocoa in a clear cup, dark chocolate drink over ice with whipped cream and chocolate shavings">
+          <h3>Bronze Cocoa</h3>
+          <p class="product-notes">Dark chocolate · molasses · cream</p>
+          <p class="product-price">£5.60</p>
+          <button type="button" class="button add-to-basket" data-product="Bronze Cocoa" data-price="5.60">Add Bronze Cocoa to basket</button>
         </article>
-
-        <article class="product-card tilt" data-tilt>
-          <img src="assets/product-cup.webp" width="350" height="490" loading="lazy"
-               alt="Black ARES takeaway coffee cup with bronze badge">
-          <h3>Phalanx Duo Set</h3>
-          <p class="roast-notes">Both roasts + takeaway cup · gift box</p>
-          <p class="price"><span data-price="26">£26.00</span></p>
-          <button type="button" class="button button-primary add-to-basket"
-                  data-product="Phalanx Duo Set" data-price="26">Add Phalanx Duo Set to basket</button>
+        <article class="product-card drink-card drink-lemon tilt" data-tilt>
+          <img src="assets/drink-lemon.webp" width="373" height="720" loading="lazy" alt="Phalanx Lemon Tea in a clear cup, amber iced tea with lemon slices, crushed ice and mint">
+          <h3>Phalanx Lemon Tea</h3>
+          <p class="product-notes">Sicilian lemon · mint · crushed ice</p>
+          <p class="product-price">£5.20</p>
+          <button type="button" class="button add-to-basket" data-product="Phalanx Lemon Tea" data-price="5.20">Add Phalanx Lemon Tea to basket</button>
         </article>
       </div>
-
-      <div class="basket-bar">
-        <p class="basket-summary" role="status" aria-live="polite">Basket is empty.</p>
+      <div class="basket-bar" aria-live="polite">
+        <p class="basket-summary">Basket is empty.</p>
         <p class="basket-actions">
           <button type="button" class="button button-ghost" id="basket-clear">Clear basket</button>
-          <button type="button" class="button button-primary" id="basket-checkout">Checkout</button>
+          <button type="button" class="button" id="basket-checkout">Checkout</button>
         </p>
       </div>
-      <p class="sample-note">Secure checkout · Free UK delivery over £30 · 30-day returns</p>
     </section>
 
     <section class="section" id="range" aria-labelledby="range-heading">
       <h2 id="range-heading">The Range</h2>
-      <p class="section-lede">Bags, cup and mug — one line-up, held to one standard.</p>
+      <p class="section-lede">Four drinks, one line-up, held to one standard.</p>
 
-      <figure class="mockup-figure tilt" data-tilt>
-        <img src="assets/mockup-packaging-lineup.webp" width="1600" height="1067" loading="lazy"
-             alt="ARES Coffee Roasters packaging line-up on parchment: Warrior Blend bag, Spartan Espresso bag, takeaway cup and bronze mug under the ARES wordmark">
-        <figcaption>Warrior Blend, Spartan Espresso, takeaway cup and bronze mug.</figcaption>
-      </figure>
+      <div class="drink-lineup" role="img" aria-label="The four ARES signature drinks in a row: Warrior Iced Latte, Spartan Matcha, Bronze Cocoa and Phalanx Lemon Tea">
+        <img src="assets/drink-latte.webp" width="482" height="1005" loading="lazy" alt="">
+        <img src="assets/drink-matcha.webp" width="424" height="920" loading="lazy" alt="">
+        <img src="assets/drink-cocoa.webp" width="475" height="1043" loading="lazy" alt="">
+        <img src="assets/drink-lemon.webp" width="373" height="720" loading="lazy" alt="">
+      </div>
 
       <div class="device-row">
         <figure class="device-figure">
@@ -210,8 +175,8 @@
             <div class="phone-screen">
               <span class="mini-brand" translate="no">ARES</span>
               <img src="assets/ares-symbol.svg" alt="" width="64" height="81" loading="lazy">
-              <span class="mini-sub">Warrior Blend</span>
-              <span class="mini-price">£14.50</span>
+              <span class="mini-sub">Warrior Iced Latte</span>
+              <span class="mini-price">£5.80</span>
               <span class="mini-button">Add to basket</span>
             </div>
           </div>
@@ -248,11 +213,10 @@
           <tr><th scope="col">Drink</th><th scope="col">Notes</th><th scope="col" class="num">Price</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Spartan Espresso</th><td>Double shot, straight</td><td class="num" data-price="3.2">£3.20</td></tr>
-          <tr><th scope="row">Warrior Flat White</th><td>Velvet milk, dark blend</td><td class="num" data-price="4.1">£4.10</td></tr>
-          <tr><th scope="row">Obsidian Cold Brew</th><td>18-hour steep, served over ice</td><td class="num" data-price="4.6">£4.60</td></tr>
-          <tr><th scope="row">Greek Coffee</th><td>Fine-ground, briki-brewed, unhurried</td><td class="num" data-price="3.8">£3.80</td></tr>
-          <tr><th scope="row">Honey &amp; Bronze Latte</th><td>Greek honey, cinnamon dust</td><td class="num" data-price="4.8">£4.80</td></tr>
+          <tr><th scope="row">Warrior Iced Latte</th><td>Double espresso, marbled milk, whipped top</td><td class="num">£5.80</td></tr>
+          <tr><th scope="row">Spartan Matcha</th><td>Ceremonial matcha, layered milk, ice</td><td class="num">£6.20</td></tr>
+          <tr><th scope="row">Bronze Cocoa</th><td>Dark chocolate, cold milk, shavings</td><td class="num">£5.60</td></tr>
+          <tr><th scope="row">Phalanx Lemon Tea</th><td>Sicilian lemon, mint, crushed ice</td><td class="num">£5.20</td></tr>
         </tbody>
       </table>
       <p class="sample-note">Oat, almond and whole milk — no extra charge.</p>
@@ -262,18 +226,16 @@
       <h2 id="story-heading">Our Story</h2>
       <div class="story-columns">
         <p>Ares started with a simple frustration: coffee that promises strength and
-          delivers noise. So we built the opposite — two roasts, small batches,
+          delivers noise. So we built the opposite — four drinks, small batches,
           nothing added that does not earn its place in the cup.</p>
-        <p>Warrior Blend is our dark roast for long days and early starts.
-          Spartan Espresso is short, direct and built for milk. Every bag is
-          sealed within hours of roasting and stamped with the helmet —
+        <p>Warrior Iced Latte is our double-espresso signature for long days and early starts. Spartan Matcha is green, clean and built for focus. Every drink is sealed within hours of roasting and stamped with the helmet —
           our mark, and our standard. Think. Act. Remember.</p>
       </div>
     </section>
 
     <section class="section section-dark" id="join" aria-labelledby="join-heading">
       <h2 id="join-heading">Fresh Drops, First</h2>
-      <p class="section-lede">New roasts, restocks and 10% off your first order. One letter a month, no noise.</p>
+      <p class="section-lede">New drinks, restocks and 10% off your first order. One letter a month, no noise.</p>
       <form class="join-form" id="join-form" novalidate>
         <label for="join-email">Email address</label>
         <div class="join-row">

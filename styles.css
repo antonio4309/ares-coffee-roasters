@@ -629,3 +629,86 @@ button, a, input { touch-action: manipulation; }
   .product-card img, .roast-card img { transition: none; }
   .bean { translate: none; }
 }
+
+/* Drink redesign — transparent cut-outs, hero fits the screen,
+   Animmaster-style marquee / magnetic button / cursor glow. */
+.hero-dark {
+  height: calc(100svh - 72px);
+  min-height: 540px;
+  align-items: center;
+  padding-top: 1.2rem;
+  padding-bottom: 4.2rem;
+}
+.hero-dark[data-hero-product="latte"] { background: #120d0b; }
+.hero-dark[data-hero-product="matcha"] { background: #0d1f12; }
+.hero-dark[data-hero-product="cocoa"] { background: #1d0f08; }
+.hero-dark[data-hero-product="lemon"] { background: #211304; }
+.hero-dark[data-hero-product="matcha"] .hero-glow {
+  background: radial-gradient(ellipse 55% 65% at 50% 55%, rgba(74,160,80,0.38), transparent 70%);
+}
+.hero-dark[data-hero-product="cocoa"] .hero-glow {
+  background: radial-gradient(ellipse 55% 65% at 50% 55%, rgba(160,90,40,0.4), transparent 70%);
+}
+.hero-dark[data-hero-product="lemon"] .hero-glow {
+  background: radial-gradient(ellipse 55% 65% at 50% 55%, rgba(220,150,40,0.4), transparent 70%);
+}
+.hero-product img {
+  width: auto; height: min(62svh, 560px); max-width: 100%;
+  object-fit: contain; border-radius: 0;
+  -webkit-mask-image: none; mask-image: none;
+  filter: drop-shadow(0 38px 44px rgba(0,0,0,0.6));
+}
+.hero-thumb img { height: 72px; object-fit: contain; border-radius: 0; }
+.hero-cursor-glow {
+  position: absolute; z-index: 0; width: 420px; height: 420px; border-radius: 50%;
+  left: calc(var(--mx, 50%) - 210px); top: calc(var(--my, 40%) - 210px);
+  background: radial-gradient(circle, rgba(245,239,230,0.13), transparent 65%);
+  pointer-events: none;
+}
+.magnetic { will-change: transform; }
+
+/* Marquee ribbon */
+.marquee {
+  overflow: hidden; background: var(--ink); color: var(--parchment);
+  border-block: 1px solid rgba(184,134,11,0.55); padding: 0.65rem 0;
+  font-family: Cinzel, serif; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; font-size: 0.85rem; white-space: nowrap;
+}
+.marquee-track { display: inline-flex; animation: marquee-move 26s linear infinite; }
+@keyframes marquee-move { to { transform: translateX(-50%); } }
+
+/* Drink shop cards — tinted panels, cut-outs float with shadow */
+.drink-card { text-align: center; overflow: hidden; }
+.drink-card img {
+  height: 300px; width: auto; max-width: 82%; object-fit: contain;
+  margin-inline: auto; filter: drop-shadow(0 24px 26px rgba(21,17,16,0.35));
+}
+.drink-latte { background: linear-gradient(180deg, #2a1a10, #17100b); color: var(--parchment); }
+.drink-matcha { background: linear-gradient(180deg, #173d20, #0d2113); color: var(--parchment); }
+.drink-cocoa { background: linear-gradient(180deg, #3a2010, #1d0f08); color: var(--parchment); }
+.drink-lemon { background: linear-gradient(180deg, #4a2c08, #241304); color: var(--parchment); }
+.drink-card .product-notes { color: #e8dcc6; }
+.drink-card .product-price { color: var(--bronze); }
+
+/* Range line-up of cut-outs */
+.drink-lineup {
+  display: flex; justify-content: center; align-items: flex-end; gap: clamp(0.5rem, 3vw, 2.5rem);
+  background: radial-gradient(ellipse 70% 90% at 50% 60%, #33200f, #120d0b 75%);
+  border-radius: 24px; padding: 2.2rem 1rem 1.6rem; margin-bottom: 2rem;
+}
+.drink-lineup img {
+  height: clamp(180px, 34vw, 360px); width: auto; max-width: 22%;
+  object-fit: contain; filter: drop-shadow(0 26px 28px rgba(0,0,0,0.55));
+  transition: transform 0.7s var(--spring-playful);
+}
+.drink-lineup img:hover { transform: translateY(-14px) rotate(-2deg); }
+
+@media (max-width: 980px) {
+  .hero-dark { height: auto; min-height: 0; }
+  .hero-product img { height: min(48svh, 420px); }
+  .drink-card img { height: 250px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .drink-lineup img { transition: none; }
+}

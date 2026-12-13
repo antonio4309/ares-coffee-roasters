@@ -148,37 +148,37 @@
   var hero = document.querySelector(".hero-dark");
   if (!hero) return;
   var products = {
-    warrior: {
-      name: "Warrior Blend", ghost: "WARRIOR", price: 14.5, unit: "/ 340 g bag",
-      img: "assets/product-warrior.webp", w: 450, h: 710,
-      alt: "Warrior Blend coffee bag in black with the bronze ARES Coffee Roasters badge",
-      desc: "Dark roast, whole bean. Cocoa, toasted hazelnut and a whisper of smoke — built for early starts and long shifts.",
-      basketName: "Warrior Blend"
+    latte: {
+      name: "Warrior Iced Latte", ghost: "LATTE", price: 5.8, unit: "/ 16 oz cup",
+      img: "assets/drink-latte.webp", w: 482, h: 1005,
+      alt: "Warrior Iced Latte in a clear cup, marbled espresso and milk over ice with whipped cream and coffee beans",
+      desc: "Double espresso marbled through cold milk over ice, whipped top, cocoa dust. Built for early starts and long shifts.",
+      basketName: "Warrior Iced Latte"
     },
-    spartan: {
-      name: "Spartan Espresso", ghost: "SPARTAN", price: 13.5, unit: "/ 283 g bag",
-      img: "assets/product-spartan.webp", w: 380, h: 570,
-      alt: "Spartan Espresso coffee bag in terracotta with the ARES Coffee Roasters badge",
-      desc: "Espresso roast, fine grind. Dark cherry and molasses with a bronze crema — short, direct, uncompromising.",
-      basketName: "Spartan Espresso"
+    matcha: {
+      name: "Spartan Matcha", ghost: "MATCHA", price: 6.2, unit: "/ 16 oz cup",
+      img: "assets/drink-matcha.webp", w: 424, h: 920,
+      alt: "Spartan Matcha in a clear cup, ceremonial green matcha layered over milk and ice with whipped cream",
+      desc: "Ceremonial-grade matcha whisked to order, layered over milk and ice. Green, clean, uncompromising.",
+      basketName: "Spartan Matcha"
     },
-    mug: {
-      name: "Bronze Helmet Mug", ghost: "BRONZE", price: 16, unit: "/ stoneware mug",
-      img: "assets/product-mug.webp", w: 430, h: 335,
-      alt: "Bronze stoneware mug with the ARES Coffee Roasters badge",
-      desc: "Stoneware in a bronze glaze, stamped with the helmet. Heavy in the hand, the way a mug should be.",
-      basketName: "Bronze Helmet Mug"
+    cocoa: {
+      name: "Bronze Cocoa", ghost: "COCOA", price: 5.6, unit: "/ 16 oz cup",
+      img: "assets/drink-cocoa.webp", w: 475, h: 1043,
+      alt: "Bronze Cocoa in a clear cup, dark chocolate drink over ice with whipped cream and chocolate shavings",
+      desc: "Dark cocoa folded through cold milk, chocolate shavings on whipped cream. Armour for a cold morning.",
+      basketName: "Bronze Cocoa"
     },
-    duo: {
-      name: "Phalanx Duo Set", ghost: "PHALANX", price: 26, unit: "/ gift box",
-      img: "assets/product-cup.webp", w: 350, h: 490,
-      alt: "Black ARES takeaway coffee cup with bronze badge",
-      desc: "Both roasts and the takeaway cup in one gift box. The full line-up, ready to march.",
-      basketName: "Phalanx Duo Set"
+    lemon: {
+      name: "Phalanx Lemon Tea", ghost: "LEMON", price: 5.2, unit: "/ 16 oz cup",
+      img: "assets/drink-lemon.webp", w: 373, h: 720,
+      alt: "Phalanx Lemon Tea in a clear cup, amber iced tea with lemon slices, crushed ice and mint",
+      desc: "Amber tea over crushed ice, Sicilian lemon and mint. The lightest spear in the line-up.",
+      basketName: "Phalanx Lemon Tea"
     }
   };
-  var order = ["warrior", "spartan", "mug", "duo"];
-  var current = "warrior";
+  var order = ["latte", "matcha", "cocoa", "lemon"];
+  var current = "latte";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
   var img = document.getElementById("hero-product-img");
@@ -322,6 +322,42 @@
         void bar.offsetWidth;
         bar.classList.add("pop");
       });
+    });
+  }
+})();
+
+// Animmaster-style touches: magnetic button + hero cursor glow.
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(pointer: fine)").matches;
+  if (reduced || !fine) return;
+
+  document.querySelectorAll(".magnetic").forEach(function (btn) {
+    btn.addEventListener("pointermove", function (event) {
+      var rect = btn.getBoundingClientRect();
+      var x = (event.clientX - rect.left - rect.width / 2) * 0.28;
+      var y = (event.clientY - rect.top - rect.height / 2) * 0.38;
+      btn.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+    });
+    btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
+  });
+
+  var hero = document.querySelector(".hero-dark");
+  if (hero) {
+    var ticking = false, mx = 50, my = 40;
+    hero.addEventListener("pointermove", function (event) {
+      var rect = hero.getBoundingClientRect();
+      mx = ((event.clientX - rect.left) / rect.width) * 100;
+      my = ((event.clientY - rect.top) / rect.height) * 100;
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          hero.style.setProperty("--mx", mx.toFixed(1) + "%");
+          hero.style.setProperty("--my", my.toFixed(1) + "%");
+          ticking = false;
+        });
+      }
     });
   }
 })();
