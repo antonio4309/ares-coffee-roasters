@@ -535,3 +535,15 @@ button, a, input { touch-action: manipulation; }
   .bean { animation: none; }
   .hero-product img { transition: none; }
 }
+
+/* Hero overlap fixes from live visual check */
+.hero-copy, .hero-side { position: relative; z-index: 3; }
+.hero-product { position: relative; z-index: 1; }
+.hero-product img { width: min(330px, 88%); max-height: 64svh; }
+.bean { z-index: 0; }
+.bean-3 { right: 2%; top: 34%; }
+.bean-5 { left: 47%; bottom: 8%; }
+.hero-dark { padding-top: clamp(1.4rem, 3.5vw, 2.6rem); }
+@media (max-width: 980px) {
+  .hero-product img { width: min(300px, 78vw); }
+}
