@@ -26,13 +26,9 @@
       <img src="assets/ares-symbol.svg" alt="" width="34" height="43" fetchpriority="high">
       <span translate="no">ARES</span>
     </a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#shop">Drinks</a></li>
-        <li><a href="#shop">Shop</a></li>
-                <li><a href="#menu">Menu</a></li>
-        <li><a href="#story">Story</a></li>
-      </ul>
+    <nav aria-label="Main" class="header-pills">
+      <a class="pill pill-solid" href="#reserve">Reserve</a>
+      <a class="pill pill-outline" href="#menu">☰ Menu</a>
     </nav>
   </header>
 
@@ -48,9 +44,9 @@
       <span class="bean bean-5" aria-hidden="true"></span>
 
       <div class="hero-copy">
-        <p class="eyebrow">Iced drinks, made to order</p>
-        <h1 id="hero-heading"><span id="hero-product-name">Warrior Iced Latte</span></h1>
-        <p class="lede" id="hero-product-desc">Double espresso marbled through cold milk over ice, whipped top, cocoa dust. Built for early starts and long shifts.</p>
+        <p class="eyebrow eyebrow-light">● Ares Coffee Roasters</p>
+        <h1 id="hero-heading">Where every<br>cup is a<br>warrior pause</h1><span class="hero-sticker" aria-hidden="true">@arescoffee</span>
+        <p class="lede" id="hero-product-desc">Cold pours, hot classics and whole-bean roasts — forged for strong mornings.</p>
         <p class="hero-price"><span id="hero-product-price">£5.80</span>
           <span class="price-unit" id="hero-product-unit">/ 16 oz cup</span></p>
         <p class="hero-actions">
@@ -68,6 +64,9 @@
       <figure class="hero-product">
         <img id="hero-product-img" src="assets/drink-latte.webp" width="482" height="1005"
              fetchpriority="high" alt="Warrior Iced Latte in a clear cup, marbled espresso and milk over ice with whipped cream and coffee beans">
+      </figure>
+      <figure class="hero-product hero-product-two" aria-hidden="true">
+        <img src="assets/drink-matcha.webp" width="424" height="920" alt="">
       </figure>
 
       <div class="hero-side">
@@ -155,7 +154,7 @@
 
     <section class="section categories" aria-labelledby="categories-heading">
       <p class="eyebrow">● Our Category</p>
-      <h2 id="categories-heading">Pick Your <em>Weapon</em></h2>
+      <h2 id="categories-heading">Our Category</h2><p class="section-lede">Our most-loved drinks and roasts, made for strong mornings and easy afternoons.</p>
       <div class="category-row">
         <a class="category" href="#shop"><span class="category-circle"><img src="assets/drink-latte.webp" alt="" width="482" height="1005" loading="lazy"></span><strong>Cold Coffee</strong><span>Iced, layered, sealed cold.</span></a>
         <a class="category" href="#shop"><span class="category-circle"><img src="assets/drink-flatwhite.webp" alt="" width="405" height="487" loading="lazy"></span><strong>Hot Coffee</strong><span>Served in glass, steam and all.</span><span class="tag-popular">Popular</span></a>
@@ -175,8 +174,8 @@
     </section>
 
     <section class="section" id="shop" aria-labelledby="shop-heading">
-      <h2 id="shop-heading">Shop Drinks &amp; Beans</h2>
-      <p class="section-lede">Four iced drinks, four hot drinks and two coffee bean bags — made to order. Free UK delivery over £30 · 30-day returns.</p>
+      <p class="eyebrow">● Our Menu</p><h2 id="shop-heading">Ares Favorites</h2>
+      <p class="section-lede">Our most-loved drinks and roasts, made for strong mornings and easy afternoons.</p>
       <div class="product-grid">
         <article class="product-card drink-card drink-latte tilt" data-tilt>
           <img src="assets/drink-latte.webp" width="482" height="1005" loading="lazy" alt="Warrior Iced Latte in a clear cup, marbled espresso and milk over ice with whipped cream and coffee beans">
@@ -329,7 +328,7 @@
 
     <section class="section combos" aria-labelledby="combos-heading">
       <p class="eyebrow">● Better Together</p>
-      <h2 id="combos-heading">Warrior <em>Combos</em></h2>
+      <h2 id="combos-heading">Better Together</h2><p class="section-lede">Find the perfect coffee and roast match for your Ares moment.</p>
       <div class="combo-grid">
         <article class="combo-card"><span class="combo-num">01</span><h3>The Warrior Duo</h3><p>Warrior Iced Latte + Warrior Blend Bag for home.</p><p class="combo-price">£18.30 <s>£20.30</s> <span>Save £2</span></p><button type="button" class="button button-primary add-to-basket" data-product="Warrior Duo" data-price="18.30">Add combo</button></article>
         <article class="combo-card"><span class="combo-num">02</span><h3>The Spartan Pair</h3><p>Spartan Matcha + Spartan Espresso Bag, focus sorted.</p><p class="combo-price">£17.70 <s>£19.70</s> <span>Save £2</span></p><button type="button" class="button button-primary add-to-basket" data-product="Spartan Pair" data-price="17.70">Add combo</button></article>
@@ -340,7 +339,7 @@
     <section class="section testimonials" aria-labelledby="testimonials-heading">
       <span class="testimonials-ghost" aria-hidden="true">sip · stay · remember</span>
       <p class="eyebrow">● Reviews</p>
-      <h2 id="testimonials-heading">From the <em>Phalanx</em></h2>
+      <h2 id="testimonials-heading">Over 12,000 strong sips and counting</h2>
       <div class="review-grid">
         <figure class="review-card"><p class="rating" aria-label="5 stars">★★★★★</p><blockquote>The iced latte tastes like it was made by someone who actually trains. Strong, clean, no sugar bomb.</blockquote><figcaption>— Maya R., London</figcaption></figure>
         <figure class="review-card"><p class="rating" aria-label="5 stars">★★★★★</p><blockquote>Flat white in glass, proper layers, proper steam. My morning ritual now.</blockquote><figcaption>— Daniel K., Hertfordshire</figcaption></figure>
@@ -402,8 +401,11 @@
     <p><strong translate="no">ARES Coffee Roasters</strong> — small-batch coffee,
       roasted with discipline and delivered across the UK.</p>
     <p class="motto" translate="no">Think. Act. Remember.</p>
-    <p class="footer-small">© <span id="year">2026</span> ARES Coffee Roasters ·
-      <a href="#shop">Shop</a> · <a href="#menu">Menu</a> · <a href="#story">Our Story</a></p>
+    <nav class="footer-cols" aria-label="Footer">
+      <div><a href="#story">About Us</a><a href="#menu">Our Menu</a><a href="#reserve">Reserve</a><a href="#shop">Best Combo</a><a href="#shop">Reviews</a><a href="#story">Our Story</a></div>
+      <div><a href="#join">Privacy</a><a href="#join">Terms</a></div>
+    </nav>
+    <p class="footer-small">© <span id="year">2026</span> Ares Coffee Roasters. Coffee, roasts, and a little more time.</p>
   </footer>
 
   <script src="script.js" defer></script>

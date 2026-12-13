@@ -218,6 +218,7 @@
   var thumbs = document.querySelectorAll("[data-hero-choice]");
 
   function show(key) {
+    if (!nameEl || !img) return; // static Harbor-style hero
     var p = products[key];
     if (!p || key === current && hero.getAttribute("data-hero-product") === key) {
       // still allow first paint sync below
