@@ -605,3 +605,11 @@ html{scroll-behavior:smooth}
 .fav-meta{font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--terra-deep);margin:8px 0 0}
 .form-status{font-weight:700;line-height:1.5}
 @media(max-width:640px){.add-btn{min-height:44px;padding:10px 22px}.toggle-btn{min-height:44px}.basket-btn{min-width:44px;min-height:44px}}
+
+.alive-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px;text-align:left}
+.alive-card{background:var(--cream);border-radius:24px;padding:22px;box-shadow:0 18px 40px rgba(60,40,20,.12)}
+.alive-card img{width:100%;height:190px;object-fit:contain;margin-bottom:16px}
+.alive-card h3{font-family:"Playfair Display",serif;font-size:1.35rem;margin:0 0 8px;color:var(--olive-deep)}
+.alive-card p{line-height:1.6;margin:0}
+@media(max-width:1020px){.alive-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.alive-grid{grid-template-columns:1fr}}
