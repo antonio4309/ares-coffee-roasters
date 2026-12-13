@@ -584,3 +584,20 @@ dialog[open]::backdrop{animation:backdrop-in .3s ease-out both}
 #category .cat-name{font-size:clamp(1.35rem,2vw,1.7rem)}
 #category .cat-line{font-size:1.02rem;max-width:22em}
 @media(max-width:640px){#category .category-grid{gap:30px 16px;margin:42px 0 38px}.cat-media{width:min(300px,100%)}#category .cat-circle img.cat-cutout{padding:18px}#category .cat-circle img.cat-cutout-wide{padding:34px 14px}}
+
+/* Final video motion pass (Dribbble ref, 41.8s scrollthrough) */
+html{scroll-behavior:smooth}
+@keyframes hero-cups-rise{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:none}}
+.hero-products{animation:hero-cups-rise 1.05s var(--spring-soft) .25s both}
+.js-reveal{transform:translateY(44px);transition:opacity .7s ease-out,transform .9s var(--spring-soft);transition-delay:var(--reveal-delay,0ms)}
+.section h2.js-reveal,.brand-hero h2.js-reveal{transform:translateY(30px) scale(.94);transition:opacity .6s ease-out,transform .95s var(--spring-soft),clip-path .95s var(--spring-soft);transition-delay:var(--reveal-delay,0ms)}
+.ed-photo.js-reveal{transition:opacity .75s ease-out,transform 1.05s var(--spring-soft);transition-delay:var(--reveal-delay,0ms)}
+.ed-a.js-reveal,.ed-c.js-reveal{transform:translate(-70px,40px) rotate(calc(var(--rot,0deg)*3))}
+.ed-b.js-reveal,.ed-d.js-reveal{transform:translate(70px,40px) rotate(calc(var(--rot,0deg)*3))}
+.ed-photo.js-reveal.is-in{transform:translateY(var(--py,0px)) rotate(var(--rot,0deg))}
+.js-reveal.js-pop{transform:scale(.5) translateY(30px);transition:opacity .55s ease-out,transform .9s var(--spring-pop);transition-delay:var(--reveal-delay,0ms)}
+.js-reveal.js-from-left{transform:translateX(-72px)}
+.js-reveal.js-from-right{transform:translateX(72px)}
+.fav-card.js-reveal .fav-img-wrap img{transform:scale(1.18)}
+.gallery-grid{width:calc(100% + 96px);margin-left:-48px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-products{animation:none}}

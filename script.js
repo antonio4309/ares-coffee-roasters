@@ -424,7 +424,7 @@
       if (heroRect && heroRect.bottom > 0 && heroRect.height > 0) {
         var hp = clamp01(-heroRect.top / heroRect.height);
         heroBand.style.setProperty("--hero-text-y", (-hp * 74 * factor).toFixed(1) + "px");
-        heroBand.style.setProperty("--hero-prod-y", (hp * 96 * factor).toFixed(1) + "px");
+        heroBand.style.setProperty("--hero-prod-y", (hp * 130 * factor).toFixed(1) + "px");
         heroBand.style.setProperty("--hero-prod-rot", (hp * 2.6 * factor).toFixed(2) + "deg");
         heroBand.style.setProperty("--hero-prod-scale", (1 - hp * 0.045).toFixed(3));
       }
@@ -437,7 +437,7 @@
       });
       if (galleryGrid && galRect && galRect.height > 0) {
         var gp = clamp01((vh - galRect.top) / (vh + galRect.height));
-        galleryGrid.style.setProperty("--gx", ((0.5 - gp) * 56 * factor).toFixed(1) + "px");
+        galleryGrid.style.setProperty("--gx", ((0.5 - gp) * 92 * factor).toFixed(1) + "px");
       }
     }
     function requestParallax() {
