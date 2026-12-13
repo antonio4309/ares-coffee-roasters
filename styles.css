@@ -167,7 +167,107 @@ dialog::backdrop{background:rgba(43,33,24,.72)}
   .product-grid{grid-template-columns:1fr}
   .basket-btn{padding:10px 14px}
 }
+/* ---------- Animation layer (transform/opacity only, spring linear()) ---------- */
+:root{
+  --spring-soft:linear(0,0.02 2%,0.09 5%,0.22 9%,0.4 14%,0.58 20%,0.73 27%,0.85 35%,0.93 44%,0.98 54%,1.005 66%,1.01 78%,1);
+  --spring-pop:linear(0,0.03 2%,0.14 6%,0.34 11%,0.58 17%,0.8 24%,0.96 32%,1.06 41%,1.09 50%,1.06 60%,1.02 72%,1);
+}
+.section,.brand-hero,.site-footer{overflow:clip}
+
+/* Hero entrance, once on load */
+.hero-img{animation:hero-img-in 1.25s ease-out both}
+@keyframes hero-img-in{from{transform:scale(1.07)}to{transform:scale(1)}}
+.hero-panel{animation:hero-panel-in .6s var(--spring-soft) .05s both}
+@keyframes hero-panel-in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero-panel .eyebrow{animation:rise-in .55s var(--spring-soft) .18s both}
+.hero-line{display:block;animation:rise-in .7s var(--spring-soft) both}
+.hero-line:nth-child(1){animation-delay:.26s}
+.hero-line:nth-child(2){animation-delay:.36s}
+.hero-panel .lede{animation:rise-in .6s var(--spring-soft) .48s both}
+.hero-actions{animation:rise-in .6s var(--spring-pop) .6s both}
+@keyframes rise-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ARES marquee strip */
+.repeat-strip{display:flex;align-items:center;gap:14px;padding:6px var(--pad)}
+.marquee-viewport{flex:1;overflow:hidden;min-width:0}
+.marquee-track{display:flex;width:max-content;animation:marquee-move 24s linear infinite}
+.marquee-group{display:flex;flex:none}
+.marquee-group span{padding-right:.9em}
+@keyframes marquee-move{to{transform:translateX(-50%)}}
+.repeat-strip:hover .marquee-track,.repeat-strip:focus-within .marquee-track,.repeat-strip.is-paused .marquee-track{animation-play-state:paused}
+.marquee-pause{appearance:none;flex:none;border:2px solid var(--cream);background:transparent;color:var(--cream);font:inherit;font-size:.8rem;font-weight:800;min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.marquee-pause:hover{background:var(--cream);color:var(--olive-deep)}
+.marquee-pause:active{transform:scale(.96)}
+
+/* Sliding toggle pill + view transition */
+.view-toggle{position:relative}
+.toggle-pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--olive-deep);border-radius:999px;transition:transform .45s var(--spring-soft)}
+.view-toggle.is-brand .toggle-pill{transform:translateX(100%)}
+.toggle-btn{position:relative;z-index:1;flex:1;transition:color .25s,transform .15s}
+.toggle-btn.is-active{background:transparent}
+.view-enter-right{animation:view-in-right .5s var(--spring-soft) both}
+.view-enter-left{animation:view-in-left .5s var(--spring-soft) both}
+@keyframes view-in-right{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes view-in-left{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+
+/* Scroll reveals (JS adds .js-reveal; no JS = fully visible) */
+.js-reveal{opacity:0;transform:translateY(28px);transition:opacity .55s ease-out,transform .65s var(--spring-soft);transition-delay:var(--reveal-delay,0ms)}
+.js-reveal.is-in{opacity:1;transform:none}
+
+/* Product cards + press feedback */
+.product-card{transition:transform .3s var(--spring-soft),box-shadow .3s,opacity .55s ease-out}
+.product-card:active{transform:translateY(-1px) scale(.985)}
+.product-card img{transition:transform .45s var(--spring-soft)}
+@media (hover:hover) and (pointer:fine){
+  .product-card:hover{transform:translateY(-6px)}
+  .product-card:hover img{transform:translateY(-7px) scale(1.045) rotate(-1.2deg)}
+  .menu-item{transition:transform .25s var(--spring-soft)}
+  .menu-item:hover{transform:translateX(5px)}
+  .brand-grid img{transition:transform .5s var(--spring-soft)}
+  .brand-grid img:hover{transform:scale(1.025)}
+  .split-img-tall{transition:transform .5s var(--spring-soft)}
+  .split-img-tall:hover{transform:scale(1.02)}
+  .brand img{transition:transform .4s var(--spring-pop)}
+  .brand:hover img{transform:rotate(-7deg) scale(1.08)}
+}
+.add-btn.is-added{animation:add-pop .45s var(--spring-pop)}
+@keyframes add-pop{0%{transform:scale(.9)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
+.basket-count.is-pop{animation:badge-pop .5s var(--spring-pop)}
+@keyframes badge-pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.basket-btn.is-pop{animation:basket-nudge .5s var(--spring-soft)}
+@keyframes basket-nudge{0%{transform:none}35%{transform:translateY(-3px) rotate(-1.5deg)}70%{transform:translateY(1px) rotate(1deg)}100%{transform:none}}
+
+/* Dialogs spring in; bag views crossfade */
+dialog[open]{animation:dialog-in .48s var(--spring-soft) both}
+dialog[open]::backdrop{animation:backdrop-in .3s ease-out both}
+@keyframes dialog-in{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+#dialog-img{transition:opacity .18s ease-out,transform .3s var(--spring-soft)}
+#dialog-img.is-switching{opacity:0;transform:translateX(16px) scale(.985)}
+.view-btn{transition:background .2s,color .2s,transform .15s}
+.view-btn:active{transform:scale(.95)}
+.qty-btn{transition:background .18s,color .18s,transform .15s}
+.qty-btn:active{transform:scale(.9)}
+.basket-row{animation:row-in .35s var(--spring-soft) both}
+@keyframes row-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Brand view motion */
+.brand-title span{display:block}
+#view-brand:not([hidden]) .brand-title span{animation:brand-line-in .7s var(--spring-soft) both}
+#view-brand:not([hidden]) .brand-title span:nth-child(2){animation-delay:.12s}
+#view-brand:not([hidden]) .brand-title span:nth-child(3){animation-delay:.24s}
+@keyframes brand-line-in{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+.swatch:active{transform:translateY(-1px) scale(.98)}
+.swatch.is-copied{animation:swatch-pop .5s var(--spring-pop)}
+@keyframes swatch-pop{0%{transform:scale(.97)}55%{transform:translateY(-5px) scale(1.025)}100%{transform:none}}
+.meander-band{animation:meander-move 3.2s linear infinite}
+@keyframes meander-move{to{background-position-x:44px}}
+.footer-ares{transition:letter-spacing .6s var(--spring-soft)}
+.site-footer:hover .footer-ares{letter-spacing:.24em}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .js-reveal{opacity:1;transform:none}
+  .marquee-track{transform:none}
 }

@@ -3,21 +3,38 @@
 (function () {
   "use strict";
   var fmt = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR" });
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Website | Brand toggle ---------- */
   var viewWebsite = document.getElementById("view-website");
   var viewBrand = document.getElementById("view-brand");
   var btnWebsite = document.getElementById("toggle-website");
   var btnBrand = document.getElementById("toggle-brand");
+  var viewToggle = document.getElementById("view-toggle");
+  var currentView = "website";
 
   function showView(name, push) {
     var brand = name === "brand";
+    var switching = name !== currentView;
+    currentView = name;
     viewWebsite.hidden = brand;
     viewBrand.hidden = !brand;
     btnWebsite.classList.toggle("is-active", !brand);
     btnBrand.classList.toggle("is-active", brand);
     btnWebsite.setAttribute("aria-pressed", String(!brand));
     btnBrand.setAttribute("aria-pressed", String(brand));
+    viewToggle.classList.toggle("is-brand", brand);
+    if (switching && !reducedMotion) {
+      var shown = brand ? viewBrand : viewWebsite;
+      var cls = brand ? "view-enter-right" : "view-enter-left";
+      shown.classList.remove("view-enter-right", "view-enter-left");
+      void shown.offsetWidth; /* restart the animation */
+      shown.classList.add(cls);
+      shown.addEventListener("animationend", function handler() {
+        shown.classList.remove(cls);
+        shown.removeEventListener("animationend", handler);
+      });
+    }
     if (push) {
       try { history.replaceState(null, "", brand ? "#brand" : "#website"); } catch (e) {}
     }
@@ -34,7 +51,19 @@
   document.querySelectorAll("[data-go-website]").forEach(function (b) {
     b.addEventListener("click", function () { goView("website"); });
   });
-  if (location.hash === "#brand") showView("brand", false);
+  if (location.hash === "#brand") { currentView = "brand"; showView("brand", false); }
+
+  /* ---------- ARES marquee pause ---------- */
+  var marqueeStrip = document.querySelector(".repeat-strip");
+  var marqueePause = document.getElementById("marquee-pause");
+  if (marqueeStrip && marqueePause) {
+    marqueePause.addEventListener("click", function () {
+      var paused = marqueeStrip.classList.toggle("is-paused");
+      marqueePause.setAttribute("aria-pressed", String(paused));
+      marqueePause.textContent = paused ? "Play" : "Pause";
+      marqueePause.setAttribute("aria-label", paused ? "Play the moving ARES strip" : "Pause the moving ARES strip");
+    });
+  }
 
   /* ---------- Menu + basket ---------- */
   var MENU = [
@@ -69,9 +98,12 @@
       add.setAttribute("aria-label", "Add " + m.name + " to basket, " + fmt.format(m.price));
       add.addEventListener("click", function () {
         basket[m.id] = (basket[m.id] || 0) + 1;
-        renderBasket();
+        renderBasket(true);
         add.textContent = "Added";
-        setTimeout(function () { add.textContent = "Add"; }, 900);
+        add.classList.remove("is-added");
+        void add.offsetWidth;
+        add.classList.add("is-added");
+        setTimeout(function () { add.textContent = "Add"; add.classList.remove("is-added"); }, 900);
       });
       li.append(name, price, add);
       document.getElementById(m.group === "brews" ? "menu-brews" : "menu-bakery").appendChild(li);
@@ -83,7 +115,7 @@
   var basketTotal = document.getElementById("basket-total");
   var basketCount = document.getElementById("basket-count");
 
-  function renderBasket() {
+  function renderBasket(pop) {
     basketList.innerHTML = "";
     var total = 0, count = 0;
     Object.keys(basket).forEach(function (id) {
@@ -116,6 +148,18 @@
     basketEmpty.hidden = count > 0;
     basketTotal.textContent = fmt.format(total);
     basketCount.textContent = count;
+    if (pop && !reducedMotion) {
+      var basketBtn = document.getElementById("basket-open");
+      [basketCount, basketBtn].forEach(function (el) {
+        el.classList.remove("is-pop");
+        void el.offsetWidth;
+        el.classList.add("is-pop");
+        el.addEventListener("animationend", function handler() {
+          el.classList.remove("is-pop");
+          el.removeEventListener("animationend", handler);
+        });
+      });
+    }
   }
   renderMenu();
   renderBasket();
@@ -177,16 +221,24 @@
       b.setAttribute("aria-pressed", String(i === 0));
       b.setAttribute("aria-label", "Show " + v.label.toLowerCase() + " view of " + p.title);
       b.addEventListener("click", function () {
-        dialogImg.src = v.src;
-        dialogImg.alt = v.alt;
-        dialogImg.width = v.w;
-        dialogImg.height = v.h;
         dialogViews.querySelectorAll(".view-btn").forEach(function (x) {
           x.setAttribute("aria-pressed", String(x === b));
         });
+        function swap() {
+          dialogImg.src = v.src;
+          dialogImg.alt = v.alt;
+          dialogImg.width = v.w;
+          dialogImg.height = v.h;
+          dialogImg.classList.remove("is-switching");
+        }
+        if (reducedMotion || dialogImg.getAttribute("src") === v.src) { swap(); return; }
+        dialogImg.classList.add("is-switching");
+        setTimeout(swap, 170);
       });
       dialogViews.appendChild(b);
     });
+    p.views.forEach(function (v) { var pre = new Image(); pre.src = v.src; });
+    dialogImg.classList.remove("is-switching");
     dialogImg.src = p.views[0].src;
     dialogImg.alt = p.views[0].alt;
     dialogImg.width = p.views[0].w;
@@ -205,7 +257,13 @@
   document.querySelectorAll("[data-copy]").forEach(function (sw) {
     sw.addEventListener("click", function () {
       var hex = sw.getAttribute("data-copy");
-      function done() { copyStatus.textContent = hex + " copied."; }
+      function done() {
+        copyStatus.textContent = hex + " copied.";
+        sw.classList.remove("is-copied");
+        void sw.offsetWidth;
+        sw.classList.add("is-copied");
+        setTimeout(function () { sw.classList.remove("is-copied"); }, 600);
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(hex).then(done, function () {
           copyStatus.textContent = hex;
@@ -215,4 +273,36 @@
       }
     });
   });
+
+  /* ---------- Scroll reveals (once, progressive enhancement) ---------- */
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    var revealTargets = document.querySelectorAll(
+      ".section .eyebrow, .section h2, .menu-col, .menu-photo, .menu-note," +
+      ".product-card, .split-copy, .split-img, .brand-grid img, .swatch," +
+      ".copy-status, .meander-band, .system-note, .brand-hero .eyebrow," +
+      ".brand-hero .lede, .brand-hero .btn, .footer-ares, .site-footer p"
+    );
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        revealObserver.unobserve(el);
+        el.classList.add("is-in");
+        /* Clean up after the reveal so hover transforms stay snappy. */
+        setTimeout(function () {
+          el.classList.remove("js-reveal", "is-in");
+          el.style.removeProperty("--reveal-delay");
+        }, 1100);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    var staggerCount = new Map();
+    revealTargets.forEach(function (el) {
+      var parent = el.parentElement;
+      var n = (staggerCount.get(parent) || 0) + 1;
+      staggerCount.set(parent, n);
+      el.style.setProperty("--reveal-delay", Math.min((n - 1) * 70, 280) + "ms");
+      el.classList.add("js-reveal");
+      revealObserver.observe(el);
+    });
+  }
 })();

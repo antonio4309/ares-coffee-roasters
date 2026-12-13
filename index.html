@@ -26,7 +26,8 @@
       <img src="assets/ares-symbol.svg" alt="" width="30" height="38">
       <span translate="no">ARES</span>
     </a>
-    <div class="view-toggle" role="group" aria-label="Press to switch between the website and the brand">
+    <div class="view-toggle" id="view-toggle" role="group" aria-label="Press to switch between the website and the brand">
+      <span class="toggle-pill" aria-hidden="true"></span>
       <button type="button" class="toggle-btn is-active" id="toggle-website" aria-pressed="true">Website</button>
       <button type="button" class="toggle-btn" id="toggle-brand" aria-pressed="false">Brand</button>
     </div>
@@ -41,7 +42,7 @@
       <img class="hero-img" src="assets/boldly/shop.svg" alt="The ARES coffee shop building — curved roof, stone and wood, blue ARES sign and awning, customers at outdoor tables" width="1344" height="756" fetchpriority="high">
       <div class="hero-panel">
         <p class="eyebrow eyebrow-dark">ARES Coffee Co. &bull; Athens</p>
-        <h1 id="hero-heading">Boldly<br>Brewed.</h1>
+        <h1 id="hero-heading"><span class="hero-line">Boldly</span><span class="hero-line">Brewed.</span></h1>
         <p class="lede">Espresso and brews from &euro;2.80, bakery warm from the oven, and our Spiced Fig &amp; Dark Cacao whole bean to take home.</p>
         <p class="hero-actions">
           <a class="btn btn-terracotta" href="#menu">See the menu</a>
@@ -50,7 +51,15 @@
       </div>
     </section>
 
-    <div class="repeat-strip" aria-hidden="true"><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span></div>
+    <div class="repeat-strip">
+      <div class="marquee-viewport" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track">
+          <div class="marquee-group"><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span></div>
+          <div class="marquee-group"><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span></div>
+        </div>
+      </div>
+      <button type="button" class="marquee-pause" id="marquee-pause" aria-pressed="false" aria-label="Pause the moving ARES strip">Pause</button>
+    </div>
 
     <section class="section" id="menu" aria-labelledby="menu-heading">
       <div class="wrap">
@@ -129,7 +138,7 @@
     <section class="brand-hero" aria-labelledby="brand-heading">
       <div class="wrap">
         <p class="eyebrow">The brand</p>
-        <h2 id="brand-heading" class="brand-title">ARES<br>ARES<br>ARES</h2>
+        <h2 id="brand-heading" class="brand-title"><span>ARES</span><span>ARES</span><span>ARES</span></h2>
         <p class="lede lede-light">One warrior, three colours, Greek meander trim — the same system on the bag, the cup, the pastry paper and the shopfront. Boldly Brewed.</p>
         <p><button type="button" class="btn btn-cream" data-go-website>Back to the website</button></p>
       </div>
