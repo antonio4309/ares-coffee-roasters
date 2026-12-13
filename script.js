@@ -200,28 +200,23 @@
   var PRODUCTS = {
     bag: {
       title: "Spiced Fig & Dark Cacao",
-      desc: "Whole bean, 500g, in the terracotta ARES bag. 100% roasted Arabica coffee beans with natural spiced fig and dark cacao essence. For best results: 60g of freshly ground coffee per 1L of filtered water. Press a view to turn the bag.",
+      desc: "Whole bean \u2022 500g. 100% roasted Arabica coffee beans with natural spiced fig and dark cacao essence. For best results: 60g of freshly ground coffee per 1L of filtered water. Press a view to turn the bag.",
       views: [
-        { label: "Front", src: "assets/boldly/bag-front-cutout.svg", w: 721, h: 1100, alt: "Front of the terracotta ARES bag — warrior, ARES, Boldly Brewed, Spiced Fig and Dark Cacao 500g" },
+        { label: "Front", src: "assets/boldly/blend-spiced-fig-cutout.svg", w: 721, h: 1100, alt: "Front of the terracotta ARES pouch \u2014 warrior, ARES, Boldly Brewed, Spiced Fig and Dark Cacao 500g" },
         { label: "Angle", src: "assets/boldly/bag-angle-cutout.svg", w: 679, h: 1100, alt: "Terracotta ARES bag at an angle" },
-        { label: "Back", src: "assets/boldly/bag-back-cutout.svg", w: 645, h: 1100, alt: "Back of the bag — Our Story, ingredients, meander border" },
-        { label: "Side", src: "assets/boldly/bag-side-cutout.svg", w: 389, h: 1100, alt: "Side of the bag — brew guide, 60g per 1L, helmet mark" }
+        { label: "Back", src: "assets/boldly/bag-back-cutout.svg", w: 645, h: 1100, alt: "Back of the bag \u2014 Our Story, ingredients, meander border" },
+        { label: "Side", src: "assets/boldly/bag-side-cutout.svg", w: 389, h: 1100, alt: "Side of the bag \u2014 brew guide, 60g per 1L, helmet mark" }
       ]
     },
-    carrier: {
-      title: "Hot + Iced Carrier",
-      desc: "One olive carrier, two drinks: a hot cup in terracotta and an iced coffee under a dome lid. Boldly Brewed, ready to walk.",
-      views: [{ label: "Carrier", src: "assets/boldly/carrier-cutout.svg", w: 920, h: 1100, alt: "Olive ARES carrier holding a hot terracotta cup and an iced coffee" }]
+    mediterranean: {
+      title: "Mediterranean Espresso Blend",
+      desc: "Whole bean \u2022 1kg, in the kraft ARES bag. Boldly Brewed.",
+      views: [{ label: "Front", src: "assets/boldly/blend-mediterranean-espresso-cutout.svg", w: 651, h: 1100, alt: "Kraft ARES coffee bag \u2014 Mediterranean Espresso Blend, whole bean coffee, 1kg" }]
     },
-    cups: {
-      title: "The Cups",
-      desc: "Terracotta and cream, warrior and meander trim on both. The pair you see on every table.",
-      views: [{ label: "Cups", src: "assets/boldly/cups-pair-cutout.svg", w: 1100, h: 830, alt: "Terracotta and cream ARES takeaway cups side by side" }]
-    },
-    paperbag: {
-      title: "Bag & Carrier Box",
-      desc: "Cream paper bag with the two-colour warrior, and the kraft carrier box in olive — for beans, bakery and the walk home.",
-      views: [{ label: "Bag and box", src: "assets/boldly/paper-bag-cutout.svg", w: 1100, h: 800, alt: "Cream ARES paper bag with the two-colour warrior next to a kraft carrier box" }]
+    hazelnut: {
+      title: "Roasted Hazelnut & Honey",
+      desc: "Whole bean \u2022 500g, in the olive ARES pouch. Boldly Brewed.",
+      views: [{ label: "Front", src: "assets/boldly/blend-hazelnut-honey-cutout.svg", w: 647, h: 1100, alt: "Olive ARES coffee pouch \u2014 Roasted Hazelnut and Honey, whole bean coffee, 500g" }]
     }
   };
 
@@ -365,7 +360,7 @@
       /* Column stagger so rows ripple left-to-right like the video. */
       if (el.classList.contains("fav-card")) delay = ((n - 1) % 3) * 110;
       if (el.classList.contains("category")) { delay = (n - 1) * 110; el.classList.add("js-pop"); }
-      if (el.classList.contains("product-card")) delay = ((n - 1) % 4) * 90;
+      if (el.classList.contains("product-card")) delay = ((n - 1) % 3) * 90;
       if (el.classList.contains("combo-card") || el.classList.contains("story-card")) delay = ((n - 1) % 3) * 110;
       if (el.classList.contains("reserve-copy") || el.classList.contains("visit-copy")) el.classList.add("js-from-left");
       if (el.classList.contains("reserve-card") || el.classList.contains("visit-photo")) el.classList.add("js-from-right");
