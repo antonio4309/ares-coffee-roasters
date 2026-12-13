@@ -3,411 +3,226 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ARES Coffee Roasters — Think. Act. Remember.</title>
-  <meta name="description" content="ARES Coffee Roasters — cold pours, hot classics and whole-bean roasts. Forged for strong mornings. Think. Act. Remember.">
-  <meta property="og:title" content="ARES Coffee Roasters — Think. Act. Remember.">
-  <meta property="og:description" content="Cold pours, hot classics and whole-bean roasts. Forged for strong mornings.">
+  <title>ARES Coffee Co. — Boldly Brewed. Athens</title>
+  <meta name="description" content="ARES Coffee Co., Athens. Espresso and brews, bakery and pastries, Spiced Fig and Dark Cacao whole bean. Boldly Brewed. Press through the website and the brand.">
+  <meta property="og:title" content="ARES Coffee Co. — Boldly Brewed.">
+  <meta property="og:description" content="Espresso and brews, bakery and pastries, Spiced Fig and Dark Cacao. ARES Coffee Co., Athens.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ares-coffee-roasters.vercel.app/">
   <meta property="og:image" content="https://ares-coffee-roasters.vercel.app/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F5EFE6">
+  <meta name="theme-color" content="#37452B">
   <link rel="icon" href="assets/ares-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="ARES Coffee Roasters — home">
-      <img src="assets/ares-symbol.svg" alt="" width="34" height="43" fetchpriority="high">
+    <a class="brand" href="#top" aria-label="ARES Coffee Co. — home">
+      <img src="assets/ares-symbol.svg" alt="" width="30" height="38">
       <span translate="no">ARES</span>
     </a>
-    <nav aria-label="Main" class="header-pills">
-      <a class="pill pill-solid" href="#reserve">Reserve</a>
-      <a class="pill pill-outline" href="#menu">☰ Menu</a>
-    </nav>
+    <div class="view-toggle" role="group" aria-label="Press to switch between the website and the brand">
+      <button type="button" class="toggle-btn is-active" id="toggle-website" aria-pressed="true">Website</button>
+      <button type="button" class="toggle-btn" id="toggle-brand" aria-pressed="false">Brand</button>
+    </div>
+    <button type="button" class="basket-btn" id="basket-open" aria-haspopup="dialog">
+      Basket <span class="basket-count" id="basket-count">0</span>
+    </button>
   </header>
 
   <main id="main">
-    <section class="hero hero-dark" id="top" aria-labelledby="hero-heading" data-hero-product="latte" data-temp="cold">
-      <p class="hero-ghost" aria-hidden="true" id="hero-ghost">LATTE</p>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-cursor-glow" aria-hidden="true"></div>
-      <span class="bean bean-1" aria-hidden="true"></span>
-      <span class="bean bean-2" aria-hidden="true"></span>
-      <span class="bean bean-3" aria-hidden="true"></span>
-      <span class="bean bean-4" aria-hidden="true"></span>
-      <span class="bean bean-5" aria-hidden="true"></span>
-
-      <div class="hero-copy">
-        <p class="eyebrow eyebrow-light">● Ares Coffee Roasters</p>
-        <h1 id="hero-heading">Where every<br>cup is a<br>warrior pause</h1><span class="hero-sticker" aria-hidden="true">@arescoffee</span>
-        <p class="lede" id="hero-product-desc">Cold pours, hot classics and whole-bean roasts — forged for strong mornings.</p>
-        <p class="hero-price"><span id="hero-product-price">£5.80</span>
-          <span class="price-unit" id="hero-product-unit">/ 16 oz cup</span></p>
+  <div id="view-website">
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <img class="hero-img" src="assets/boldly/shop.svg" alt="The ARES coffee shop building — curved roof, stone and wood, blue ARES sign and awning, customers at outdoor tables" width="1344" height="756" fetchpriority="high">
+      <div class="hero-panel">
+        <p class="eyebrow eyebrow-dark">ARES Coffee Co. &bull; Athens</p>
+        <h1 id="hero-heading">Boldly<br>Brewed.</h1>
+        <p class="lede">Espresso and brews from &euro;2.80, bakery warm from the oven, and our Spiced Fig &amp; Dark Cacao whole bean to take home.</p>
         <p class="hero-actions">
-          <button type="button" class="button button-caramel magnetic" id="hero-order">Order now</button>
-          <a class="button button-outline-light" href="#menu">Explore our menu</a>
-        </p>
-        <p class="motto motto-light" translate="no">Think. Act. Remember.</p>
-      </div>
-
-      <svg class="hero-steam" viewBox="0 0 120 90" aria-hidden="true" focusable="false">
-        <path d="M30 88 C18 66 42 54 30 34 C20 18 34 10 30 2"/>
-        <path d="M60 88 C48 64 72 52 60 30 C50 14 64 8 60 0"/>
-        <path d="M90 88 C78 66 102 54 90 34 C80 18 94 10 90 2"/>
-      </svg>
-      <figure class="hero-product">
-        <img id="hero-product-img" src="assets/drink-latte.webp" width="482" height="1005"
-             fetchpriority="high" alt="Warrior Iced Latte in a clear cup, marbled espresso and milk over ice with whipped cream and coffee beans">
-      </figure>
-      <figure class="hero-product hero-product-two" aria-hidden="true">
-        <img src="assets/drink-matcha.webp" width="424" height="920" alt="">
-      </figure>
-
-      <div class="hero-side">
-        <p class="hero-tagline">Poured slow,<br>served cold.</p>
-        <p class="hero-side-copy">Eight signature drinks — four iced, four hot — sealed under whipped cream
-          and posted to your door. Pick your drink — the whole room changes with it.</p>
-        <div class="hero-thumbs" role="group" aria-label="Choose a drink">
-          <button type="button" class="hero-thumb is-active" data-hero-choice="latte" data-temp="cold" aria-pressed="true">
-            <img src="assets/drink-latte.webp" alt="" width="482" height="1005" loading="lazy">
-            <span>Latte</span>
-          </button>
-          <button type="button" class="hero-thumb" data-hero-choice="matcha" data-temp="cold" aria-pressed="false">
-            <img src="assets/drink-matcha.webp" alt="" width="424" height="920" loading="lazy">
-            <span>Matcha</span>
-          </button>
-          <button type="button" class="hero-thumb" data-hero-choice="cocoa" data-temp="cold" aria-pressed="false">
-            <img src="assets/drink-cocoa.webp" alt="" width="475" height="1043" loading="lazy">
-            <span>Cocoa</span>
-          </button>
-          <button type="button" class="hero-thumb" data-hero-choice="lemon" data-temp="cold" aria-pressed="false">
-            <img src="assets/drink-lemon.webp" alt="" width="373" height="720" loading="lazy">
-            <span>Lemon</span>
-          </button>
-          <button type="button" class="hero-thumb" data-hero-choice="flatwhite" data-temp="hot" aria-pressed="false" hidden>
-            <img src="assets/drink-flatwhite.webp" alt="" width="405" height="487" loading="lazy">
-            <span>Flat White</span>
-          </button>
-          <button type="button" class="hero-thumb" data-hero-choice="honeylatte" data-temp="hot" aria-pressed="false" hidden>
-            <img src="assets/drink-honeylatte.webp" alt="" width="521" height="900" loading="lazy">
-            <span>Honey Latte</span>
-          </button>
-          <button type="button" class="hero-thumb" data-hero-choice="cappuccino" data-temp="hot" aria-pressed="false" hidden>
-            <img src="assets/drink-cappuccino.webp" alt="" width="419" height="339" loading="lazy">
-            <span>Cappuccino</span>
-          </button>
-          <button type="button" class="hero-thumb" data-hero-choice="greek" data-temp="hot" aria-pressed="false" hidden>
-            <img src="assets/drink-greek.webp" alt="" width="341" height="295" loading="lazy">
-            <span>Greek</span>
-          </button>
-        </div>
-        <div class="temp-toggle" role="group" aria-label="Cold or hot drinks">
-          <button type="button" class="temp-btn is-active" data-temp-choice="cold" aria-pressed="true">Cold</button>
-          <button type="button" class="temp-btn" data-temp-choice="hot" aria-pressed="false">Hot</button>
-        </div>
-        <button type="button" class="hero-pause" id="hero-pause" aria-pressed="false">Pause rotation</button>
-      </div>
-
-      <div class="svg-badge" aria-hidden="true">
-        <svg viewBox="0 0 120 120" focusable="false">
-          <defs><path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-          <text><textPath href="#badge-circle">ARES COFFEE ROASTERS · THINK · ACT · REMEMBER · </textPath></text>
-        </svg>
-        <img src="assets/ares-symbol.svg" alt="" width="34" height="43" loading="lazy">
-      </div>
-      <ul class="hero-stats">
-        <li><strong>8</strong><span>Signature drinks</span></li>
-        <li><strong>2</strong><span>House roasts</span></li>
-        <li><strong>4.9</strong><span>Customer rating</span></li>
-      </ul>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Warrior Iced Latte ✦ Spartan Matcha ✦ Bronze Cocoa ✦ Phalanx Lemon Tea ✦ Think. Act. Remember. ✦&nbsp;</span>
-        <span>Warrior Iced Latte ✦ Spartan Matcha ✦ Bronze Cocoa ✦ Phalanx Lemon Tea ✦ Think. Act. Remember. ✦&nbsp;</span>
-      </div>
-    </div>
-
-    <div class="meander" aria-hidden="true"></div>
-
-
-    <section class="section slow" aria-labelledby="slow-heading">
-      <p class="eyebrow">● How coffee should be today</p>
-      <h2 id="slow-heading">Forged for <em>Strong Mornings</em></h2>
-      <p class="section-lede">Ares was built for early starts, long shifts and small pauses
-        that make the day feel lighter. Every drink is made with discipline,
-        every bag roasted with intent.</p>
-      <div class="slow-scatter" aria-hidden="true">
-        <img src="assets/drink-matcha.webp" alt="" width="424" height="920" loading="lazy">
-        <img src="assets/drink-honeylatte.webp" alt="" width="521" height="900" loading="lazy">
-        <img src="assets/bag-spartan.webp" alt="" width="363" height="574" loading="lazy">
-        <img src="assets/drink-cocoa.webp" alt="" width="475" height="1043" loading="lazy">
-      </div>
-    </section>
-
-    <section class="section categories" aria-labelledby="categories-heading">
-      <p class="eyebrow">● Our Category</p>
-      <h2 id="categories-heading">Our Category</h2><p class="section-lede">Our most-loved drinks and roasts, made for strong mornings and easy afternoons.</p>
-      <div class="category-row">
-        <a class="category" href="#shop"><span class="category-circle"><img src="assets/drink-latte.webp" alt="" width="482" height="1005" loading="lazy"></span><strong>Cold Coffee</strong><span>Iced, layered, sealed cold.</span></a>
-        <a class="category" href="#shop"><span class="category-circle"><img src="assets/drink-flatwhite.webp" alt="" width="405" height="487" loading="lazy"></span><strong>Hot Coffee</strong><span>Served in glass, steam and all.</span><span class="tag-popular">Popular</span></a>
-        <a class="category" href="#shop"><span class="category-circle"><img src="assets/drink-matcha.webp" alt="" width="424" height="920" loading="lazy"></span><strong>Matcha &amp; Tea</strong><span>Green, clean, built for focus.</span></a>
-        <a class="category" href="#shop"><span class="category-circle"><img src="assets/bag-warrior.webp" alt="" width="425" height="723" loading="lazy"></span><strong>Bean Bags</strong><span>Roast at home, warrior style.</span></a>
-      </div>
-    </section>
-
-    <section class="manifesto" aria-labelledby="manifesto-heading">
-      <p class="eyebrow eyebrow-light">// No fluff. Just coffee.</p>
-      <h2 id="manifesto-heading">Our Coffee,<br><em>Our Rules.</em></h2>
-      <p>No franchise formulas. No trend-chasing syrups. Eight drinks, two roasts,
-        one helmet on every cup — and nothing leaves the roastery that we would not
-        drink ourselves at 5am.</p>
-      <a class="button button-cream" href="#story">Explore more →</a>
-      <span class="sticker" aria-hidden="true">@arescoffee</span>
-    </section>
-
-    <section class="section" id="shop" aria-labelledby="shop-heading">
-      <p class="eyebrow">● Our Menu</p><h2 id="shop-heading">Ares Favorites</h2>
-      <p class="section-lede">Our most-loved drinks and roasts, made for strong mornings and easy afternoons.</p>
-      <div class="product-grid">
-        <article class="product-card drink-card drink-latte tilt" data-tilt>
-          <img src="assets/drink-latte.webp" width="482" height="1005" loading="lazy" alt="Warrior Iced Latte in a clear cup, marbled espresso and milk over ice with whipped cream and coffee beans">
-          <h3>Warrior Iced Latte</h3>
-          <p class="product-notes">Cocoa · toasted hazelnut · smoke</p>
-          <p class="product-price">£5.80</p>
-          <button type="button" class="button add-to-basket" data-product="Warrior Iced Latte" data-price="5.80">Add Warrior Iced Latte to basket</button>
-        </article>
-        <article class="product-card drink-card drink-matcha tilt" data-tilt>
-          <img src="assets/drink-matcha.webp" width="424" height="920" loading="lazy" alt="Spartan Matcha in a clear cup, ceremonial green matcha layered over milk and ice with whipped cream">
-          <span class="tag-popular">Popular</span><h3>Spartan Matcha</h3><p class="rating" aria-label="Rated 4.9 out of 5">★★★★★ 4.9</p>
-          <p class="product-notes">Ceremonial matcha · milk · ice</p>
-          <p class="product-price">£6.20</p>
-          <button type="button" class="button add-to-basket" data-product="Spartan Matcha" data-price="6.20">Add Spartan Matcha to basket</button>
-        </article>
-        <article class="product-card drink-card drink-cocoa tilt" data-tilt>
-          <img src="assets/drink-cocoa.webp" width="475" height="1043" loading="lazy" alt="Bronze Cocoa in a clear cup, dark chocolate drink over ice with whipped cream and chocolate shavings">
-          <h3>Bronze Cocoa</h3>
-          <p class="product-notes">Dark chocolate · molasses · cream</p>
-          <p class="product-price">£5.60</p>
-          <button type="button" class="button add-to-basket" data-product="Bronze Cocoa" data-price="5.60">Add Bronze Cocoa to basket</button>
-        </article>
-        <article class="product-card drink-card drink-lemon tilt" data-tilt>
-          <img src="assets/drink-lemon.webp" width="373" height="720" loading="lazy" alt="Phalanx Lemon Tea in a clear cup, amber iced tea with lemon slices, crushed ice and mint">
-          <h3>Phalanx Lemon Tea</h3>
-          <p class="product-notes">Sicilian lemon · mint · crushed ice</p>
-          <p class="product-price">£5.20</p>
-          <button type="button" class="button add-to-basket" data-product="Phalanx Lemon Tea" data-price="5.20">Add Phalanx Lemon Tea to basket</button>
-        </article>
-      </div>
-
-      <h3 class="shop-subhead">Hot Drinks</h3>
-      <div class="product-grid">
-        <article class="product-card drink-card drink-flatwhite tilt" data-tilt>
-          <img src="assets/drink-flatwhite.webp" width="405" height="487" loading="lazy" alt="Ares Flat White in a faceted glass tumbler with the ARES badge, steam rising">
-          <span class="tag-popular">Popular</span><h3>Ares Flat White</h3><p class="rating" aria-label="Rated 4.8 out of 5">★★★★★ 4.8</p>
-          <p class="product-notes">Velvet milk · double shot · no fuss</p>
-          <p class="product-price">£4.10</p>
-          <button type="button" class="button add-to-basket" data-product="Ares Flat White" data-price="4.10">Add Ares Flat White to basket</button>
-        </article>
-        <article class="product-card drink-card drink-honeylatte tilt" data-tilt>
-          <img src="assets/drink-honeylatte.webp" width="521" height="900" loading="lazy" alt="Bronze Honey Latte in a tall glass mug with honey-drizzled foam and the ARES badge">
-          <h3>Bronze Honey Latte</h3>
-          <p class="product-notes">Greek honey · cinnamon · whipped milk</p>
-          <p class="product-price">£4.80</p>
-          <button type="button" class="button add-to-basket" data-product="Bronze Honey Latte" data-price="4.80">Add Bronze Honey Latte to basket</button>
-        </article>
-        <article class="product-card drink-card drink-cappuccino tilt" data-tilt>
-          <img src="assets/drink-cappuccino.webp" width="419" height="339" loading="lazy" alt="Spartan Cappuccino in a wide glass cappuccino cup with cocoa-dusted foam and the ARES badge">
-          <h3>Spartan Cappuccino</h3>
-          <p class="product-notes">Thick foam · cocoa dust · bronze roast</p>
-          <p class="product-price">£4.30</p>
-          <button type="button" class="button add-to-basket" data-product="Spartan Cappuccino" data-price="4.30">Add Spartan Cappuccino to basket</button>
-        </article>
-        <article class="product-card drink-card drink-greek tilt" data-tilt>
-          <img src="assets/drink-greek.webp" width="341" height="295" loading="lazy" alt="Greek Coffee in a small glass demitasse cup with thick foam, steam rising, ARES badge">
-          <h3>Greek Coffee</h3>
-          <p class="product-notes">Fine-ground · briki-brewed · unhurried</p>
-          <p class="product-price">£3.80</p>
-          <button type="button" class="button add-to-basket" data-product="Greek Coffee" data-price="3.80">Add Greek Coffee to basket</button>
-        </article>
-      </div>
-      <div class="bags-wrap"><span class="bags-ghost" aria-hidden="true">BEAN BAGS</span><h3 class="shop-subhead">Coffee Bean Bags</h3></div>
-      <div class="product-grid product-grid-bags">
-        <article class="product-card drink-card drink-bagwarrior tilt" data-tilt>
-          <img src="assets/bag-warrior.webp" width="425" height="723" loading="lazy" alt="Warrior Blend coffee bean bag in black with the ARES badge">
-          <h3>Warrior Blend Bag</h3>
-          <p class="product-notes">Dark roast · whole bean · 340 g</p>
-          <p class="product-price">£14.50</p>
-          <button type="button" class="button add-to-basket" data-product="Warrior Blend Bag" data-price="14.50">Add Warrior Blend Bag to basket</button>
-        </article>
-        <article class="product-card drink-card drink-bagspartan tilt" data-tilt>
-          <img src="assets/bag-spartan.webp" width="363" height="574" loading="lazy" alt="Spartan Espresso coffee bean bag in terracotta with the ARES badge">
-          <h3>Spartan Espresso Bag</h3>
-          <p class="product-notes">Espresso roast · fine grind · 283 g</p>
-          <p class="product-price">£13.50</p>
-          <button type="button" class="button add-to-basket" data-product="Spartan Espresso Bag" data-price="13.50">Add Spartan Espresso Bag to basket</button>
-        </article>
-      </div>
-      <div class="basket-bar" aria-live="polite">
-        <p class="basket-summary">Basket is empty.</p>
-        <p class="basket-actions">
-          <button type="button" class="button button-ghost" id="basket-clear">Clear basket</button>
-          <button type="button" class="button" id="basket-checkout">Checkout</button>
+          <a class="btn btn-terracotta" href="#menu">See the menu</a>
+          <button type="button" class="btn btn-olive" data-go-brand>Press the brand</button>
         </p>
       </div>
     </section>
 
-    <div class="meander-strip" aria-hidden="true">
-      <svg viewBox="0 0 1280 32" preserveAspectRatio="none" focusable="false"><g transform="translate(0 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(32 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(64 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(96 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(128 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(160 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(192 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(224 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(256 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(288 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(320 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(352 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(384 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(416 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(448 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(480 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(512 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(544 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(576 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(608 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(640 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(672 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(704 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(736 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(768 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(800 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(832 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(864 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(896 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(928 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(960 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(992 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1024 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1056 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1088 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1120 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1152 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1184 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1216 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1248 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g></svg>
-      <svg viewBox="0 0 1280 32" preserveAspectRatio="none" focusable="false"><g transform="translate(0 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(32 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(64 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(96 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(128 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(160 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(192 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(224 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(256 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(288 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(320 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(352 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(384 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(416 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(448 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(480 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(512 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(544 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(576 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(608 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(640 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(672 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(704 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(736 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(768 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(800 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(832 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(864 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(896 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(928 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(960 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(992 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1024 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1056 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1088 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1120 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1152 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1184 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1216 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g><g transform="translate(1248 0)"><path d="M2 26 V6 H26 V18 H12 V12" fill="none"/></g></svg>
-    </div>
+    <div class="repeat-strip" aria-hidden="true"><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span><span>ARES</span></div>
 
-    <section class="section section-dark" id="menu" aria-labelledby="menu-heading">
-      <h2 id="menu-heading">Menu Board</h2>
-      <p class="section-lede">As it would hang on the wall: few drinks, done properly.</p>
-      <table class="menu-table">
-        <caption class="visually-hidden">Menu with prices in pounds</caption>
-        <thead>
-          <tr><th scope="col">Drink</th><th scope="col">Notes</th><th scope="col" class="num">Price</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Warrior Iced Latte</th><td>Double espresso, marbled milk, whipped top</td><td class="num">£5.80</td></tr>
-          <tr><th scope="row">Spartan Matcha</th><td>Ceremonial matcha, layered milk, ice</td><td class="num">£6.20</td></tr>
-          <tr><th scope="row">Bronze Cocoa</th><td>Dark chocolate, cold milk, shavings</td><td class="num">£5.60</td></tr>
-          <tr><th scope="row">Phalanx Lemon Tea</th><td>Sicilian lemon, mint, crushed ice</td><td class="num">£5.20</td></tr>
-                  <tr><th scope="row">Ares Flat White</th><td>Velvet milk, double shot</td><td class="num">£4.10</td></tr>
-          <tr><th scope="row">Bronze Honey Latte</th><td>Greek honey, cinnamon, whipped milk</td><td class="num">£4.80</td></tr>
-          <tr><th scope="row">Spartan Cappuccino</th><td>Thick foam, cocoa dust</td><td class="num">£4.30</td></tr>
-          <tr><th scope="row">Greek Coffee</th><td>Fine-ground, briki-brewed, unhurried</td><td class="num">£3.80</td></tr>
-        </tbody>
-      </table>
-      <p class="sample-note">Oat, almond and whole milk — no extra charge.</p>
-    </section>
-
-    <section class="section reserve" id="reserve" aria-labelledby="reserve-heading">
-      <div class="reserve-grid">
-        <div>
-          <p class="eyebrow eyebrow-left">● Book your spot</p>
-          <h2 id="reserve-heading">Reserve<br>Your <em>Table</em></h2>
-          <p>Skip the wait — reserve a table and we will have it ready when you arrive.
-            Perfect for morning coffee, afternoon pauses, or a quiet corner to unwind.</p>
-          <ul class="reserve-facts">
-            <li><strong>Hours</strong><span>Monday – Sunday · 7:00 AM – 9:00 PM</span></li>
-            <li><strong>Location</strong><span>Ares Coffee Roasters, Hertfordshire</span></li>
-            <li><strong>Group bookings</strong><span>For parties of 8 or more, message us first</span></li>
-          </ul>
+    <section class="section" id="menu" aria-labelledby="menu-heading">
+      <div class="wrap">
+        <p class="eyebrow eyebrow-dark">Espresso &amp; brews &bull; Bakery &amp; pastries</p>
+        <h2 id="menu-heading">The menu</h2>
+        <div class="menu-grid">
+          <div class="menu-col">
+            <h3>Espresso &amp; Brews</h3>
+            <ul class="menu-list" id="menu-brews"></ul>
+          </div>
+          <div class="menu-col">
+            <h3>Bakery &amp; Pastries</h3>
+            <ul class="menu-list" id="menu-bakery"></ul>
+            <img class="menu-photo" src="assets/boldly/croissant-bags.svg" alt="Croissants in ARES pastry bags — cream with outlined ARES lettering and olive with the warrior" width="1024" height="1024" loading="lazy">
+          </div>
         </div>
-        <form class="reserve-form" id="reserve-form" novalidate>
-          <h3>Book a table</h3>
-          <div class="reserve-row">
-            <label>Date<input type="date" name="date" required></label>
-            <label>Time<input type="time" name="time" required></label>
-          </div>
-          <label>Party size<input type="number" name="party" min="1" max="20" placeholder="Number of guests" required></label>
-          <div class="reserve-row">
-            <label>First name<input type="text" name="first" autocomplete="given-name" placeholder="Your first name" required></label>
-            <label>Last name<input type="text" name="last" autocomplete="family-name" placeholder="Your last name"></label>
-          </div>
-          <div class="reserve-row">
-            <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
-            <label>Phone<input type="tel" name="phone" autocomplete="tel" placeholder="07…"></label>
-          </div>
-          <label>Special requests<textarea name="notes" rows="3" maxlength="500" placeholder="Outdoor seating, high chair, allergies, celebration — let us know!"></textarea></label>
-          <button type="submit" class="button button-primary reserve-submit">Confirm reservation</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
+        <p class="menu-note">Press <strong>Add</strong> to build your order in the basket. Prices as printed on the ARES menu card.</p>
       </div>
     </section>
 
-    <section class="section combos" aria-labelledby="combos-heading">
-      <p class="eyebrow">● Better Together</p>
-      <h2 id="combos-heading">Better Together</h2><p class="section-lede">Find the perfect coffee and roast match for your Ares moment.</p>
-      <div class="combo-grid">
-        <article class="combo-card"><span class="combo-num">01</span><h3>The Warrior Duo</h3><p>Warrior Iced Latte + Warrior Blend Bag for home.</p><p class="combo-price">£18.30 <s>£20.30</s> <span>Save £2</span></p><button type="button" class="button button-primary add-to-basket" data-product="Warrior Duo" data-price="18.30">Add combo</button></article>
-        <article class="combo-card"><span class="combo-num">02</span><h3>The Spartan Pair</h3><p>Spartan Matcha + Spartan Espresso Bag, focus sorted.</p><p class="combo-price">£17.70 <s>£19.70</s> <span>Save £2</span></p><button type="button" class="button button-primary add-to-basket" data-product="Spartan Pair" data-price="17.70">Add combo</button></article>
-        <article class="combo-card"><span class="combo-num">03</span><h3>Greek Morning</h3><p>Greek Coffee + Ares Flat White, slow then strong.</p><p class="combo-price">£6.90 <s>£7.90</s> <span>Save £1</span></p><button type="button" class="button button-primary add-to-basket" data-product="Greek Morning" data-price="6.90">Add combo</button></article>
-      </div>
-    </section>
-
-    <section class="section testimonials" aria-labelledby="testimonials-heading">
-      <span class="testimonials-ghost" aria-hidden="true">sip · stay · remember</span>
-      <p class="eyebrow">● Reviews</p>
-      <h2 id="testimonials-heading">Over 12,000 strong sips and counting</h2>
-      <div class="review-grid">
-        <figure class="review-card"><p class="rating" aria-label="5 stars">★★★★★</p><blockquote>The iced latte tastes like it was made by someone who actually trains. Strong, clean, no sugar bomb.</blockquote><figcaption>— Maya R., London</figcaption></figure>
-        <figure class="review-card"><p class="rating" aria-label="5 stars">★★★★★</p><blockquote>Flat white in glass, proper layers, proper steam. My morning ritual now.</blockquote><figcaption>— Daniel K., Hertfordshire</figcaption></figure>
-        <figure class="review-card"><p class="rating" aria-label="5 stars">★★★★★</p><blockquote>Warrior Blend at home, Greek coffee on Sundays. The helmet means quality.</blockquote><figcaption>— Sofia P., Manchester</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="section" id="story" aria-labelledby="story-heading">
-      <h2 id="story-heading">Our Story</h2>
-      <div class="story-columns">
-        <p>Ares started with a simple frustration: coffee that promises strength and
-          delivers noise. So we built the opposite — four drinks, small batches,
-          nothing added that does not earn its place in the cup.</p>
-        <p>Warrior Iced Latte is our double-espresso signature for long days and early starts. Spartan Matcha is green, clean and built for focus. Every drink is sealed within hours of roasting and stamped with the helmet —
-          our mark, and our standard. Think. Act. Remember.</p>
-      </div>
-    </section>
-
-    <section class="section gallery" aria-labelledby="gallery-heading">
-      <p class="eyebrow">● Ares Coffee</p>
-      <h2 id="gallery-heading">Your <em>Ares</em></h2>
-      <p class="section-lede">Built around good coffee, honest roasts, and stronger moments that make the day feel lighter.</p>
-      <div class="gallery-row">
-        <figure><img src="assets/drink-latte.webp" alt="Warrior Iced Latte" width="482" height="1005" loading="lazy"><figcaption>Warrior Iced Latte</figcaption></figure>
-        <figure><img src="assets/drink-flatwhite.webp" alt="Ares Flat White in glass" width="405" height="487" loading="lazy"><figcaption>Flat white, in glass</figcaption></figure>
-        <figure><img src="assets/drink-matcha.webp" alt="Spartan Matcha" width="424" height="920" loading="lazy"><figcaption>Spartan Matcha</figcaption></figure>
-        <figure><img src="assets/bag-warrior.webp" alt="Warrior Blend bean bag" width="425" height="723" loading="lazy"><figcaption>Warrior Blend</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="final-cta" aria-labelledby="final-heading">
-      <img src="assets/ares-symbol.svg" alt="" width="72" height="91" loading="lazy">
-      <h2 id="final-heading">Make Time<br>for <em>Ares.</em></h2>
-      <p class="rating-badge">★★★★★ 4.9/5 from coffee drinkers</p>
-      <div class="final-actions"><a class="button button-cream" href="#shop">Shop the line-up</a><a class="button button-outline-cream" href="#menu">View menu</a></div>
-      <ul class="final-trust"><li>Small-batch roasted</li><li>Free UK delivery over £30</li><li>30-day returns</li></ul>
-    </section>
-
-    <section class="section section-dark" id="join" aria-labelledby="join-heading">
-      <h2 id="join-heading">Fresh Drops, First</h2>
-      <p class="section-lede">New drinks, restocks and 10% off your first order. One letter a month, no noise.</p>
-      <form class="join-form" id="join-form" novalidate>
-        <label for="join-email">Email address</label>
-        <div class="join-row">
-          <input id="join-email" name="email" type="email" autocomplete="email"
-                 inputmode="email" spellcheck="false" placeholder="you@example.com…" required>
-          <button type="submit" class="button button-primary">Join the list</button>
+    <section class="section section-olive" id="products" aria-labelledby="products-heading">
+      <div class="wrap">
+        <p class="eyebrow">Take ARES home</p>
+        <h2 id="products-heading">Press a product</h2>
+        <div class="product-grid">
+          <button type="button" class="product-card" data-product="bag" aria-haspopup="dialog">
+            <img src="assets/boldly/bag-front.svg" alt="Terracotta ARES coffee bag, Spiced Fig and Dark Cacao, 500g" width="900" height="900" loading="lazy">
+            <span class="product-name">Spiced Fig &amp; Dark Cacao</span>
+            <span class="product-meta">Whole bean &bull; 500g &bull; turn the bag</span>
+          </button>
+          <button type="button" class="product-card" data-product="carrier" aria-haspopup="dialog">
+            <img src="assets/boldly/carrier.svg" alt="Olive ARES carrier holding a hot terracotta cup and an iced coffee" width="900" height="900" loading="lazy">
+            <span class="product-name">Hot + Iced Carrier</span>
+            <span class="product-meta">Two cups, one handle</span>
+          </button>
+          <button type="button" class="product-card" data-product="cups" aria-haspopup="dialog">
+            <img src="assets/boldly/cups-pair.svg" alt="Terracotta and cream ARES takeaway cups side by side" width="900" height="900" loading="lazy">
+            <span class="product-name">The Cups</span>
+            <span class="product-meta">Terracotta &amp; cream</span>
+          </button>
+          <button type="button" class="product-card" data-product="paperbag" aria-haspopup="dialog">
+            <img src="assets/boldly/paper-bag.svg" alt="Cream ARES paper bag with the two-colour warrior next to a kraft carrier box" width="1000" height="1000" loading="lazy">
+            <span class="product-name">Bag &amp; Carrier Box</span>
+            <span class="product-meta">For the walk home</span>
+          </button>
         </div>
-        <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
+      </div>
     </section>
+
+    <section class="section" id="bakery" aria-labelledby="bakery-heading">
+      <div class="wrap split">
+        <div class="split-copy">
+          <p class="eyebrow eyebrow-dark">Bakery &amp; pastries</p>
+          <h2 id="bakery-heading">Warm from the oven</h2>
+          <p>Butter croissant &euro;3.20, honey sesame ring &euro;3.50, dark cacao cookie &euro;3.10 — baked for your roast, bagged in ARES paper.</p>
+          <p><a class="btn btn-terracotta" href="#menu">Order from the menu</a></p>
+        </div>
+        <img class="split-img" src="assets/boldly/donut-cup.svg" alt="A glazed donut in a terracotta ARES bag held against the sky, and an ARES cup in hand at a wooden table" width="1200" height="800" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section section-cream-dark" id="story" aria-labelledby="story-heading">
+      <div class="wrap split split-reverse">
+        <img class="split-img" src="assets/boldly/menu-card.svg" alt="Hand holding the ARES menu card inside the shop, menu boards and counter behind" width="1100" height="733" loading="lazy">
+        <div class="split-copy">
+          <p class="eyebrow eyebrow-dark">Our story</p>
+          <h2 id="story-heading">ARES Coffee Co.<br>Athens</h2>
+          <p>Born from an ancient passion for crafting bold flavors, ARES brings the spirit of artisanal Mediterranean coffee roasting to your cup. Every batch is meticulously roasted using hand-selected Arabica beans, naturally infusing the rich, warmth of spiced fig and dark cacao for an intense yet balanced coffee experience.</p>
+          <p><button type="button" class="btn btn-olive" data-go-brand>See the brand</button></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-brand" hidden>
+    <section class="brand-hero" aria-labelledby="brand-heading">
+      <div class="wrap">
+        <p class="eyebrow">The brand</p>
+        <h2 id="brand-heading" class="brand-title">ARES<br>ARES<br>ARES</h2>
+        <p class="lede lede-light">One warrior, three colours, Greek meander trim — the same system on the bag, the cup, the pastry paper and the shopfront. Boldly Brewed.</p>
+        <p><button type="button" class="btn btn-cream" data-go-website>Back to the website</button></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="packaging-heading">
+      <div class="wrap">
+        <p class="eyebrow eyebrow-dark">Packaging</p>
+        <h2 id="packaging-heading">On the counter</h2>
+        <div class="brand-grid">
+          <img src="assets/boldly/cups-carrier-box.svg" alt="Terracotta and cream ARES cups with a kraft carrier box" width="1200" height="800" loading="lazy">
+          <img src="assets/boldly/flatlay.svg" alt="Olive ARES whole-bean bag and paper bag flat lay with coffee beans" width="1200" height="800" loading="lazy">
+          <img src="assets/boldly/barista.svg" alt="Barista in an ARES apron holding a green carrier and an iced cup" width="1200" height="800" loading="lazy">
+          <img src="assets/boldly/bag-angle-v2.svg" alt="Terracotta ARES bag at an angle, warrior above the ARES name" width="900" height="900" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-olive" aria-labelledby="system-heading">
+      <div class="wrap">
+        <p class="eyebrow">Colour &amp; pattern</p>
+        <h2 id="system-heading">Olive, terracotta, cream</h2>
+        <div class="swatch-grid">
+          <button type="button" class="swatch swatch-olive" data-copy="#4A5D3A"><span>Olive</span><span>#4A5D3A</span></button>
+          <button type="button" class="swatch swatch-terracotta" data-copy="#C05A33"><span>Terracotta</span><span>#C05A33</span></button>
+          <button type="button" class="swatch swatch-cream" data-copy="#F7F0E1"><span>Cream</span><span>#F7F0E1</span></button>
+        </div>
+        <p class="copy-status" id="copy-status" aria-live="polite">Press a colour to copy its hex.</p>
+        <div class="meander-band" aria-hidden="true"></div>
+        <p class="system-note">Greek meander trim runs along every bag, cup and box. The ARES name repeats — outlined on cream, solid on olive and terracotta — so the shop reads from across the street.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="social-heading">
+      <div class="wrap split">
+        <div class="split-copy">
+          <p class="eyebrow eyebrow-dark">Social</p>
+          <h2 id="social-heading">Glazed in golden honey</h2>
+          <p>Nine panels, terracotta and olive alternating: donuts, croissant, cookies, iced coffee and the people drinking it — with the ARES repeat holding the middle.</p>
+          <p>Warm from the oven. Chilled to perfection. Baked for your roast.</p>
+        </div>
+        <img class="split-img split-img-tall" src="assets/boldly/social-grid.svg" alt="Nine-panel ARES social grid — donuts, cups, croissant, customers, ARES repeat, iced coffee and cookies" width="895" height="1120" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section section-cream-dark" aria-labelledby="brand-story-heading">
+      <div class="wrap split split-reverse">
+        <img class="split-img" src="assets/boldly/bag-back.svg" alt="Back of the terracotta ARES bag with Our Story, ingredients and the meander border" width="900" height="900" loading="lazy">
+        <div class="split-copy">
+          <p class="eyebrow eyebrow-dark">Printed on every bag</p>
+          <h2 id="brand-story-heading">Our Story</h2>
+          <p>Born from an ancient passion for crafting bold flavors, ARES brings the spirit of artisanal Mediterranean coffee roasting to your cup. Every batch is meticulously roasted using hand-selected Arabica beans, naturally infusing the rich, warmth of spiced fig and dark cacao for an intense yet balanced coffee experience.</p>
+          <p><strong>Ingredients:</strong> 100% roasted Arabica coffee beans, natural spiced fig &amp; dark cacao essence.</p>
+          <p><strong>For best results:</strong> use 60g of freshly ground coffee per 1L of filtered water. Adjust to taste.</p>
+        </div>
+      </div>
+    </section>
+  </div>
   </main>
 
-  <div class="meander" aria-hidden="true"></div>
-
   <footer class="site-footer">
-    <p class="footer-giant" aria-hidden="true">ARES ARES ARES</p>
-    <img src="assets/ares-symbol.svg" alt="" width="40" height="51" loading="lazy">
-    <p><strong translate="no">ARES Coffee Roasters</strong> — small-batch coffee,
-      roasted with discipline and delivered across the UK.</p>
-    <p class="motto" translate="no">Think. Act. Remember.</p>
-    <nav class="footer-cols" aria-label="Footer">
-      <div><a href="#story">About Us</a><a href="#menu">Our Menu</a><a href="#reserve">Reserve</a><a href="#shop">Best Combo</a><a href="#shop">Reviews</a><a href="#story">Our Story</a></div>
-      <div><a href="#join">Privacy</a><a href="#join">Terms</a></div>
-    </nav>
-    <p class="footer-small">© <span id="year">2026</span> Ares Coffee Roasters. Coffee, roasts, and a little more time.</p>
+    <div class="wrap">
+      <p class="footer-ares" translate="no">ARES</p>
+      <p>Boldly Brewed. &bull; ARES Coffee Co. &bull; Athens</p>
+      <p class="footer-actions">
+        <button type="button" class="btn btn-cream" data-go-website>Website</button>
+        <button type="button" class="btn btn-outline-cream" data-go-brand>Brand</button>
+      </p>
+    </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+    <button type="button" class="dialog-close" id="dialog-close" aria-label="Close product">Close</button>
+    <div class="dialog-grid">
+      <img id="dialog-img" src="assets/boldly/bag-front.svg" alt="" width="900" height="900">
+      <div class="dialog-copy">
+        <h2 id="dialog-title">Product</h2>
+        <p id="dialog-desc"></p>
+        <div class="dialog-views" id="dialog-views" role="group" aria-label="Product views"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="basket-dialog" id="basket-dialog" aria-labelledby="basket-title">
+    <button type="button" class="dialog-close" id="basket-close" aria-label="Close basket">Close</button>
+    <h2 id="basket-title">Your basket</h2>
+    <ul class="basket-list" id="basket-list"></ul>
+    <p class="basket-empty" id="basket-empty">Your basket is empty — add something from the menu.</p>
+    <p class="basket-total">Total <strong id="basket-total">&euro;0.00</strong></p>
+    <p class="basket-note">This basket plans your order and adds it up. Payment is not taken on this site — order and pay at the counter.</p>
+    <p><button type="button" class="btn btn-olive" id="basket-clear">Clear basket</button></p>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
