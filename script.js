@@ -141,3 +141,124 @@
     });
   }
 })();
+
+// Dark hero product carousel — swaps product, copy and palette together.
+(function () {
+  "use strict";
+  var hero = document.querySelector(".hero-dark");
+  if (!hero) return;
+  var products = {
+    warrior: {
+      name: "Warrior Blend", ghost: "WARRIOR", price: 14.5, unit: "/ 340 g bag",
+      img: "assets/product-warrior.webp", w: 450, h: 710,
+      alt: "Warrior Blend coffee bag in black with the bronze ARES Coffee Roasters badge",
+      desc: "Dark roast, whole bean. Cocoa, toasted hazelnut and a whisper of smoke — built for early starts and long shifts.",
+      basketName: "Warrior Blend"
+    },
+    spartan: {
+      name: "Spartan Espresso", ghost: "SPARTAN", price: 13.5, unit: "/ 283 g bag",
+      img: "assets/product-spartan.webp", w: 380, h: 570,
+      alt: "Spartan Espresso coffee bag in terracotta with the ARES Coffee Roasters badge",
+      desc: "Espresso roast, fine grind. Dark cherry and molasses with a bronze crema — short, direct, uncompromising.",
+      basketName: "Spartan Espresso"
+    },
+    mug: {
+      name: "Bronze Helmet Mug", ghost: "BRONZE", price: 16, unit: "/ stoneware mug",
+      img: "assets/product-mug.webp", w: 430, h: 335,
+      alt: "Bronze stoneware mug with the ARES Coffee Roasters badge",
+      desc: "Stoneware in a bronze glaze, stamped with the helmet. Heavy in the hand, the way a mug should be.",
+      basketName: "Bronze Helmet Mug"
+    },
+    duo: {
+      name: "Phalanx Duo Set", ghost: "PHALANX", price: 26, unit: "/ gift box",
+      img: "assets/product-cup.webp", w: 350, h: 490,
+      alt: "Black ARES takeaway coffee cup with bronze badge",
+      desc: "Both roasts and the takeaway cup in one gift box. The full line-up, ready to march.",
+      basketName: "Phalanx Duo Set"
+    }
+  };
+  var order = ["warrior", "spartan", "mug", "duo"];
+  var current = "warrior";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+  var img = document.getElementById("hero-product-img");
+  var nameEl = document.getElementById("hero-product-name");
+  var descEl = document.getElementById("hero-product-desc");
+  var priceEl = document.getElementById("hero-product-price");
+  var unitEl = document.getElementById("hero-product-unit");
+  var ghostEl = document.getElementById("hero-ghost");
+  var thumbs = document.querySelectorAll("[data-hero-choice]");
+
+  function show(key) {
+    var p = products[key];
+    if (!p || key === current && hero.getAttribute("data-hero-product") === key) {
+      // still allow first paint sync below
+      if (key === current && nameEl.textContent === p.name) return;
+    }
+    current = key;
+    hero.setAttribute("data-hero-product", key);
+    thumbs.forEach(function (btn) {
+      var active = btn.getAttribute("data-hero-choice") === key;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    function swap() {
+      img.src = p.img; img.width = p.w; img.height = p.h; img.alt = p.alt;
+      nameEl.textContent = p.name;
+      descEl.textContent = p.desc;
+      priceEl.textContent = gbp.format(p.price);
+      unitEl.textContent = p.unit;
+      ghostEl.textContent = p.ghost;
+      img.classList.remove("is-swapping");
+    }
+    if (reduced) { swap(); return; }
+    img.classList.add("is-swapping");
+    window.setTimeout(swap, 240);
+  }
+
+  var timer = null;
+  var pauseBtn = document.getElementById("hero-pause");
+  function startAuto() {
+    if (reduced || timer) return;
+    timer = window.setInterval(function () {
+      show(order[(order.indexOf(current) + 1) % order.length]);
+    }, 5200);
+  }
+  function stopAuto() {
+    if (timer) { window.clearInterval(timer); timer = null; }
+  }
+  thumbs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      show(btn.getAttribute("data-hero-choice"));
+      stopAuto(); startAuto();
+    });
+  });
+  hero.addEventListener("pointerenter", stopAuto);
+  hero.addEventListener("pointerleave", function () {
+    if (pauseBtn && pauseBtn.getAttribute("aria-pressed") !== "true") startAuto();
+  });
+  hero.addEventListener("focusin", stopAuto);
+  if (pauseBtn) {
+    if (reduced) {
+      pauseBtn.setAttribute("aria-pressed", "true");
+      pauseBtn.textContent = "Play rotation";
+    }
+    pauseBtn.addEventListener("click", function () {
+      var paused = pauseBtn.getAttribute("aria-pressed") !== "true";
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      pauseBtn.textContent = paused ? "Play rotation" : "Pause rotation";
+      if (paused) stopAuto(); else startAuto();
+    });
+  }
+  startAuto();
+
+  var orderBtn = document.getElementById("hero-order");
+  if (orderBtn) orderBtn.addEventListener("click", function () {
+    var target = products[current].basketName;
+    document.querySelectorAll(".add-to-basket").forEach(function (btn) {
+      if (btn.getAttribute("data-product") === target) btn.click();
+    });
+    var shop = document.getElementById("shop");
+    if (shop) shop.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  });
+})();

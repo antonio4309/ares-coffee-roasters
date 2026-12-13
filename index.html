@@ -32,41 +32,65 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-heading">
+    <section class="hero hero-dark" id="top" aria-labelledby="hero-heading" data-hero-product="warrior">
+      <p class="hero-ghost" aria-hidden="true" id="hero-ghost">WARRIOR</p>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <span class="bean bean-1" aria-hidden="true"></span>
+      <span class="bean bean-2" aria-hidden="true"></span>
+      <span class="bean bean-3" aria-hidden="true"></span>
+      <span class="bean bean-4" aria-hidden="true"></span>
+      <span class="bean bean-5" aria-hidden="true"></span>
+
       <div class="hero-copy">
-        <p class="eyebrow">Est. 2026 · Roasted with discipline</p>
-        <h1 id="hero-heading">Coffee for people<br>who hold the line.</h1>
-        <p class="lede">Two roasts. No noise. <strong>Warrior Blend</strong> for the long watch,
-          <strong>Spartan Espresso</strong> for the charge — Greek soul, obsidian heart.</p>
+        <p class="eyebrow">Small-batch coffee roasters</p>
+        <h1 id="hero-heading"><span id="hero-product-name">Warrior Blend</span></h1>
+        <p class="lede" id="hero-product-desc">Dark roast, whole bean. Cocoa, toasted
+          hazelnut and a whisper of smoke — built for early starts and long shifts.</p>
+        <p class="hero-price"><span id="hero-product-price" data-price="14.5">£14.50</span>
+          <span class="price-unit" id="hero-product-unit">/ 340&nbsp;g bag</span></p>
         <p class="hero-actions">
-          <a class="button button-primary" href="#shop">Shop coffee</a>
-          <a class="button button-ghost" href="#menu">See the menu</a>
+          <button type="button" class="button button-caramel" id="hero-order">Order now</button>
+          <a class="button button-outline-light" href="#menu">Explore our menu</a>
         </p>
-        <p class="motto" translate="no">Think. Act. Remember.</p>
+        <p class="motto motto-light" translate="no">Think. Act. Remember.</p>
       </div>
 
-      <figure class="badge-figure tilt" data-tilt>
-        <div class="badge" id="badge" data-badge-bg="parchment">
-          <svg class="badge-ring" viewBox="0 0 320 320" role="img" aria-label="ARES Coffee Roasters circular badge with Spartan helmet">
-            <defs>
-              <path id="badge-circle" d="M160,160 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"></path>
-            </defs>
-            <circle cx="160" cy="160" r="152" class="badge-outer"></circle>
-            <circle cx="160" cy="160" r="104" class="badge-inner"></circle>
-            <text class="badge-text"><textPath href="#badge-circle">ARES · COFFEE ROASTERS · EST. 2026 · ARES · COFFEE ROASTERS ·</textPath></text>
-          </svg>
-          <img class="badge-helmet" src="assets/ares-symbol.svg" alt="" width="150" height="190" fetchpriority="high">
-        </div>
-        <figcaption>
-          <span class="badge-toggle-label" id="badge-toggle-label">Badge on</span>
-          <span class="badge-toggle" role="group" aria-labelledby="badge-toggle-label">
-            <button type="button" data-badge-choice="parchment" aria-pressed="true">Parchment</button>
-            <button type="button" data-badge-choice="black" aria-pressed="false">Black</button>
-            <button type="button" data-badge-choice="bronze" aria-pressed="false">Bronze</button>
-            <button type="button" data-badge-choice="crimson" aria-pressed="false">Crimson</button>
-          </span>
-        </figcaption>
+      <figure class="hero-product">
+        <img id="hero-product-img" src="assets/product-warrior.webp" width="450" height="710"
+             fetchpriority="high"
+             alt="Warrior Blend coffee bag in black with the bronze ARES Coffee Roasters badge">
       </figure>
+
+      <div class="hero-side">
+        <p class="hero-tagline">Roasted slow,<br>served strong.</p>
+        <p class="hero-side-copy">Small batches, sealed within hours of roasting
+          and posted to your door. Pick your roast — the whole room changes with it.</p>
+        <div class="hero-thumbs" role="group" aria-label="Choose a product">
+          <button type="button" class="hero-thumb is-active" data-hero-choice="warrior" aria-pressed="true">
+            <img src="assets/product-warrior.webp" alt="" width="450" height="710" loading="lazy">
+            <span>Warrior</span>
+          </button>
+          <button type="button" class="hero-thumb" data-hero-choice="spartan" aria-pressed="false">
+            <img src="assets/product-spartan.webp" alt="" width="380" height="570" loading="lazy">
+            <span>Spartan</span>
+          </button>
+          <button type="button" class="hero-thumb" data-hero-choice="mug" aria-pressed="false">
+            <img src="assets/product-mug.webp" alt="" width="430" height="335" loading="lazy">
+            <span>Mug</span>
+          </button>
+          <button type="button" class="hero-thumb" data-hero-choice="duo" aria-pressed="false">
+            <img src="assets/product-cup.webp" alt="" width="350" height="490" loading="lazy">
+            <span>Duo Set</span>
+          </button>
+        </div>
+        <button type="button" class="hero-pause" id="hero-pause" aria-pressed="false">Pause rotation</button>
+      </div>
+
+      <ul class="hero-features">
+        <li>Fresh roasted</li>
+        <li>Small batch</li>
+        <li>Free delivery over £30</li>
+      </ul>
     </section>
 
     <div class="meander" aria-hidden="true"></div>
