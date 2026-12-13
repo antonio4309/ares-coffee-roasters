@@ -178,29 +178,29 @@
     },
     flatwhite: {
       name: "Ares Flat White", ghost: "FLAT WHITE", price: 4.1, unit: "/ 12 oz cup",
-      img: "assets/drink-flatwhite.webp", w: 338, h: 698,
-      alt: "Ares Flat White in a black takeaway cup with the ARES badge, steam rising",
+      img: "assets/drink-flatwhite.webp", w: 405, h: 487,
+      alt: "Ares Flat White in a faceted glass tumbler with the ARES badge, steam rising",
       desc: "Double shot under velvet milk, poured slow and served hot. No fuss, all armour.",
       basketName: "Ares Flat White", temp: "hot"
     },
     honeylatte: {
       name: "Bronze Honey Latte", ghost: "HONEY", price: 4.8, unit: "/ 12 oz cup",
-      img: "assets/drink-honeylatte.webp", w: 263, h: 424,
-      alt: "Bronze Honey Latte in a terracotta takeaway cup with honey-drizzled foam and the ARES badge",
+      img: "assets/drink-honeylatte.webp", w: 521, h: 900,
+      alt: "Bronze Honey Latte in a tall glass mug with honey-drizzled foam and the ARES badge",
       desc: "Greek honey and cinnamon folded through hot whipped milk. Bronze in a cup.",
       basketName: "Bronze Honey Latte", temp: "hot"
     },
     cappuccino: {
       name: "Spartan Cappuccino", ghost: "CAPPUCCINO", price: 4.3, unit: "/ 12 oz cup",
-      img: "assets/drink-cappuccino.webp", w: 369, h: 706,
-      alt: "Spartan Cappuccino in a bronze takeaway cup with cocoa-dusted foam and the ARES badge",
+      img: "assets/drink-cappuccino.webp", w: 419, h: 339,
+      alt: "Spartan Cappuccino in a wide glass cappuccino cup with cocoa-dusted foam and the ARES badge",
       desc: "Thick foam, cocoa dust, bronze roast underneath. Short, direct, hot.",
       basketName: "Spartan Cappuccino", temp: "hot"
     },
     greek: {
       name: "Greek Coffee", ghost: "GREEK", price: 3.8, unit: "/ small cup",
-      img: "assets/drink-greek.webp", w: 403, h: 500,
-      alt: "Greek Coffee in a crimson cup with thick foam, steam rising, ARES badge",
+      img: "assets/drink-greek.webp", w: 341, h: 295,
+      alt: "Greek Coffee in a small glass demitasse cup with thick foam, steam rising, ARES badge",
       desc: "Fine-ground and briki-brewed the unhurried way, thick foam on top.",
       basketName: "Greek Coffee", temp: "hot"
     }
