@@ -193,8 +193,8 @@ dialog::backdrop{background:rgba(43,33,24,.72)}
 .hero-products{position:relative;height:clamp(240px,34vw,430px);margin:10px auto 0;max-width:980px}
 section[id]{scroll-margin-top:92px}
 .hero-prod{position:absolute;bottom:-12%;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(43,33,24,.35))}
-.hero-prod-left{left:50%;transform:translateX(-88%) rotate(-4deg);height:118%}
-.hero-prod-right{left:50%;transform:translateX(-14%) rotate(3deg);height:134%}
+.hero-prod-left{left:50%;transform:translateX(-88%) translateY(var(--hero-prod-y,0px)) rotate(calc(-4deg - var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:118%}
+.hero-prod-right{left:50%;transform:translateX(-14%) translateY(calc(var(--hero-prod-y,0px)*0.72)) rotate(calc(3deg + var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:134%}
 @keyframes hero-prod-in{from{opacity:0}to{opacity:1}}
 .hero-prod{animation:hero-prod-in .9s ease-out both}
 .hero-prod-right{animation-delay:.15s}
@@ -328,8 +328,8 @@ section[id]{scroll-margin-top:92px}
   .footer-grid{grid-template-columns:1fr}
   .hero-products{height:250px}
   section[id]{scroll-margin-top:148px}
-  .hero-prod-left{transform:translateX(-86%) rotate(-4deg);height:104%}
-  .hero-prod-right{transform:translateX(-16%) rotate(3deg);height:122%}
+  .hero-prod-left{transform:translateX(-86%) translateY(var(--hero-prod-y,0px)) rotate(calc(-4deg - var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:104%}
+  .hero-prod-right{transform:translateX(-16%) translateY(calc(var(--hero-prod-y,0px)*0.72)) rotate(calc(3deg + var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:122%}
   .category-grid{gap:20px 14px}
   .cat-line{font-size:.88rem}
   .gallery-grid img{aspect-ratio:4/4.2}
@@ -440,4 +440,97 @@ dialog[open]::backdrop{animation:backdrop-in .3s ease-out both}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js-reveal{opacity:1;transform:none}
   .marquee-track{transform:none}
+}
+
+/* ---------- Scroll-driven motion (Dribbble video style, ARES brand) ----------
+   Continuous scroll feel: layered parallax, staggered pops, drifting
+   gallery. Transform/opacity/clip-path only; JS sets CSS vars via rAF. */
+.site-header{transition:padding .3s ease,box-shadow .3s ease}
+.site-header.is-scrolled{padding-top:5px;padding-bottom:5px;box-shadow:0 10px 28px rgba(43,33,24,.18)}
+.site-header .brand img{transition:transform .35s var(--spring-soft)}
+.site-header.is-scrolled .brand img{transform:scale(.88)}
+
+/* Hero: headline parallax layer + clip-rise entrance + floating sticker */
+.hero-inner{transform:translateY(var(--hero-text-y,0px));will-change:transform}
+.hero-emblem{animation:rise-in .6s var(--spring-soft) .05s both}
+.hero-band h1 .hero-line{animation:hero-clip-rise .85s var(--spring-soft) both}
+.hero-band h1 .hero-line:nth-child(1){animation-delay:.14s}
+.hero-band h1 .hero-line:nth-child(2){animation-delay:.26s}
+@keyframes hero-clip-rise{from{opacity:0;transform:translateY(46px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -12% 0)}}
+.hero-lede{animation:rise-in .65s var(--spring-soft) .42s both}
+.hero-band .hero-actions{animation:rise-in .65s var(--spring-pop) .54s both}
+.hero-sticker{animation:sticker-in .6s var(--spring-pop) .8s both,sticker-float 5.5s ease-in-out 1.5s infinite alternate}
+@keyframes sticker-in{from{opacity:0;transform:rotate(20deg) scale(.6)}to{opacity:1;transform:rotate(8deg) scale(1)}}
+@keyframes sticker-float{from{transform:rotate(6.5deg) translateY(-4px)}to{transform:rotate(9.5deg) translateY(5px)}}
+.hero-prod{will-change:transform}
+
+/* Generic parallax items (JS sets --py) */
+[data-parallax]{transform:translateY(var(--py,0px)) rotate(var(--rot,0deg));will-change:transform}
+.ed-photo{box-shadow:0 18px 36px rgba(43,33,24,.16)}
+.js-reveal[data-parallax]{transform:translateY(calc(34px + var(--py,0px))) rotate(calc(var(--rot,0deg)*2.4))}
+.js-reveal[data-parallax].is-in{transform:translateY(var(--py,0px)) rotate(var(--rot,0deg))}
+.ghost-ares{transform:translateY(var(--py,0px))}
+.visit-photo{overflow:hidden;border-radius:20px}
+.visit-img{transform:translateY(var(--py,0px)) scale(1.14)}
+.visit-photo figcaption{transition:transform .5s var(--spring-pop),opacity .4s ease-out}
+.js-reveal .visit-photo figcaption,.visit-photo.js-reveal figcaption{transform:scale(.6) rotate(-6deg);opacity:0}
+.visit-photo.js-reveal.is-in figcaption{transform:none;opacity:1;transition-delay:.3s}
+
+/* Headline / eyebrow reveals */
+.section h2.js-reveal,.brand-hero h2.js-reveal{transform:translateY(22px);clip-path:inset(0 0 100% 0);transition:opacity .5s ease-out,transform .7s var(--spring-soft),clip-path .7s var(--spring-soft);transition-delay:var(--reveal-delay,0ms)}
+.section h2.js-reveal.is-in,.brand-hero h2.js-reveal.is-in{transform:none;clip-path:inset(0 0 -12% 0)}
+.eyebrow.js-reveal{transform:translateX(-18px)}
+.eyebrow.js-reveal.is-in{transform:none}
+
+/* Reveal variants: pop, slide from sides */
+.js-reveal.js-pop{transform:scale(.55) translateY(20px);transition:opacity .45s ease-out,transform .7s var(--spring-pop);transition-delay:var(--reveal-delay,0ms)}
+.js-reveal.js-pop.is-in{transform:none}
+.js-reveal.js-from-left{transform:translateX(-52px)}
+.js-reveal.js-from-right{transform:translateX(52px)}
+.js-reveal.js-from-left.is-in,.js-reveal.js-from-right.is-in{transform:none}
+
+/* Category circles */
+.category{transition:transform .35s var(--spring-soft)}
+@media (hover:hover) and (pointer:fine){
+  .category:hover{transform:translateY(-6px)}
+  .fav-card:hover .fav-img-wrap img{transform:scale(1.07)}
+  .combo-card:hover img{transform:scale(1.05)}
+  .gallery-grid img:hover{transform:scale(1.05)}
+}
+.combo-card img{transition:transform .5s var(--spring-soft)}
+
+/* Favorites: photo settle + tag pop + hover zoom */
+.fav-img-wrap{overflow:hidden}
+.fav-img-wrap img{transition:transform .8s var(--spring-soft)}
+.fav-card.js-reveal .fav-img-wrap img{transform:scale(1.14)}
+.fav-card.js-reveal.is-in .fav-img-wrap img{transform:scale(1)}
+.fav-tag{transition:transform .5s var(--spring-pop) .35s,opacity .3s ease-out .35s}
+.fav-card.js-reveal .fav-tag{transform:scale(0) rotate(-10deg);opacity:0}
+.fav-card.js-reveal.is-in .fav-tag{transform:none;opacity:1}
+
+/* Story cards gentle float (starts after reveal, pauses offscreen) */
+.story-card.is-floating{animation:story-float 6.5s ease-in-out infinite alternate}
+.story-card.is-floating:nth-child(2){animation-delay:-2.2s}
+.story-card.is-floating:nth-child(3){animation-delay:-4.1s}
+@keyframes story-float{from{transform:translateY(-7px) rotate(-.4deg)}to{transform:translateY(7px) rotate(.4deg)}}
+.float-paused{animation-play-state:paused!important}
+
+/* Gallery horizontal drift tied to scroll (JS sets --gx) */
+.gallery-grid{width:calc(100% + 56px);margin-left:-28px;transform:translateX(var(--gx,0px));will-change:transform}
+.gallery-grid img{transition:transform .5s var(--spring-soft)}
+
+/* Footer giant ARES rise + link underline slide */
+.footer-ares.js-reveal{transform:translateY(64px)}
+.footer-ares.js-reveal.is-in{transform:none}
+.footer-links a,.footer-links button{position:relative}
+.footer-links a::after,.footer-links button::after{content:"";position:absolute;left:0;bottom:2px;height:3px;width:100%;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--spring-soft)}
+.footer-links a:hover::after,.footer-links button:hover::after,.footer-links a:focus-visible::after,.footer-links button:focus-visible::after{transform:scaleX(1)}
+.footer-links a:hover,.footer-links button:hover{text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-inner,.gallery-grid,.ghost-ares{transform:none!important}
+  [data-parallax]{transform:none!important}
+  .visit-img{transform:none!important}
+  .section h2.js-reveal{clip-path:none}
+  .site-header{transition:none}
 }

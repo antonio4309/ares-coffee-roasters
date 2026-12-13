@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213-favorites">
+  <link rel="stylesheet" href="styles.css?v=20261213-motion">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -72,16 +72,16 @@
 
     <section class="section editorial" id="about" aria-labelledby="editorial-heading">
       <div class="wrap editorial-grid">
-        <img class="ed-photo ed-a" src="assets/boldly/barista.svg" alt="Barista in an ARES apron holding a green carrier and an iced cup" width="1200" height="800" loading="lazy">
-        <img class="ed-photo ed-b" src="assets/boldly/cups-carrier-box.svg" alt="Terracotta and cream ARES cups with a kraft carrier box" width="1200" height="800" loading="lazy">
+        <img class="ed-photo ed-a" data-parallax="0.045" style="--rot:-2deg" src="assets/boldly/barista.svg" alt="Barista in an ARES apron holding a green carrier and an iced cup" width="1200" height="800" loading="lazy">
+        <img class="ed-photo ed-b" data-parallax="-0.03" style="--rot:1.5deg" src="assets/boldly/cups-carrier-box.svg" alt="Terracotta and cream ARES cups with a kraft carrier box" width="1200" height="800" loading="lazy">
         <div class="ed-copy">
           <p class="eyebrow eyebrow-dark">&bull; How coffee should be today &bull;</p>
           <h2 id="editorial-heading">Boldly brewed<br>for slow moments</h2>
           <p>ARES was created for good coffee, fresh bakes and small pauses that make the day feel lighter. Every batch is meticulously roasted from hand-selected Arabica beans — every pastry baked with care.</p>
           <p><button type="button" class="btn btn-olive" data-go-brand>Press the brand</button></p>
         </div>
-        <img class="ed-photo ed-c" src="assets/boldly/menu-card.svg" alt="Hand holding the ARES menu card inside the shop" width="1100" height="733" loading="lazy">
-        <img class="ed-photo ed-d" src="assets/boldly/donut-cup.svg" alt="Glazed donut in a terracotta ARES bag, and an ARES cup in hand at a wooden table" width="1200" height="800" loading="lazy">
+        <img class="ed-photo ed-c" data-parallax="0.055" style="--rot:-1deg" src="assets/boldly/menu-card.svg" alt="Hand holding the ARES menu card inside the shop" width="1100" height="733" loading="lazy">
+        <img class="ed-photo ed-d" data-parallax="-0.04" style="--rot:2deg" src="assets/boldly/donut-cup.svg" alt="Glazed donut in a terracotta ARES bag, and an ARES cup in hand at a wooden table" width="1200" height="800" loading="lazy">
       </div>
     </section>
 
@@ -227,7 +227,7 @@
     </section>
 
     <section class="section section-terra story-band" id="story" aria-labelledby="story-heading">
-      <p class="ghost-ares" aria-hidden="true">ARES</p>
+      <p class="ghost-ares" data-parallax="-0.07" aria-hidden="true">ARES</p>
       <div class="wrap center">
         <p class="eyebrow">&bull; Printed on every bag &bull;</p>
         <h2 id="story-heading" class="story-quote">&ldquo;Born from an ancient passion for crafting bold flavors&hellip;&rdquo;</h2>
@@ -266,7 +266,7 @@
     <section class="section section-cream-dark" id="visit" aria-labelledby="visit-heading">
       <div class="wrap visit-grid">
         <figure class="visit-photo">
-          <img src="assets/boldly/shop.svg" alt="The ARES coffee shop building — curved roof, stone and wood, customers at outdoor tables" width="1344" height="756" loading="lazy">
+          <img class="visit-img" data-parallax="0.035" src="assets/boldly/shop.svg" alt="The ARES coffee shop building — curved roof, stone and wood, customers at outdoor tables" width="1344" height="756" loading="lazy">
           <figcaption>ARES COFFEE CO. &bull; ATHENS</figcaption>
         </figure>
         <div class="visit-copy">
@@ -409,6 +409,6 @@
     <p><button type="button" class="btn btn-olive" id="basket-clear">Clear basket</button></p>
   </dialog>
 
-  <script src="script.js?v=20261213-favorites"></script>
+  <script src="script.js?v=20261213-motion"></script>
 </body>
 </html>

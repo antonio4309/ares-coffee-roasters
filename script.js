@@ -352,6 +352,7 @@
         setTimeout(function () {
           el.classList.remove("js-reveal", "is-in");
           el.style.removeProperty("--reveal-delay");
+          if (el.classList.contains("story-card")) el.classList.add("is-floating");
         }, 1100);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
@@ -360,9 +361,86 @@
       var parent = el.parentElement;
       var n = (staggerCount.get(parent) || 0) + 1;
       staggerCount.set(parent, n);
-      el.style.setProperty("--reveal-delay", Math.min((n - 1) * 70, 280) + "ms");
+      var delay = Math.min((n - 1) * 70, 280);
+      /* Column stagger so rows ripple left-to-right like the video. */
+      if (el.classList.contains("fav-card")) delay = ((n - 1) % 3) * 110;
+      if (el.classList.contains("category")) { delay = (n - 1) * 110; el.classList.add("js-pop"); }
+      if (el.classList.contains("product-card")) delay = ((n - 1) % 4) * 90;
+      if (el.classList.contains("combo-card") || el.classList.contains("story-card")) delay = ((n - 1) % 3) * 110;
+      if (el.classList.contains("reserve-copy") || el.classList.contains("visit-copy")) el.classList.add("js-from-left");
+      if (el.classList.contains("reserve-card") || el.classList.contains("visit-photo")) el.classList.add("js-from-right");
+      el.style.setProperty("--reveal-delay", delay + "ms");
       el.classList.add("js-reveal");
       revealObserver.observe(el);
     });
+  }
+
+  /* ---------- Scroll-driven parallax (video style) ----------
+     rAF-throttled, passive listener, reads batched before writes.
+     Sets CSS vars only; transforms live in styles.css. */
+  var siteHeader = document.querySelector(".site-header");
+  function headerState() {
+    if (siteHeader) siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
+  }
+  headerState();
+  if (!reducedMotion) {
+    var heroBand = document.querySelector(".hero-band");
+    var galleryGrid = document.querySelector(".gallery-grid");
+    var gallerySection = document.getElementById("gallery");
+    var parallaxItems = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+    var ticking = false;
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function updateParallax() {
+      ticking = false;
+      headerState();
+      var vh = window.innerHeight || 1;
+      var factor = window.innerWidth < 700 ? 0.45 : 1;
+      /* --- reads --- */
+      var heroRect = heroBand && viewWebsite && !viewWebsite.hidden ? heroBand.getBoundingClientRect() : null;
+      var galRect = gallerySection && !viewWebsite.hidden ? gallerySection.getBoundingClientRect() : null;
+      var rects = parallaxItems.map(function (el) { return el.getBoundingClientRect(); });
+      /* --- writes --- */
+      if (heroRect && heroRect.bottom > 0 && heroRect.height > 0) {
+        var hp = clamp01(-heroRect.top / heroRect.height);
+        heroBand.style.setProperty("--hero-text-y", (-hp * 74 * factor).toFixed(1) + "px");
+        heroBand.style.setProperty("--hero-prod-y", (hp * 96 * factor).toFixed(1) + "px");
+        heroBand.style.setProperty("--hero-prod-rot", (hp * 2.6 * factor).toFixed(2) + "deg");
+        heroBand.style.setProperty("--hero-prod-scale", (1 - hp * 0.045).toFixed(3));
+      }
+      parallaxItems.forEach(function (el, i) {
+        var r = rects[i];
+        if (!r.height || r.bottom < -80 || r.top > vh + 80) return;
+        var speed = parseFloat(el.getAttribute("data-parallax")) || 0;
+        var offset = (r.top + r.height / 2) - vh / 2;
+        el.style.setProperty("--py", (-offset * speed * factor).toFixed(1) + "px");
+      });
+      if (galleryGrid && galRect && galRect.height > 0) {
+        var gp = clamp01((vh - galRect.top) / (vh + galRect.height));
+        galleryGrid.style.setProperty("--gx", ((0.5 - gp) * 56 * factor).toFixed(1) + "px");
+      }
+    }
+    function requestParallax() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateParallax); }
+    }
+    window.addEventListener("scroll", requestParallax, { passive: true });
+    window.addEventListener("resize", requestParallax, { passive: true });
+    document.querySelectorAll(".toggle-btn,[data-go-brand],[data-go-website]").forEach(function (b) {
+      b.addEventListener("click", function () { setTimeout(requestParallax, 60); });
+    });
+    updateParallax();
+
+    /* Pause ambient floats while offscreen. */
+    if ("IntersectionObserver" in window) {
+      var floatObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.classList.toggle("float-paused", !entry.isIntersecting);
+        });
+      }, { threshold: 0 });
+      document.querySelectorAll(".story-card,.hero-sticker").forEach(function (el) {
+        floatObserver.observe(el);
+      });
+    }
+  } else {
+    window.addEventListener("scroll", headerState, { passive: true });
   }
 })();
