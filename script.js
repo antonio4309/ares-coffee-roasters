@@ -73,9 +73,9 @@
     { id: "flat-white", name: "Flat White", price: 3.60, desc: "Velvety milk over a double shot. Creamy and bold.", img: "assets/boldly/fav-flat-white-glass-cutout.svg", w: 903, h: 1100, alt: "Flat white with rosetta latte art in a faceted clear glass", cutout: "fav-tint-cream" },
     { id: "spiced-fig-latte", name: "Spiced Fig & Cacao Latte", price: 4.40, desc: "Our signature — spiced fig and dark cacao warmth.", img: "assets/boldly/fav-spiced-fig-latte-ant-cutout.svg", w: 600, h: 1100, alt: "Iced spiced fig and cacao latte in a tall glass with caramel drizzle over ice", cutout: "fav-tint-cream fav-drink-tall", tag: "Popular" },
     { id: "cold-brew", name: "Cold Brew", price: 3.90, desc: "Slow-steeped and served over ice. Chilled to perfection.", img: "assets/boldly/fav-cold-brew-ant-cutout.svg", w: 617, h: 1100, alt: "Cold brew coffee over ice in a tall glass", cutout: "fav-tint-cream fav-drink-tall", tag: "Popular" },
-    { id: "honey-sesame-ring", name: "Honey Sesame Ring", price: 3.50, desc: "Glazed in golden honey, baked for your roast.", img: "assets/boldly/fav-honey-sesame-ring-photo.svg", w: 880, h: 748, alt: "Honey sesame ring pastry covered in sesame seeds" },
-    { id: "butter-croissant", name: "Butter Croissant", price: 3.20, desc: "Flaky, buttery and warm from the oven.", img: "assets/boldly/fav-butter-croissant-photo.svg", w: 880, h: 748, alt: "Single butter croissant on a white plate" },
-    { id: "dark-cacao-cookie", name: "Dark Cacao Cookie", price: 3.10, desc: "Soft centre, dark cacao chunks, baked daily.", img: "assets/boldly/fav-dark-cacao-cookie-photo.svg", w: 880, h: 748, alt: "Stack of dark cacao chunk cookies on white" }
+    { id: "honey-sesame-ring", name: "Honey Sesame Ring", price: 3.50, desc: "Glazed in golden honey, baked for your roast.", img: "assets/boldly/fav-honey-sesame-ring-ant-cutout2.svg", w: 1100, h: 893, alt: "Glazed honey ring pastry", cutout: "fav-tint-cream" },
+    { id: "butter-croissant", name: "Butter Croissant", price: 3.20, desc: "Flaky, buttery and warm from the oven.", img: "assets/boldly/fav-butter-croissant-ant-cutout2.svg", w: 1100, h: 717, alt: "Golden butter croissant", cutout: "fav-tint-cream" },
+    { id: "dark-cacao-cookie", name: "Dark Cacao Cookie", price: 3.10, desc: "Soft centre, dark cacao chunks, baked daily.", img: "assets/boldly/fav-dark-cacao-cookie-ant-cutout2.svg", w: 1100, h: 812, alt: "Dark cacao chunk cookie", cutout: "fav-tint-cream" }
   ];
   var COMBOS = [
     { id: "combo-espresso-croissant", name: "Espresso + Croissant combo", price: 6.00 },
