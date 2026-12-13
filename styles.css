@@ -797,3 +797,55 @@ button, a, input { touch-action: manipulation; }
   .drink-lineup { flex-wrap: wrap; }
   .drink-lineup img { max-width: 30%; }
 }
+
+/* Identity system pass (Harbor method, Ares world): one symbol, dominant
+   espresso/bronze/crimson on parchment, motifs repeated everywhere. */
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:#8A6508;font-weight:700;text-align:center}
+.eyebrow-light{color:#E8C87A}
+.section h2 em,.manifesto h2 em,.final-cta h2 em{font-style:italic;color:#6A1B1B}
+.hero-stats{list-style:none;display:flex;gap:2.2rem;justify-content:center;padding:0;margin:1rem 0 0;position:relative;z-index:3}
+.hero-stats li{text-align:center;color:#F5EFE6}
+.hero-stats strong{display:block;font-family:Cinzel,serif;font-size:1.9rem;color:#E8C87A}
+.hero-stats span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.categories{text-align:center}
+.category-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;max-width:1000px;margin:2rem auto 0}
+.category{position:relative;display:flex;flex-direction:column;align-items:center;gap:.35rem;color:inherit;text-decoration:none}
+.category-circle{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff8ec,#ead9bd);border:2px solid #B8860B;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transition:transform .35s var(--spring-playful,ease)}
+.category:hover .category-circle{transform:translateY(-6px) scale(1.03)}
+.category-circle img{height:88%;width:auto;object-fit:contain}
+.category strong{font-family:Cinzel,serif;letter-spacing:.06em}
+.category span:last-child{font-size:.9rem;opacity:.8}
+.tag-popular{display:inline-block;background:#6A1B1B;color:#F5EFE6;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .7rem;border-radius:999px}
+.category .tag-popular{position:absolute;top:6px;right:12%}
+.product-card .tag-popular{margin-bottom:.4rem}
+.rating{color:#B8860B;font-weight:700;margin:.2rem 0}
+.manifesto{position:relative;background:#6A1B1B;color:#F5EFE6;text-align:center;padding:4.5rem 1.5rem;overflow:hidden}
+.manifesto h2{font-family:Cinzel,serif;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:.6rem 0 1rem}
+.manifesto h2 em{color:#E8C87A}
+.manifesto p{max-width:620px;margin:0 auto 1.6rem;font-size:1.05rem}
+.button-cream{background:#F5EFE6;color:#6A1B1B;border-radius:999px;padding:.85rem 1.9rem;font-weight:700;text-decoration:none;display:inline-block}
+.button-outline-cream{border:2px solid #F5EFE6;color:#F5EFE6;border-radius:999px;padding:.8rem 1.9rem;font-weight:700;text-decoration:none;display:inline-block}
+.sticker{position:absolute;right:6%;top:18%;transform:rotate(8deg);background:#F5EFE6;color:#151110;font-weight:700;padding:.35rem .9rem;border-radius:999px;font-size:.85rem}
+.bags-wrap{position:relative;text-align:center;overflow:hidden;padding-top:1rem}
+.bags-ghost{position:absolute;inset:auto 0 -0.35em;font-family:Cinzel,serif;font-weight:800;font-size:clamp(3.5rem,11vw,8.5rem);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px rgba(138,101,8,.35);pointer-events:none;white-space:nowrap}
+.combos,.testimonials{text-align:center;position:relative;overflow:hidden}
+.combo-grid,.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;max-width:1050px;margin:2rem auto 0;text-align:left}
+.combo-card,.review-card{background:#fffdf7;border:1.5px solid #d9c49a;border-radius:22px;padding:1.6rem;box-shadow:0 14px 30px rgba(21,17,16,.08)}
+.combo-num{font-family:Cinzel,serif;font-size:2rem;color:#B8860B}
+.combo-price{font-size:1.25rem;font-weight:800}
+.combo-price s{opacity:.55;font-weight:400}
+.combo-price span{color:#6A1B1B;font-size:.9rem}
+.testimonials-ghost{position:absolute;top:.2em;left:50%;transform:translateX(-50%);font-family:Cinzel,serif;font-style:italic;font-size:clamp(2.6rem,8vw,6rem);color:rgba(138,101,8,.14);white-space:nowrap;pointer-events:none}
+.review-card{margin:0}
+.review-card blockquote{margin:.6rem 0;font-size:1.02rem;line-height:1.55}
+.review-card figcaption{font-weight:700;color:#8A6508}
+.final-cta{background:#151110;color:#F5EFE6;text-align:center;padding:4.5rem 1.5rem}
+.final-cta img{filter:invert(92%) sepia(20%)}
+.final-cta h2{font-family:Cinzel,serif;font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;margin:1rem 0}
+.final-cta h2 em{color:#E8C87A}
+.rating-badge{display:inline-block;border:1.5px solid #B8860B;color:#E8C87A;border-radius:999px;padding:.45rem 1.2rem;font-weight:700}
+.final-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.6rem 0}
+.final-trust{list-style:none;display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;padding:0;opacity:.85;font-size:.92rem}
+.footer-giant{font-family:Cinzel,serif;font-weight:800;font-size:clamp(3rem,10vw,7.5rem);letter-spacing:.08em;color:transparent;-webkit-text-stroke:1.5px rgba(184,134,11,.45);margin:0 0 1rem;white-space:nowrap;overflow:hidden}
+@media (max-width:820px){.category-row{grid-template-columns:repeat(2,1fr)}.combo-grid,.review-grid{grid-template-columns:1fr}.sticker{display:none}.hero-stats{gap:1.3rem}}
+@media (prefers-reduced-motion:reduce){.category-circle{transition:none}}

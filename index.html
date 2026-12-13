@@ -116,10 +116,10 @@
         </svg>
         <img src="assets/ares-symbol.svg" alt="" width="34" height="43" loading="lazy">
       </div>
-      <ul class="hero-features">
-        <li>Cold &amp; hot</li>
-        <li>Small batch</li>
-        <li>Free delivery over £30</li>
+      <ul class="hero-stats">
+        <li><strong>8</strong><span>Signature drinks</span></li>
+        <li><strong>2</strong><span>House roasts</span></li>
+        <li><strong>4.9</strong><span>Customer rating</span></li>
       </ul>
     </section>
 
@@ -132,6 +132,27 @@
 
     <div class="meander" aria-hidden="true"></div>
 
+
+    <section class="section categories" aria-labelledby="categories-heading">
+      <p class="eyebrow">● Our Category</p>
+      <h2 id="categories-heading">Pick Your <em>Weapon</em></h2>
+      <div class="category-row">
+        <a class="category" href="#shop"><span class="category-circle"><img src="assets/drink-latte.webp" alt="" width="482" height="1005" loading="lazy"></span><strong>Cold Coffee</strong><span>Iced, layered, sealed cold.</span></a>
+        <a class="category" href="#shop"><span class="category-circle"><img src="assets/drink-flatwhite.webp" alt="" width="405" height="487" loading="lazy"></span><strong>Hot Coffee</strong><span>Served in glass, steam and all.</span><span class="tag-popular">Popular</span></a>
+        <a class="category" href="#shop"><span class="category-circle"><img src="assets/drink-matcha.webp" alt="" width="424" height="920" loading="lazy"></span><strong>Matcha &amp; Tea</strong><span>Green, clean, built for focus.</span></a>
+        <a class="category" href="#shop"><span class="category-circle"><img src="assets/bag-warrior.webp" alt="" width="425" height="723" loading="lazy"></span><strong>Bean Bags</strong><span>Roast at home, warrior style.</span></a>
+      </div>
+    </section>
+
+    <section class="manifesto" aria-labelledby="manifesto-heading">
+      <p class="eyebrow eyebrow-light">// No fluff. Just coffee.</p>
+      <h2 id="manifesto-heading">Our Coffee,<br><em>Our Rules.</em></h2>
+      <p>No franchise formulas. No trend-chasing syrups. Eight drinks, two roasts,
+        one helmet on every cup — and nothing leaves the roastery that we would not
+        drink ourselves at 5am.</p>
+      <a class="button button-cream" href="#story">Explore more →</a>
+      <span class="sticker" aria-hidden="true">@arescoffee</span>
+    </section>
 
     <section class="section" id="shop" aria-labelledby="shop-heading">
       <h2 id="shop-heading">Shop Drinks &amp; Beans</h2>
@@ -146,7 +167,7 @@
         </article>
         <article class="product-card drink-card drink-matcha tilt" data-tilt>
           <img src="assets/drink-matcha.webp" width="424" height="920" loading="lazy" alt="Spartan Matcha in a clear cup, ceremonial green matcha layered over milk and ice with whipped cream">
-          <h3>Spartan Matcha</h3>
+          <span class="tag-popular">Popular</span><h3>Spartan Matcha</h3><p class="rating" aria-label="Rated 4.9 out of 5">★★★★★ 4.9</p>
           <p class="product-notes">Ceremonial matcha · milk · ice</p>
           <p class="product-price">£6.20</p>
           <button type="button" class="button add-to-basket" data-product="Spartan Matcha" data-price="6.20">Add Spartan Matcha to basket</button>
@@ -171,7 +192,7 @@
       <div class="product-grid">
         <article class="product-card drink-card drink-flatwhite tilt" data-tilt>
           <img src="assets/drink-flatwhite.webp" width="405" height="487" loading="lazy" alt="Ares Flat White in a faceted glass tumbler with the ARES badge, steam rising">
-          <h3>Ares Flat White</h3>
+          <span class="tag-popular">Popular</span><h3>Ares Flat White</h3><p class="rating" aria-label="Rated 4.8 out of 5">★★★★★ 4.8</p>
           <p class="product-notes">Velvet milk · double shot · no fuss</p>
           <p class="product-price">£4.10</p>
           <button type="button" class="button add-to-basket" data-product="Ares Flat White" data-price="4.10">Add Ares Flat White to basket</button>
@@ -198,7 +219,7 @@
           <button type="button" class="button add-to-basket" data-product="Greek Coffee" data-price="3.80">Add Greek Coffee to basket</button>
         </article>
       </div>
-      <h3 class="shop-subhead">Coffee Bean Bags</h3>
+      <div class="bags-wrap"><span class="bags-ghost" aria-hidden="true">BEAN BAGS</span><h3 class="shop-subhead">Coffee Bean Bags</h3></div>
       <div class="product-grid product-grid-bags">
         <article class="product-card drink-card drink-bagwarrior tilt" data-tilt>
           <img src="assets/bag-warrior.webp" width="425" height="723" loading="lazy" alt="Warrior Blend coffee bean bag in black with the ARES badge">
@@ -251,6 +272,27 @@
       <p class="sample-note">Oat, almond and whole milk — no extra charge.</p>
     </section>
 
+    <section class="section combos" aria-labelledby="combos-heading">
+      <p class="eyebrow">● Better Together</p>
+      <h2 id="combos-heading">Warrior <em>Combos</em></h2>
+      <div class="combo-grid">
+        <article class="combo-card"><span class="combo-num">01</span><h3>The Warrior Duo</h3><p>Warrior Iced Latte + Warrior Blend Bag for home.</p><p class="combo-price">£18.30 <s>£20.30</s> <span>Save £2</span></p><button type="button" class="button button-primary add-to-basket" data-product="Warrior Duo" data-price="18.30">Add combo</button></article>
+        <article class="combo-card"><span class="combo-num">02</span><h3>The Spartan Pair</h3><p>Spartan Matcha + Spartan Espresso Bag, focus sorted.</p><p class="combo-price">£17.70 <s>£19.70</s> <span>Save £2</span></p><button type="button" class="button button-primary add-to-basket" data-product="Spartan Pair" data-price="17.70">Add combo</button></article>
+        <article class="combo-card"><span class="combo-num">03</span><h3>Greek Morning</h3><p>Greek Coffee + Ares Flat White, slow then strong.</p><p class="combo-price">£6.90 <s>£7.90</s> <span>Save £1</span></p><button type="button" class="button button-primary add-to-basket" data-product="Greek Morning" data-price="6.90">Add combo</button></article>
+      </div>
+    </section>
+
+    <section class="section testimonials" aria-labelledby="testimonials-heading">
+      <span class="testimonials-ghost" aria-hidden="true">sip · stay · remember</span>
+      <p class="eyebrow">● Reviews</p>
+      <h2 id="testimonials-heading">From the <em>Phalanx</em></h2>
+      <div class="review-grid">
+        <figure class="review-card"><p class="rating" aria-label="5 stars">★★★★★</p><blockquote>The iced latte tastes like it was made by someone who actually trains. Strong, clean, no sugar bomb.</blockquote><figcaption>— Maya R., London</figcaption></figure>
+        <figure class="review-card"><p class="rating" aria-label="5 stars">★★★★★</p><blockquote>Flat white in glass, proper layers, proper steam. My morning ritual now.</blockquote><figcaption>— Daniel K., Hertfordshire</figcaption></figure>
+        <figure class="review-card"><p class="rating" aria-label="5 stars">★★★★★</p><blockquote>Warrior Blend at home, Greek coffee on Sundays. The helmet means quality.</blockquote><figcaption>— Sofia P., Manchester</figcaption></figure>
+      </div>
+    </section>
+
     <section class="section" id="story" aria-labelledby="story-heading">
       <h2 id="story-heading">Our Story</h2>
       <div class="story-columns">
@@ -260,6 +302,14 @@
         <p>Warrior Iced Latte is our double-espresso signature for long days and early starts. Spartan Matcha is green, clean and built for focus. Every drink is sealed within hours of roasting and stamped with the helmet —
           our mark, and our standard. Think. Act. Remember.</p>
       </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="final-heading">
+      <img src="assets/ares-symbol.svg" alt="" width="72" height="91" loading="lazy">
+      <h2 id="final-heading">Make Time<br>for <em>Ares.</em></h2>
+      <p class="rating-badge">★★★★★ 4.9/5 from coffee drinkers</p>
+      <div class="final-actions"><a class="button button-cream" href="#shop">Shop the line-up</a><a class="button button-outline-cream" href="#menu">View menu</a></div>
+      <ul class="final-trust"><li>Small-batch roasted</li><li>Free UK delivery over £30</li><li>30-day returns</li></ul>
     </section>
 
     <section class="section section-dark" id="join" aria-labelledby="join-heading">
@@ -280,6 +330,7 @@
   <div class="meander" aria-hidden="true"></div>
 
   <footer class="site-footer">
+    <p class="footer-giant" aria-hidden="true">ARES ARES ARES</p>
     <img src="assets/ares-symbol.svg" alt="" width="40" height="51" loading="lazy">
     <p><strong translate="no">ARES Coffee Roasters</strong> — small-batch coffee,
       roasted with discipline and delivered across the UK.</p>
