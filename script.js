@@ -291,6 +291,10 @@
     thumbs.forEach(function (btn) {
       btn.hidden = btn.getAttribute("data-temp") !== temp;
     });
+    var eyebrow = hero.querySelector(".eyebrow");
+    if (eyebrow) eyebrow.textContent = temp === "hot" ? "Hot drinks, made to order" : "Iced drinks, made to order";
+    var tagline = hero.querySelector(".hero-tagline");
+    if (tagline) tagline.innerHTML = temp === "hot" ? "Poured slow,<br>served hot." : "Poured slow,<br>served cold.";
   }
   tempBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
