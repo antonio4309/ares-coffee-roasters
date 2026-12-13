@@ -67,15 +67,15 @@
 
   /* ---------- Menu + basket ---------- */
   var MENU = [
-    { id: "espresso", name: "Espresso", price: 2.80, desc: "Short, bold and intense — the ARES way to start.", img: "assets/boldly/fav-espresso-glass-cutout.svg", w: 1057, h: 989, alt: "Espresso with golden crema in a clear glass mug", cutout: "fav-tint-cream" },
-    { id: "americano", name: "Americano", price: 3.20, desc: "Long and smooth, roasted for slow mornings.", img: "assets/boldly/fav-americano-glass-cutout.svg", w: 892, h: 1100, alt: "Americano black coffee in a tall clear glass mug", cutout: "fav-tint-cream fav-drink-tall" },
-    { id: "cortado", name: "Cortado", price: 3.40, desc: "Espresso softened with warm milk, perfectly balanced.", img: "assets/boldly/fav-cortado-glass-cutout.svg", w: 884, h: 1100, alt: "Cortado in a small clear glass with heart latte art", cutout: "fav-tint-cream", tag: "Popular" },
-    { id: "flat-white", name: "Flat White", price: 3.60, desc: "Velvety milk over a double shot. Creamy and bold.", img: "assets/boldly/fav-flat-white-glass-cutout.svg", w: 903, h: 1100, alt: "Flat white with rosetta latte art in a faceted clear glass", cutout: "fav-tint-cream" },
-    { id: "spiced-fig-latte", name: "Spiced Fig & Cacao Latte", price: 4.40, desc: "Our signature — spiced fig and dark cacao warmth.", img: "assets/boldly/fav-spiced-fig-latte-ant-cutout.svg", w: 600, h: 1100, alt: "Iced spiced fig and cacao latte in a tall glass with caramel drizzle over ice", cutout: "fav-tint-cream fav-drink-tall", tag: "Popular" },
-    { id: "cold-brew", name: "Cold Brew", price: 3.90, desc: "Slow-steeped and served over ice. Chilled to perfection.", img: "assets/boldly/fav-cold-brew-ant-cutout.svg", w: 617, h: 1100, alt: "Cold brew coffee over ice in a tall glass", cutout: "fav-tint-cream fav-drink-tall", tag: "Popular" },
-    { id: "honey-sesame-ring", name: "Glazed Honey Ring", price: 3.50, desc: "Glazed in golden honey, baked for your roast.", img: "assets/boldly/fav-honey-sesame-ring-ant-cutout2.svg", w: 1100, h: 893, alt: "Glazed honey ring pastry", cutout: "fav-tint-cream" },
-    { id: "butter-croissant", name: "Butter Croissant", price: 3.20, desc: "Flaky, buttery and warm from the oven.", img: "assets/boldly/fav-butter-croissant-ant-cutout2.svg", w: 1100, h: 717, alt: "Golden butter croissant", cutout: "fav-tint-cream" },
-    { id: "dark-cacao-cookie", name: "Dark Cacao Cookie", price: 3.10, desc: "Soft centre, dark cacao chunks, baked daily.", img: "assets/boldly/fav-dark-cacao-cookie-ant-cutout2.svg", w: 1100, h: 812, alt: "Dark cacao chunk cookie", cutout: "fav-tint-cream" }
+    { id: "espresso", meta: "60ml · Vegan · No allergens", name: "Espresso", price: 2.80, desc: "Short, bold and intense — the ARES way to start.", img: "assets/boldly/fav-espresso-glass-cutout.svg", w: 1057, h: 989, alt: "Espresso with golden crema in a clear glass mug", cutout: "fav-tint-cream" },
+    { id: "americano", meta: "240ml · Vegan · No allergens", name: "Americano", price: 3.20, desc: "Long and smooth, roasted for slow mornings.", img: "assets/boldly/fav-americano-glass-cutout.svg", w: 892, h: 1100, alt: "Americano black coffee in a tall clear glass mug", cutout: "fav-tint-cream fav-drink-tall" },
+    { id: "cortado", meta: "120ml · Vegetarian · Contains milk", name: "Cortado", price: 3.40, desc: "Espresso softened with warm milk, perfectly balanced.", img: "assets/boldly/fav-cortado-glass-cutout.svg", w: 884, h: 1100, alt: "Cortado in a small clear glass with heart latte art", cutout: "fav-tint-cream", tag: "Popular" },
+    { id: "flat-white", meta: "180ml · Vegetarian · Contains milk", name: "Flat White", price: 3.60, desc: "Velvety milk over a double shot. Creamy and bold.", img: "assets/boldly/fav-flat-white-glass-cutout.svg", w: 903, h: 1100, alt: "Flat white with rosetta latte art in a faceted clear glass", cutout: "fav-tint-cream" },
+    { id: "spiced-fig-latte", meta: "350ml iced · Vegetarian · Contains milk", name: "Spiced Fig & Cacao Latte", price: 4.40, desc: "Our signature — spiced fig and dark cacao warmth.", img: "assets/boldly/fav-spiced-fig-latte-ant-cutout.svg", w: 600, h: 1100, alt: "Iced spiced fig and cacao latte in a tall glass with caramel drizzle over ice", cutout: "fav-tint-cream fav-drink-tall", tag: "Popular" },
+    { id: "cold-brew", meta: "350ml iced · Vegan · No allergens", name: "Cold Brew", price: 3.90, desc: "Slow-steeped and served over ice. Chilled to perfection.", img: "assets/boldly/fav-cold-brew-ant-cutout.svg", w: 617, h: 1100, alt: "Cold brew coffee over ice in a tall glass", cutout: "fav-tint-cream fav-drink-tall", tag: "Popular" },
+    { id: "honey-sesame-ring", meta: "Baked daily · Vegetarian · Contains gluten, milk, egg", name: "Glazed Honey Ring", price: 3.50, desc: "Glazed in golden honey, baked for your roast.", img: "assets/boldly/fav-honey-sesame-ring-ant-cutout2.svg", w: 1100, h: 893, alt: "Glazed honey ring pastry", cutout: "fav-tint-cream" },
+    { id: "butter-croissant", meta: "Baked daily · Vegetarian · Contains gluten, milk, egg", name: "Butter Croissant", price: 3.20, desc: "Flaky, buttery and warm from the oven.", img: "assets/boldly/fav-butter-croissant-ant-cutout2.svg", w: 1100, h: 717, alt: "Golden butter croissant", cutout: "fav-tint-cream" },
+    { id: "dark-cacao-cookie", meta: "Baked daily · Vegetarian · Contains gluten, milk, egg, soya", name: "Dark Cacao Cookie", price: 3.10, desc: "Soft centre, dark cacao chunks, baked daily.", img: "assets/boldly/fav-dark-cacao-cookie-ant-cutout2.svg", w: 1100, h: 812, alt: "Dark cacao chunk cookie", cutout: "fav-tint-cream" }
   ];
   var COMBOS = [
     { id: "combo-espresso-croissant", name: "Espresso + Croissant combo", price: 6.00 },
@@ -119,6 +119,7 @@
       body.className = "fav-body";
       var h = document.createElement("h3"); h.textContent = m.name;
       var d = document.createElement("p"); d.className = "fav-desc"; d.textContent = m.desc;
+      var meta = document.createElement("p"); meta.className = "fav-meta"; meta.textContent = m.meta || "";
       var foot = document.createElement("p"); foot.className = "fav-foot";
       var price = document.createElement("span");
       price.className = "fav-price"; price.textContent = fmt.format(m.price);
@@ -127,7 +128,7 @@
       add.setAttribute("aria-label", "Add " + m.name + " to basket, " + fmt.format(m.price));
       add.addEventListener("click", function () { addToBasket(m.id, add); });
       foot.append(price, add);
-      body.append(h, d, foot);
+      body.append(h, d, meta, foot);
       card.append(wrap, body);
       grid.appendChild(card);
     });
@@ -278,8 +279,13 @@
   if (reserveForm) {
     reserveForm.addEventListener("submit", function (e) {
       e.preventDefault();
+      var f = new FormData(reserveForm);
+      var when = [f.get("date"), f.get("time")].filter(Boolean).join(" at ");
       document.getElementById("reserve-status").textContent =
-        "Table requests open soon — your request has not been sent. Please order at the counter for now.";
+        "Not submitted yet: table requests open soon, so this has NOT been sent or confirmed. " +
+        "Your details: " + (f.get("first") || "") + " " + (f.get("last") || "") +
+        (when ? ", " + when : "") + ", party of " + (f.get("party") || "?") +
+        ". Please order at the counter for now.";
     });
   }
   var newsletterForm = document.getElementById("newsletter-form");

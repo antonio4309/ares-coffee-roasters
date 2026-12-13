@@ -601,3 +601,7 @@ html{scroll-behavior:smooth}
 .fav-card.js-reveal .fav-img-wrap img{transform:scale(1.18)}
 .gallery-grid{width:calc(100% + 96px);margin-left:-48px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-products{animation:none}}
+
+.fav-meta{font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--terra-deep);margin:8px 0 0}
+.form-status{font-weight:700;line-height:1.5}
+@media(max-width:640px){.add-btn{min-height:44px;padding:10px 22px}.toggle-btn{min-height:44px}.basket-btn{min-width:44px;min-height:44px}}
