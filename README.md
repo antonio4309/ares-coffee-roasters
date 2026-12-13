@@ -1,10 +1,11 @@
 # ARES Coffee Roasters
 
-A Greek-inspired concept coffee brand site — parchment, espresso black,
+A Greek-inspired coffee brand site — parchment, espresso black,
 ancient bronze and crimson, with the ARES Spartan helmet as the core mark.
 
-Shopfront site: product line-up with basket, menu board, brand range
-gallery, 3D tilt cards and a spinning badge coin.
+Shopfront site: cold and hot drinks in glass, bean bags, category circles,
+manifesto, reserve-a-table form, combos, reviews and gallery — one identity
+system in espresso, bronze, crimson and parchment.
 
 ## Stack
 
@@ -13,9 +14,9 @@ no network calls. Deploys as a static site on Vercel.
 
 - `index.html` — page structure and copy
 - `styles.css` — Greek parchment design system
-- `script.js` — badge preview (URL-synced), tap-to-copy palette,
-  `Intl.NumberFormat` prices, honest concept-site form handling
-- `assets/` — ARES helmet SVGs (exact keeper paths)
+- `script.js` — hero rotation, basket, motion layer,
+  `Intl.NumberFormat` prices, honest form handling
+- `assets/` — drink/bag cut-outs with the exact keeper helmet badge, helmet SVGs, share image
 - `AUDIT.md` — Web Interface Guidelines audit and fixes applied
 
 ## Design rules
