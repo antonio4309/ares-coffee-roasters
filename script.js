@@ -153,31 +153,59 @@
       img: "assets/drink-latte.webp", w: 482, h: 1005,
       alt: "Warrior Iced Latte in a clear cup, marbled espresso and milk over ice with whipped cream and coffee beans",
       desc: "Double espresso marbled through cold milk over ice, whipped top, cocoa dust. Built for early starts and long shifts.",
-      basketName: "Warrior Iced Latte"
+      basketName: "Warrior Iced Latte", temp: "cold"
     },
     matcha: {
       name: "Spartan Matcha", ghost: "MATCHA", price: 6.2, unit: "/ 16 oz cup",
       img: "assets/drink-matcha.webp", w: 424, h: 920,
       alt: "Spartan Matcha in a clear cup, ceremonial green matcha layered over milk and ice with whipped cream",
       desc: "Ceremonial-grade matcha whisked to order, layered over milk and ice. Green, clean, uncompromising.",
-      basketName: "Spartan Matcha"
+      basketName: "Spartan Matcha", temp: "cold"
     },
     cocoa: {
       name: "Bronze Cocoa", ghost: "COCOA", price: 5.6, unit: "/ 16 oz cup",
       img: "assets/drink-cocoa.webp", w: 475, h: 1043,
       alt: "Bronze Cocoa in a clear cup, dark chocolate drink over ice with whipped cream and chocolate shavings",
       desc: "Dark cocoa folded through cold milk, chocolate shavings on whipped cream. Armour for a cold morning.",
-      basketName: "Bronze Cocoa"
+      basketName: "Bronze Cocoa", temp: "cold"
     },
     lemon: {
       name: "Phalanx Lemon Tea", ghost: "LEMON", price: 5.2, unit: "/ 16 oz cup",
       img: "assets/drink-lemon.webp", w: 373, h: 720,
       alt: "Phalanx Lemon Tea in a clear cup, amber iced tea with lemon slices, crushed ice and mint",
       desc: "Amber tea over crushed ice, Sicilian lemon and mint. The lightest spear in the line-up.",
-      basketName: "Phalanx Lemon Tea"
+      basketName: "Phalanx Lemon Tea", temp: "cold"
+    },
+    flatwhite: {
+      name: "Ares Flat White", ghost: "FLAT WHITE", price: 4.1, unit: "/ 12 oz cup",
+      img: "assets/drink-flatwhite.webp", w: 338, h: 698,
+      alt: "Ares Flat White in a black takeaway cup with the ARES badge, steam rising",
+      desc: "Double shot under velvet milk, poured slow and served hot. No fuss, all armour.",
+      basketName: "Ares Flat White", temp: "hot"
+    },
+    honeylatte: {
+      name: "Bronze Honey Latte", ghost: "HONEY", price: 4.8, unit: "/ 12 oz cup",
+      img: "assets/drink-honeylatte.webp", w: 263, h: 424,
+      alt: "Bronze Honey Latte in a terracotta takeaway cup with honey-drizzled foam and the ARES badge",
+      desc: "Greek honey and cinnamon folded through hot whipped milk. Bronze in a cup.",
+      basketName: "Bronze Honey Latte", temp: "hot"
+    },
+    cappuccino: {
+      name: "Spartan Cappuccino", ghost: "CAPPUCCINO", price: 4.3, unit: "/ 12 oz cup",
+      img: "assets/drink-cappuccino.webp", w: 369, h: 706,
+      alt: "Spartan Cappuccino in a bronze takeaway cup with cocoa-dusted foam and the ARES badge",
+      desc: "Thick foam, cocoa dust, bronze roast underneath. Short, direct, hot.",
+      basketName: "Spartan Cappuccino", temp: "hot"
+    },
+    greek: {
+      name: "Greek Coffee", ghost: "GREEK", price: 3.8, unit: "/ small cup",
+      img: "assets/drink-greek.webp", w: 403, h: 500,
+      alt: "Greek Coffee in a crimson cup with thick foam, steam rising, ARES badge",
+      desc: "Fine-ground and briki-brewed the unhurried way, thick foam on top.",
+      basketName: "Greek Coffee", temp: "hot"
     }
   };
-  var order = ["latte", "matcha", "cocoa", "lemon"];
+  var order = ["latte", "matcha", "cocoa", "lemon", "flatwhite", "honeylatte", "cappuccino", "greek"];
   var current = "latte";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
@@ -197,6 +225,8 @@
     }
     current = key;
     hero.setAttribute("data-hero-product", key);
+    hero.setAttribute("data-temp", p.temp || "cold");
+    syncTempToggle(p.temp || "cold");
     thumbs.forEach(function (btn) {
       var active = btn.getAttribute("data-hero-choice") === key;
       btn.classList.toggle("is-active", active);
@@ -250,6 +280,26 @@
       if (paused) stopAuto(); else startAuto();
     });
   }
+
+  var tempBtns = document.querySelectorAll("[data-temp-choice]");
+  function syncTempToggle(temp) {
+    tempBtns.forEach(function (btn) {
+      var active = btn.getAttribute("data-temp-choice") === temp;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    thumbs.forEach(function (btn) {
+      btn.hidden = btn.getAttribute("data-temp") !== temp;
+    });
+  }
+  tempBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var temp = btn.getAttribute("data-temp-choice");
+      show(temp === "hot" ? "flatwhite" : "latte");
+      stopAuto(); startAuto();
+    });
+  });
+  syncTempToggle("cold");
   startAuto();
 
   var orderBtn = document.getElementById("hero-order");

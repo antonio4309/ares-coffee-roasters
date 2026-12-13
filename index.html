@@ -32,7 +32,7 @@
   </header>
 
   <main id="main">
-    <section class="hero hero-dark" id="top" aria-labelledby="hero-heading" data-hero-product="latte">
+    <section class="hero hero-dark" id="top" aria-labelledby="hero-heading" data-hero-product="latte" data-temp="cold">
       <p class="hero-ghost" aria-hidden="true" id="hero-ghost">LATTE</p>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-cursor-glow" aria-hidden="true"></div>
@@ -67,25 +67,45 @@
 
       <div class="hero-side">
         <p class="hero-tagline">Poured slow,<br>served cold.</p>
-        <p class="hero-side-copy">Four signature drinks, sealed under whipped cream
+        <p class="hero-side-copy">Eight signature drinks — four iced, four hot — sealed under whipped cream
           and posted to your door. Pick your drink — the whole room changes with it.</p>
         <div class="hero-thumbs" role="group" aria-label="Choose a drink">
-          <button type="button" class="hero-thumb is-active" data-hero-choice="latte" aria-pressed="true">
+          <button type="button" class="hero-thumb is-active" data-hero-choice="latte" data-temp="cold" aria-pressed="true">
             <img src="assets/drink-latte.webp" alt="" width="482" height="1005" loading="lazy">
             <span>Latte</span>
           </button>
-          <button type="button" class="hero-thumb" data-hero-choice="matcha" aria-pressed="false">
+          <button type="button" class="hero-thumb" data-hero-choice="matcha" data-temp="cold" aria-pressed="false">
             <img src="assets/drink-matcha.webp" alt="" width="424" height="920" loading="lazy">
             <span>Matcha</span>
           </button>
-          <button type="button" class="hero-thumb" data-hero-choice="cocoa" aria-pressed="false">
+          <button type="button" class="hero-thumb" data-hero-choice="cocoa" data-temp="cold" aria-pressed="false">
             <img src="assets/drink-cocoa.webp" alt="" width="475" height="1043" loading="lazy">
             <span>Cocoa</span>
           </button>
-          <button type="button" class="hero-thumb" data-hero-choice="lemon" aria-pressed="false">
+          <button type="button" class="hero-thumb" data-hero-choice="lemon" data-temp="cold" aria-pressed="false">
             <img src="assets/drink-lemon.webp" alt="" width="373" height="720" loading="lazy">
             <span>Lemon</span>
           </button>
+          <button type="button" class="hero-thumb" data-hero-choice="flatwhite" data-temp="hot" aria-pressed="false" hidden>
+            <img src="assets/drink-flatwhite.webp" alt="" width="338" height="698" loading="lazy">
+            <span>Flat White</span>
+          </button>
+          <button type="button" class="hero-thumb" data-hero-choice="honeylatte" data-temp="hot" aria-pressed="false" hidden>
+            <img src="assets/drink-honeylatte.webp" alt="" width="263" height="424" loading="lazy">
+            <span>Honey Latte</span>
+          </button>
+          <button type="button" class="hero-thumb" data-hero-choice="cappuccino" data-temp="hot" aria-pressed="false" hidden>
+            <img src="assets/drink-cappuccino.webp" alt="" width="369" height="706" loading="lazy">
+            <span>Cappuccino</span>
+          </button>
+          <button type="button" class="hero-thumb" data-hero-choice="greek" data-temp="hot" aria-pressed="false" hidden>
+            <img src="assets/drink-greek.webp" alt="" width="403" height="500" loading="lazy">
+            <span>Greek</span>
+          </button>
+        </div>
+        <div class="temp-toggle" role="group" aria-label="Cold or hot drinks">
+          <button type="button" class="temp-btn is-active" data-temp-choice="cold" aria-pressed="true">Cold</button>
+          <button type="button" class="temp-btn" data-temp-choice="hot" aria-pressed="false">Hot</button>
         </div>
         <button type="button" class="hero-pause" id="hero-pause" aria-pressed="false">Pause rotation</button>
       </div>
@@ -98,7 +118,7 @@
         <img src="assets/ares-symbol.svg" alt="" width="34" height="43" loading="lazy">
       </div>
       <ul class="hero-features">
-        <li>Made to order</li>
+        <li>Cold &amp; hot</li>
         <li>Small batch</li>
         <li>Free delivery over £30</li>
       </ul>
@@ -115,8 +135,8 @@
 
 
     <section class="section" id="shop" aria-labelledby="shop-heading">
-      <h2 id="shop-heading">Shop the Drinks</h2>
-      <p class="section-lede">Four signature iced drinks, made to order and sealed cold. Free UK delivery over £30 · 30-day returns.</p>
+      <h2 id="shop-heading">Shop Drinks &amp; Beans</h2>
+      <p class="section-lede">Four iced drinks, four hot drinks and two coffee bean bags — made to order. Free UK delivery over £30 · 30-day returns.</p>
       <div class="product-grid">
         <article class="product-card drink-card drink-latte tilt" data-tilt>
           <img src="assets/drink-latte.webp" width="482" height="1005" loading="lazy" alt="Warrior Iced Latte in a clear cup, marbled espresso and milk over ice with whipped cream and coffee beans">
@@ -147,6 +167,55 @@
           <button type="button" class="button add-to-basket" data-product="Phalanx Lemon Tea" data-price="5.20">Add Phalanx Lemon Tea to basket</button>
         </article>
       </div>
+
+      <h3 class="shop-subhead">Hot Drinks</h3>
+      <div class="product-grid">
+        <article class="product-card drink-card drink-flatwhite tilt" data-tilt>
+          <img src="assets/drink-flatwhite.webp" width="338" height="698" loading="lazy" alt="Ares Flat White in a black takeaway cup with the ARES badge, steam rising">
+          <h3>Ares Flat White</h3>
+          <p class="product-notes">Velvet milk · double shot · no fuss</p>
+          <p class="product-price">£4.10</p>
+          <button type="button" class="button add-to-basket" data-product="Ares Flat White" data-price="4.10">Add Ares Flat White to basket</button>
+        </article>
+        <article class="product-card drink-card drink-honeylatte tilt" data-tilt>
+          <img src="assets/drink-honeylatte.webp" width="263" height="424" loading="lazy" alt="Bronze Honey Latte in a terracotta takeaway cup with honey-drizzled foam and the ARES badge">
+          <h3>Bronze Honey Latte</h3>
+          <p class="product-notes">Greek honey · cinnamon · whipped milk</p>
+          <p class="product-price">£4.80</p>
+          <button type="button" class="button add-to-basket" data-product="Bronze Honey Latte" data-price="4.80">Add Bronze Honey Latte to basket</button>
+        </article>
+        <article class="product-card drink-card drink-cappuccino tilt" data-tilt>
+          <img src="assets/drink-cappuccino.webp" width="369" height="706" loading="lazy" alt="Spartan Cappuccino in a bronze takeaway cup with cocoa-dusted foam and the ARES badge">
+          <h3>Spartan Cappuccino</h3>
+          <p class="product-notes">Thick foam · cocoa dust · bronze roast</p>
+          <p class="product-price">£4.30</p>
+          <button type="button" class="button add-to-basket" data-product="Spartan Cappuccino" data-price="4.30">Add Spartan Cappuccino to basket</button>
+        </article>
+        <article class="product-card drink-card drink-greek tilt" data-tilt>
+          <img src="assets/drink-greek.webp" width="403" height="500" loading="lazy" alt="Greek Coffee in a crimson cup with thick foam, steam rising, ARES badge">
+          <h3>Greek Coffee</h3>
+          <p class="product-notes">Fine-ground · briki-brewed · unhurried</p>
+          <p class="product-price">£3.80</p>
+          <button type="button" class="button add-to-basket" data-product="Greek Coffee" data-price="3.80">Add Greek Coffee to basket</button>
+        </article>
+      </div>
+      <h3 class="shop-subhead">Coffee Bean Bags</h3>
+      <div class="product-grid product-grid-bags">
+        <article class="product-card drink-card drink-bagwarrior tilt" data-tilt>
+          <img src="assets/bag-warrior.webp" width="425" height="723" loading="lazy" alt="Warrior Blend coffee bean bag in black with the ARES badge">
+          <h3>Warrior Blend Bag</h3>
+          <p class="product-notes">Dark roast · whole bean · 340 g</p>
+          <p class="product-price">£14.50</p>
+          <button type="button" class="button add-to-basket" data-product="Warrior Blend Bag" data-price="14.50">Add Warrior Blend Bag to basket</button>
+        </article>
+        <article class="product-card drink-card drink-bagspartan tilt" data-tilt>
+          <img src="assets/bag-spartan.webp" width="363" height="574" loading="lazy" alt="Spartan Espresso coffee bean bag in terracotta with the ARES badge">
+          <h3>Spartan Espresso Bag</h3>
+          <p class="product-notes">Espresso roast · fine grind · 283 g</p>
+          <p class="product-price">£13.50</p>
+          <button type="button" class="button add-to-basket" data-product="Spartan Espresso Bag" data-price="13.50">Add Spartan Espresso Bag to basket</button>
+        </article>
+      </div>
       <div class="basket-bar" aria-live="polite">
         <p class="basket-summary">Basket is empty.</p>
         <p class="basket-actions">
@@ -162,13 +231,15 @@
     </div>
     <section class="section" id="range" aria-labelledby="range-heading">
       <h2 id="range-heading">The Range</h2>
-      <p class="section-lede">Four drinks, one line-up, held to one standard.</p>
+      <p class="section-lede">Cold drinks, hot drinks and bean bags — one line-up, held to one standard.</p>
 
       <div class="drink-lineup" role="img" aria-label="The four ARES signature drinks in a row: Warrior Iced Latte, Spartan Matcha, Bronze Cocoa and Phalanx Lemon Tea">
         <img src="assets/drink-latte.webp" width="482" height="1005" loading="lazy" alt="">
         <img src="assets/drink-matcha.webp" width="424" height="920" loading="lazy" alt="">
         <img src="assets/drink-cocoa.webp" width="475" height="1043" loading="lazy" alt="">
         <img src="assets/drink-lemon.webp" width="373" height="720" loading="lazy" alt="">
+        <img src="assets/bag-warrior.webp" width="425" height="723" loading="lazy" alt="">
+        <img src="assets/bag-spartan.webp" width="363" height="574" loading="lazy" alt="">
       </div>
 
       <div class="device-row">
@@ -233,6 +304,10 @@
           <tr><th scope="row">Spartan Matcha</th><td>Ceremonial matcha, layered milk, ice</td><td class="num">£6.20</td></tr>
           <tr><th scope="row">Bronze Cocoa</th><td>Dark chocolate, cold milk, shavings</td><td class="num">£5.60</td></tr>
           <tr><th scope="row">Phalanx Lemon Tea</th><td>Sicilian lemon, mint, crushed ice</td><td class="num">£5.20</td></tr>
+                  <tr><th scope="row">Ares Flat White</th><td>Velvet milk, double shot</td><td class="num">£4.10</td></tr>
+          <tr><th scope="row">Bronze Honey Latte</th><td>Greek honey, cinnamon, whipped milk</td><td class="num">£4.80</td></tr>
+          <tr><th scope="row">Spartan Cappuccino</th><td>Thick foam, cocoa dust</td><td class="num">£4.30</td></tr>
+          <tr><th scope="row">Greek Coffee</th><td>Fine-ground, briki-brewed, unhurried</td><td class="num">£3.80</td></tr>
         </tbody>
       </table>
       <p class="sample-note">Oat, almond and whole milk — no extra charge.</p>

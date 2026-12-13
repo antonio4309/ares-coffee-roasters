@@ -763,3 +763,37 @@ button, a, input { touch-action: manipulation; }
   .hero-steam path, .svg-badge svg, .meander-strip svg { animation: none; }
   .hero-steam { display: none; }
 }
+
+/* Cold/hot split — steam only makes sense on hot drinks */
+.hero-dark[data-temp="cold"] .hero-steam { display: none; }
+.temp-toggle { display: flex; gap: 0.5rem; margin-top: 0.9rem; }
+.temp-btn {
+  font: inherit; font-weight: 700; cursor: pointer; border-radius: 999px;
+  padding: 0.4rem 1.2rem; background: transparent; color: #cdbfa5;
+  border: 1.5px solid rgba(245,239,230,0.35);
+  transition: transform 0.55s var(--spring-playful), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.temp-btn:hover { color: var(--parchment); border-color: var(--parchment); }
+.temp-btn:active { transform: scale(0.96); }
+.temp-btn.is-active { background: var(--bronze); border-color: var(--bronze); color: var(--ink); }
+.hero-thumb[hidden] { display: none; }
+.hero-dark[data-hero-product="flatwhite"] { background: #14100d; }
+.hero-dark[data-hero-product="honeylatte"] { background: #2a1408; }
+.hero-dark[data-hero-product="cappuccino"] { background: #1f1109; }
+.hero-dark[data-hero-product="greek"] { background: #220a0a; }
+.shop-subhead {
+  font-family: Cinzel, serif; font-size: 1.5rem; margin: 2.6rem 0 1.1rem;
+}
+.drink-flatwhite { background: linear-gradient(180deg, #26201b, #14100d); color: var(--parchment); }
+.drink-honeylatte { background: linear-gradient(180deg, #5a2c10, #2a1408); color: var(--parchment); }
+.drink-cappuccino { background: linear-gradient(180deg, #40260f, #1f1109); color: var(--parchment); }
+.drink-greek { background: linear-gradient(180deg, #4a1414, #220a0a); color: var(--parchment); }
+.drink-bagwarrior { background: linear-gradient(180deg, #241c16, #120d0b); color: var(--parchment); }
+.drink-bagspartan { background: linear-gradient(180deg, #5a3018, #2a1408); color: var(--parchment); }
+.product-grid-bags { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+.drink-lineup img { max-width: 15.5%; }
+@media (max-width: 700px) {
+  .product-grid-bags { grid-template-columns: minmax(0, 1fr); }
+  .drink-lineup { flex-wrap: wrap; }
+  .drink-lineup img { max-width: 30%; }
+}
