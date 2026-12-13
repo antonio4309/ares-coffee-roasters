@@ -180,21 +180,18 @@ dialog::backdrop{background:rgba(43,33,24,.72)}
 .pill-reserve{background:var(--terra-deep);border-color:var(--terra-deep);color:var(--cream)}
 .pill-reserve:hover{background:var(--olive-deep);border-color:var(--olive-deep)}
 
-/* Hero band */
+/* Hero band — reference layout: headline, sticker, warrior, two cups only */
 .hero-band{position:relative;background:var(--olive);color:var(--cream);overflow:hidden;text-align:center}
-.meander-top{margin:0;opacity:.9}
-.hero-inner{position:relative;padding-top:clamp(40px,6vw,72px);z-index:2}
-.hero-emblem{margin:0 auto 10px;filter:brightness(0) invert(93%) sepia(12%) saturate(300%) hue-rotate(2deg)}
-.hero-band h1{font-size:clamp(2.6rem,7.5vw,6rem);font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.hero-inner{position:relative;max-width:1440px;margin:0 auto;padding:clamp(34px,4.5vw,64px) clamp(16px,4vw,56px) 0;z-index:2}
+.hero-emblem{position:absolute;left:clamp(6px,2vw,30px);top:clamp(56px,7vw,110px);width:clamp(38px,4.2vw,60px);height:auto;transform:rotate(-12deg);filter:brightness(0) invert(93%) sepia(12%) saturate(300%) hue-rotate(2deg)}
+.hero-band h1{font-size:clamp(2.3rem,11.4vw,10.2rem);font-weight:900;text-transform:uppercase;letter-spacing:.005em;line-height:.98}
 .hero-band h1 em{font-style:italic;text-transform:none;color:#F3D9C8}
-.hero-lede{max-width:36em;margin:20px auto 0;font-size:1.12rem}
-.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 0}
-.hero-sticker{position:absolute;right:clamp(8px,6vw,90px);top:clamp(52px,8vw,104px);transform:rotate(8deg);background:var(--terra);color:var(--cream);font-weight:800;font-size:.8rem;letter-spacing:.12em;padding:8px 16px;border-radius:999px;border:2px dashed var(--cream)}
-.hero-products{position:relative;height:clamp(240px,34vw,430px);margin:10px auto 0;max-width:980px}
+.hero-sticker{position:absolute;right:clamp(10px,3.5vw,56px);top:70%;transform:rotate(-14deg);background:var(--terra);color:var(--cream);font-weight:800;font-size:clamp(.62rem,1vw,.82rem);letter-spacing:.12em;padding:8px 16px;border-radius:999px;border:2px dashed var(--cream);white-space:nowrap;z-index:3}
+.hero-products{position:relative;height:clamp(290px,37vw,520px);margin:-.4vw auto 0;max-width:1100px;z-index:1}
 section[id]{scroll-margin-top:92px}
-.hero-prod{position:absolute;bottom:-12%;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(43,33,24,.35))}
-.hero-prod-left{left:50%;transform:translateX(-88%) translateY(var(--hero-prod-y,0px)) rotate(calc(-4deg - var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:118%}
-.hero-prod-right{left:50%;transform:translateX(-14%) translateY(calc(var(--hero-prod-y,0px)*0.72)) rotate(calc(3deg + var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:134%}
+.hero-prod{position:absolute;bottom:-26%;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 24px 28px rgba(43,33,24,.35))}
+.hero-prod-left{left:50%;height:118%;transform:translateX(-88%) translateY(var(--hero-prod-y,0px)) rotate(calc(-7deg - var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1))}
+.hero-prod-right{left:50%;height:118%;z-index:2;transform:translateX(-12%) translateY(calc(var(--hero-prod-y,0px)*0.72)) rotate(calc(6deg + var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1))}
 @keyframes hero-prod-in{from{opacity:0}to{opacity:1}}
 .hero-prod{animation:hero-prod-in .9s ease-out both}
 .hero-prod-right{animation-delay:.15s}
@@ -339,7 +336,6 @@ section[id]{scroll-margin-top:92px}
   .reserve-grid{gap:52px}
   .reserve-facts{margin-top:56px}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .hero-sticker{display:none}
 }
 @media (max-width:640px){
   .fav-grid{grid-template-columns:1fr}
@@ -348,10 +344,14 @@ section[id]{scroll-margin-top:92px}
   .reserve-card input,.reserve-card select,.reserve-card textarea{padding-left:11px;padding-right:11px}
   .field-wrap input,.field-wrap select{padding-left:36px}
   .footer-grid{grid-template-columns:1fr}
-  .hero-products{height:250px}
+  .hero-inner{padding-top:30px}
+  .hero-emblem{left:8px;top:52px;width:36px}
+  .hero-sticker{display:block;right:8px;top:84%;font-size:.56rem;padding:6px 10px}
+  .hero-products{height:clamp(260px,78vw,330px)}
   section[id]{scroll-margin-top:148px}
-  .hero-prod-left{transform:translateX(-86%) translateY(var(--hero-prod-y,0px)) rotate(calc(-4deg - var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:104%}
-  .hero-prod-right{transform:translateX(-16%) translateY(calc(var(--hero-prod-y,0px)*0.72)) rotate(calc(3deg + var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:122%}
+  .hero-prod{bottom:-22%}
+  .hero-prod-left{transform:translateX(-90%) translateY(var(--hero-prod-y,0px)) rotate(calc(-7deg - var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:105%}
+  .hero-prod-right{transform:translateX(-10%) translateY(calc(var(--hero-prod-y,0px)*0.72)) rotate(calc(6deg + var(--hero-prod-rot,0deg))) scale(var(--hero-prod-scale,1));height:105%}
   .category-grid{gap:20px 14px}
   .cat-line{font-size:.88rem}
   .gallery-grid img{aspect-ratio:4/4.2}
@@ -478,16 +478,15 @@ dialog[open]::backdrop{animation:backdrop-in .3s ease-out both}
 
 /* Hero: headline parallax layer + clip-rise entrance + floating sticker */
 .hero-inner{transform:translateY(var(--hero-text-y,0px));will-change:transform}
-.hero-emblem{animation:rise-in .6s var(--spring-soft) .05s both}
+.hero-emblem{animation:hero-prod-in .6s ease-out .05s both}
 .hero-band h1 .hero-line{animation:hero-clip-rise .85s var(--spring-soft) both}
 .hero-band h1 .hero-line:nth-child(1){animation-delay:.14s}
 .hero-band h1 .hero-line:nth-child(2){animation-delay:.26s}
+.hero-band h1 .hero-line:nth-child(3){animation-delay:.38s}
 @keyframes hero-clip-rise{from{opacity:0;transform:translateY(46px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -12% 0)}}
-.hero-lede{animation:rise-in .65s var(--spring-soft) .42s both}
-.hero-band .hero-actions{animation:rise-in .65s var(--spring-pop) .54s both}
 .hero-sticker{animation:sticker-in .6s var(--spring-pop) .8s both,sticker-float 5.5s ease-in-out 1.5s infinite alternate}
-@keyframes sticker-in{from{opacity:0;transform:rotate(20deg) scale(.6)}to{opacity:1;transform:rotate(8deg) scale(1)}}
-@keyframes sticker-float{from{transform:rotate(6.5deg) translateY(-4px)}to{transform:rotate(9.5deg) translateY(5px)}}
+@keyframes sticker-in{from{opacity:0;transform:rotate(6deg) scale(.6)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
+@keyframes sticker-float{from{transform:rotate(-15.5deg) translateY(-4px)}to{transform:rotate(-12.5deg) translateY(5px)}}
 .hero-prod{will-change:transform}
 
 /* Generic parallax items (JS sets --py) */
