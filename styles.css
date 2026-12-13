@@ -76,7 +76,9 @@ p{margin:0 0 1em}
 .menu-note{margin-top:28px;color:#5A4632}
 
 /* Products */
-.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:36px auto 0;max-width:1040px}
+#products .eyebrow{font-size:clamp(1.15rem,2.2vw,1.3rem);letter-spacing:.22em;margin:0 0 18px}
+#products-heading{font-size:clamp(2.15rem,6vw + 1rem,4.5rem);line-height:1.02}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:44px auto 0;max-width:1040px}
 .product-card{appearance:none;border:0;background:var(--cream);color:var(--ink);font:inherit;text-align:left;padding:0 0 18px;cursor:pointer;overflow:hidden;transition:transform .25s var(--spring),box-shadow .25s}
 .product-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.35)}
 .product-card img{width:100%;aspect-ratio:1;object-fit:contain;padding:20px;transition:transform .35s var(--spring)}
