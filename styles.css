@@ -569,3 +569,18 @@ dialog[open]::backdrop{animation:backdrop-in .3s ease-out both}
   .section h2.js-reveal{clip-path:none}
   .site-header{transition:none}
 }
+
+/* Category big + punchy, cut-outs only */
+#category .wrap-wide{max-width:1520px}
+#category h2{font-size:clamp(3.2rem,7vw,6.4rem);text-transform:uppercase;line-height:.95;margin:6px 0 0}
+#category .eyebrow{font-size:.95rem}
+#category .section-lede{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:44em}
+#category .category-grid{gap:34px;margin:58px 0 48px}
+.cat-media{position:relative;display:block;width:min(350px,100%);margin:0 auto 22px}
+#category .cat-circle{width:100%;margin:0;border:6px solid var(--cream);background:var(--cream);box-shadow:0 24px 50px rgba(0,0,0,.18)}
+#category .cat-circle img.cat-cutout{object-fit:contain;padding:30px}
+#category .cat-circle img.cat-cutout-wide{padding:52px 26px}
+#category .cat-tag{top:16px;right:-6px;background:var(--cream);color:var(--terra-deep);font-size:.82rem;padding:7px 15px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+#category .cat-name{font-size:clamp(1.35rem,2vw,1.7rem)}
+#category .cat-line{font-size:1.02rem;max-width:22em}
+@media(max-width:640px){#category .category-grid{gap:30px 16px;margin:42px 0 38px}.cat-media{width:min(300px,100%)}#category .cat-circle img.cat-cutout{padding:18px}#category .cat-circle img.cat-cutout-wide{padding:34px 14px}}
