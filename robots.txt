@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ares-coffee-roasters.vercel.app/sitemap.xml

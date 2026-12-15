@@ -10,13 +10,19 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ares-coffee-roasters.vercel.app/">
   <meta property="og:image" content="https://ares-coffee-roasters.vercel.app/assets/og-image-boldly-2026.jpg">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ares-coffee-roasters.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ARES Coffee Co. — Boldly Brewed.">
+  <meta name="twitter:description" content="Good coffee. No unnecessary fuss. Espresso, iced coffee, whole bean and fresh bakes.">
+  <meta name="twitter:image" content="https://ares-coffee-roasters.vercel.app/assets/og-image-boldly-2026.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "ARES Coffee Co.", "url": "https://ares-coffee-roasters.vercel.app/", "slogan": "Boldly Brewed."}, {"@type": "CafeOrCoffeeShop", "name": "ARES Coffee Co.", "url": "https://ares-coffee-roasters.vercel.app/", "slogan": "Boldly Brewed.", "servesCuisine": "Coffee", "hasMenu": {"@type": "Menu", "hasMenuSection": [{"@type": "MenuSection", "name": "Hot coffee", "hasMenuItem": [{"@type": "MenuItem", "name": "Espresso", "offers": {"@type": "Offer", "price": "2.80", "priceCurrency": "GBP"}}, {"@type": "MenuItem", "name": "Americano", "offers": {"@type": "Offer", "price": "3.20", "priceCurrency": "GBP"}}, {"@type": "MenuItem", "name": "Cortado", "offers": {"@type": "Offer", "price": "3.40", "priceCurrency": "GBP"}}, {"@type": "MenuItem", "name": "Flat White", "offers": {"@type": "Offer", "price": "3.60", "priceCurrency": "GBP"}}]}, {"@type": "MenuSection", "name": "Iced coffee", "hasMenuItem": [{"@type": "MenuItem", "name": "Spiced Fig & Cacao Latte", "offers": {"@type": "Offer", "price": "4.40", "priceCurrency": "GBP"}}, {"@type": "MenuItem", "name": "Cold Brew", "offers": {"@type": "Offer", "price": "3.90", "priceCurrency": "GBP"}}]}, {"@type": "MenuSection", "name": "Bakery", "hasMenuItem": [{"@type": "MenuItem", "name": "Glazed Honey Ring", "offers": {"@type": "Offer", "price": "3.50", "priceCurrency": "GBP"}}, {"@type": "MenuItem", "name": "Butter Croissant", "offers": {"@type": "Offer", "price": "3.20", "priceCurrency": "GBP"}}, {"@type": "MenuItem", "name": "Dark Cacao Cookie", "offers": {"@type": "Offer", "price": "3.10", "priceCurrency": "GBP"}}]}]}}]}</script>
   <meta name="theme-color" content="#4A5D3F">
   <link rel="icon" href="assets/ares-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213-personal20">
+  <link rel="stylesheet" href="styles.css?v=20261215-audit">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -38,6 +44,14 @@
     <button type="button" class="basket-btn" id="basket-open" aria-haspopup="dialog">
       Basket <span class="basket-count" id="basket-count">0</span>
     </button>
+    <button type="button" class="nav-btn" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">Menu</button>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Site" hidden>
+      <a href="#menu">Menu</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#products">Products</a>
+      <a href="#story">Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
   </header>
 
   <main id="main">
@@ -46,6 +60,8 @@
       <div class="hero-inner">
         <img class="hero-emblem" src="assets/ares-symbol.svg" alt="" width="54" height="68">
         <h1 id="hero-heading"><span class="hero-line">Where every</span><span class="hero-line">cup is <em>Boldly</em></span><span class="hero-line"><em>Brewed.</em></span></h1>
+        <p class="hero-support">Good coffee. No unnecessary fuss. Espresso, iced coffee, whole bean and fresh bakes.</p>
+        <p class="hero-ctas"><a class="btn btn-cream" href="#menu">View menu</a><a class="btn btn-outline-cream" href="#reserve">Reserve a table</a></p>
         <span class="hero-sticker" aria-hidden="true">ARES COFFEE CO.</span>
       </div>
       <div class="hero-products" aria-hidden="true">
@@ -114,10 +130,18 @@
       <div class="wrap">
         <div class="center">
           <p class="eyebrow eyebrow-dark">&bull; Our menu &bull;</p>
-          <h2 id="menu-heading">ARES favorites</h2>
+          <h2 id="menu-heading">ARES favourites</h2>
           <p class="section-lede section-lede-dark">Espresso and brews, bakery and pastries — from the ARES menu card.</p>
         </div>
+        <div class="menu-filters" role="group" aria-label="Filter the menu">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="hot" aria-pressed="false">Hot coffee</button>
+          <button type="button" class="filter-btn" data-filter="iced" aria-pressed="false">Iced coffee</button>
+          <button type="button" class="filter-btn" data-filter="bakery" aria-pressed="false">Bakery</button>
+        </div>
+        <p class="sr-only" id="menu-filter-status" aria-live="polite"></p>
         <div class="fav-grid" id="fav-grid"></div>
+        <noscript><p class="menu-note center">The menu needs JavaScript to display here. In short: espresso £2.80, Americano £3.20, cortado £3.40, flat white £3.60, spiced fig &amp; cacao latte £4.40, cold brew £3.90, glazed honey ring £3.50, butter croissant £3.20, dark cacao cookie £3.10. Please ask in store about allergens.</p></noscript>
         <p class="menu-note center">Press <strong>Add</strong> to build your order in the basket. Payment is not taken on this site.</p>
       </div>
     </section>
@@ -151,7 +175,7 @@
         <div class="reserve-copy">
           <p class="eyebrow reserve-eyebrow">&bull; Book your spot &bull;</p>
           <h2 id="reserve-heading">Reserve<br>your table</h2>
-          <p class="reserve-lede">Skip the wait &mdash; reserve a table and we&rsquo;ll have it ready when you arrive. Perfect for morning coffee, afternoon pastries, or a quiet corner to unwind.</p>
+          <p class="reserve-lede">Table reservations are not open yet, so this form does not send or confirm a booking. You can fill it in to check your details — then please order at the counter for now.</p>
           <ul class="reserve-facts">
             <li>
               <span class="reserve-fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
@@ -169,6 +193,7 @@
         </div>
         <form class="reserve-card" id="reserve-form">
           <h3>Book a table</h3>
+          <p class="form-hint">Reservations open soon — nothing entered here is sent or stored.</p>
           <div class="form-row">
             <label>Date <input type="date" name="date" required></label>
             <label>Time
@@ -223,7 +248,7 @@
           </div>
           <label>Special Requests <textarea name="requests" rows="3" maxlength="500" placeholder="Outdoor seating, high chair, allergies, celebration &mdash; let us know!"></textarea></label>
           <p class="form-hint">Max 500 characters</p>
-          <button type="submit" class="form-submit">Confirm reservation</button>
+          <button type="submit" class="form-submit">Review details (not sent)</button>
           <p class="form-status" id="reserve-status" aria-live="polite"></p>
         </form>
       </div>
@@ -300,12 +325,9 @@
       <div class="wrap center">
         <p class="eyebrow eyebrow-dark">&bull; This week at ARES &bull;</p>
         <h2 id="week-heading">What is on<br>right now</h2>
-        <div class="alive-grid">
-          <article class="alive-card"><img src="assets/boldly/blend-spiced-fig-cutout.svg" alt="Spiced Fig and Dark Cacao whole bean bag" width="700" height="1100" loading="lazy"><p class="hand-note">roaster's pick this week</p><h3>Coffee of the week</h3><p><strong>Spiced Fig &amp; Dark Cacao.</strong> Warm spice, dark chocolate, no syrupy nonsense. Try it as a flat white or take a 500g bag home.</p></article>
-          <article class="alive-card"><img src="assets/boldly/fav-spiced-fig-latte-ant-cutout.svg" alt="Iced spiced fig latte" width="600" height="1100" loading="lazy"><h3>Seasonal menu</h3><p>Winter means spiced fig in everything we can get away with — hot latte, iced latte, and the honey ring next to it. When it is gone, it is gone.</p></article>
-          <article class="alive-card"><img src="assets/boldly/barista.svg" alt="Barista in an ARES apron" width="1200" height="800" loading="lazy"><h3>Meet the roaster</h3><p>The person roasting your coffee drinks it first, every batch. If it is not good enough for our own cup, it does not go in yours.</p></article>
-          <article class="alive-card"><img src="assets/boldly/croissant-bags.svg" alt="Croissants in ARES pastry bags" width="1024" height="1024" loading="lazy"><p class="hand-note">yes, it really looks like this</p><h3>Behind the scenes</h3><p>Bakes in the morning, beans roasted in small batches, cups everywhere. Real café life is a bit messy — the coffee still has to be right.</p></article>
-        </div>
+        <p class="week-updated" id="week-updated"></p>
+        <div class="alive-grid" id="alive-grid"></div>
+        <noscript><p class="menu-note center">Coffee of the week: Spiced Fig &amp; Dark Cacao. Seasonal: spiced fig latte and honey ring.</p></noscript>
       </div>
     </section>
 
@@ -342,6 +364,10 @@
             <li>Whole bean</li>
             <li>Boldly Brewed.</li>
           </ul>
+          <div class="visit-info">
+            <h3>Visit information</h3>
+            <p>Our address, opening hours, phone, email and social links are still to be confirmed by the owner, so we have not published them here yet. We would rather leave this blank than send you to the wrong place.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -424,6 +450,7 @@
           <input id="newsletter-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required>
           <button type="submit" class="btn btn-cream">Join</button>
         </form>
+        <p class="newsletter-note">Newsletter sign-up is not open yet. Nothing you enter here is sent or stored, and we will only ever email people who have clearly opted in.</p>
         <p class="form-status form-status-light" id="newsletter-status" aria-live="polite"></p>
       </div>
       <nav class="footer-links" aria-label="Explore">
@@ -465,11 +492,12 @@
     <h2 id="basket-title">Your basket</h2>
     <ul class="basket-list" id="basket-list"></ul>
     <p class="basket-empty" id="basket-empty">Your basket is empty — add something from the menu.</p>
+    <p class="sr-only" id="basket-announce" aria-live="polite"></p>
     <p class="basket-total">Total <strong id="basket-total">&pound;0.00</strong></p>
     <p class="basket-note">This basket plans your order and adds it up. Payment is not taken on this site — order and pay at the counter.</p>
     <p><button type="button" class="btn btn-olive" id="basket-clear">Clear basket</button></p>
   </dialog>
 
-  <script src="script.js?v=20261213-personal20"></script>
+  <script src="script.js?v=20261215-audit"></script>
 </body>
 </html>
